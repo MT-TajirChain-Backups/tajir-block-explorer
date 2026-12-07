@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
+import { Box, Text } from '@chakra-ui/react';
+import React from 'react';
+
+import { Link } from 'src/toolkit/chakra/link';
+
+const EthRpcApi = () => {
+  return (
+    <Box>
+      <Text>
+        In addition to the custom RPC endpoints documented here,
+        the Tajir Explorer API supports 3 methods in the exact format specified for Ethereum nodes,
+        see the Ethereum JSON-RPC Specification for more details.
+      </Text>
+      <Link href="https://tajir-chain.gitbook.io/tajir_chain-docs/eth-rpc-api" external mt={ 6 }>View examples</Link>
+    </Box>
+  );
+};
+
+export default React.memo(EthRpcApi);

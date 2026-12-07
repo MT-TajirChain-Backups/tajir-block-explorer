@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
+import React from 'react';
+
+import type { FormFields } from '../types';
+
+import { FormFieldCheckbox } from 'src/toolkit/components/forms/fields/FormFieldCheckbox';
+
+import ContractVerificationFormRow from '../ContractVerificationFormRow';
+
+const ContractVerificationFieldIsYul = () => {
+  return (
+    <ContractVerificationFormRow>
+      <FormFieldCheckbox<FormFields, 'is_yul'>
+        name="is_yul"
+        label="Is Yul contract"
+      />
+    </ContractVerificationFormRow>
+  );
+};
+
+export default React.memo(ContractVerificationFieldIsYul);

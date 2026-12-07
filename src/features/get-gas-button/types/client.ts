@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
+export type GasRefuelProviderConfig = {
+  name: string;
+  dapp_id?: string;
+  url_template: string;
+  logo?: string;
+};

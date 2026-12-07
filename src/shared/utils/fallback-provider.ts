@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
+import type React from 'react';
+
+export const FallbackProvider = ({ children }: { children: React.ReactNode }) => {
+  return children;
+};

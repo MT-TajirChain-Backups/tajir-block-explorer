@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
+import { Spinner } from '@chakra-ui/react';
+import React from 'react';
+
+import { Alert } from 'src/toolkit/chakra/alert';
+
+const TxPendingAlert = () => {
+  return (
+    <Alert startElement={ <Spinner size="sm" my={ 1 }/> }>
+      This transaction is pending confirmation.
+    </Alert>
+  );
+};
+
+export default TxPendingAlert;
