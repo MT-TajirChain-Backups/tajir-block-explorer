@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 // Config-free theme defaults: the runtime theme composes them with the app config in ./colors.ts,
 // the design-readout color map reads them as they are (tools/design-readout/).
 
@@ -10,10 +12,8 @@
 export const DEFAULT_THEME_COLORS = {
   bg: {
     primary: {
-      // for some reason links to colors.white and colors.black variables are not working here
-      // so we use hex values instead
-      // but it is not the case for other colors
-      _light: { value: '#FFFFFF' },
+      // Soft ambient page surface (tjrscan-inspired); cards stay white/Card Black
+      _light: { value: '#F6F7F5' },
       _dark: { value: '#070809' }, // Deep Black
     },
   },
@@ -96,26 +96,27 @@ export const DEFAULT_THEME_COLORS = {
   navigation: {
     bg: {
       selected: {
-        _light: { value: '{}' },
-        _dark: { value: '{}' },
+        _light: { value: 'rgba(65, 189, 161, 0.12)' },
+        _dark: { value: 'rgba(44, 187, 155, 0.13)' },
       },
     },
     text: {
       selected: {
-        _light: { value: '{colors.green.500}' },
-        _dark: { value: '{colors.green.500}' },
+        _light: { value: '{colors.green.600}' },
+        _dark: { value: '{colors.green.300}' },
       },
     },
   },
   stats: {
     bg: {
-      _light: { value: '{colors.gray.50}' },
+      // Hex — `{colors.white}` / `{colors.gray.50}` links break in this map (same as bg.primary)
+      _light: { value: '#F7FAFC' }, // gray.50 — home stats / chart widgets
       _dark: { value: '#131415' }, // Card Black
     },
   },
   topbar: {
     bg: {
-      _light: { value: '{colors.whiteAlpha.900}' },
+      _light: { value: '#FFFFFF' },
       _dark: { value: '#131415' }, // Card Black
     },
   },

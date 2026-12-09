@@ -2,6 +2,7 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+import type { FlexProps } from '@chakra-ui/react';
 import { Flex, chakra } from '@chakra-ui/react';
 import React from 'react';
 
@@ -11,11 +12,11 @@ type Props = {
   children: React.ReactNode;
   className?: string;
   showShadow?: boolean;
-};
+} & Omit<FlexProps, 'children'>;
 
 export const ACTION_BAR_HEIGHT_DESKTOP = 24 + 32 + 12;
 
-const ActionBar = ({ children, className, showShadow }: Props) => {
+const ActionBar = ({ children, className, showShadow, ...rest }: Props) => {
   const ref = React.useRef<HTMLDivElement>(null);
   const isSticky = useIsSticky(ref, 5);
 
@@ -44,6 +45,7 @@ const ActionBar = ({ children, className, showShadow }: Props) => {
         lg: isSticky && showShadow ? 'action_bar' : 'none',
       }}
       ref={ ref }
+      { ...rest }
     >
       { children }
     </Flex>

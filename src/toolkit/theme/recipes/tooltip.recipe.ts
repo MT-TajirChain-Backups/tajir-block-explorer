@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { defineSlotRecipe } from '@chakra-ui/react';
 
 export const recipe = defineSlotRecipe({
@@ -51,12 +53,12 @@ export const recipe = defineSlotRecipe({
           maxW: 'none',
           bg: 'popover.bg',
           color: 'text.primary',
-          p: '4',
+          p: '3',
           boxShadow: 'popover',
           boxShadowColor: 'popover.shadow',
           borderWidth: '1px',
           borderColor: 'popover.border',
-          borderRadius: 'md',
+          borderRadius: 'xl',
           textAlign: 'left',
           fontWeight: 'normal',
         },

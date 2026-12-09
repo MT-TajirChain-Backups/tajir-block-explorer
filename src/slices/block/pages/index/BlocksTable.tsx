@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { capitalize } from 'es-toolkit';
 import React from 'react';
 
@@ -20,7 +22,7 @@ import TimeFormatToggle from 'src/shared/date-and-time/TimeFormatToggle';
 import useInitialList from 'src/shared/lists/useInitialList';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
 
-import { TableBody, TableColumnHeader, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
+import { TableBody, TableColumnHeader, TableHeader, TableRoot, TableRow } from 'src/toolkit/chakra/table';
 
 interface Props {
   data: Array<schemas['Block']>;
@@ -41,7 +43,7 @@ const FEES_COL_WEIGHT = 22;
 
 const isRollup = config.features.rollup.isEnabled;
 
-const BlocksTable = ({ data, isLoading, top, page, showSocketInfo, socketInfoNum, showSocketErrorAlert, chainData, resetKey }: Props) => {
+const BlocksTable = ({ data, isLoading, page, showSocketInfo, socketInfoNum, showSocketErrorAlert, chainData, resetKey }: Props) => {
   const initialList = useInitialList({
     data: data ?? [],
     idFn: (item) => item.height,
@@ -58,7 +60,7 @@ const BlocksTable = ({ data, isLoading, top, page, showSocketInfo, socketInfoNum
   return (
     <AddressHighlightProvider>
       <TableRoot minWidth={ chainData ? '1200px' : '1150px' } fontWeight={ 500 }>
-        <TableHeaderSticky top={ top }>
+        <TableHeader>
           <TableRow>
             { chainData && <TableColumnHeader width="38px"/> }
             <TableColumnHeader width="180px">
@@ -80,7 +82,7 @@ const BlocksTable = ({ data, isLoading, top, page, showSocketInfo, socketInfoNum
             { !isRollup && !config.slices.block.hiddenFields?.base_fee &&
               <TableColumnHeader width="150px" isNumeric>Base fee</TableColumnHeader> }
           </TableRow>
-        </TableHeaderSticky>
+        </TableHeader>
         <TableBody>
           { showSocketInfo && (
             <SocketNewItemsNotice.Desktop

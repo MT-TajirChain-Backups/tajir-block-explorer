@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
@@ -11,6 +13,8 @@ import type { TransactionsSortingField, TransactionsSortingValue } from 'src/sli
 import type { TxsSocketType } from 'src/slices/tx/types/socket';
 
 import { ACTION_BAR_HEIGHT_DESKTOP } from 'src/shell/page/action-bar/ActionBar';
+
+import { ListCard } from 'src/slices/home/components/cards';
 
 import CsvExport from 'src/features/csv-export/components/CsvExport';
 import useDescribeTxs from 'src/features/tx-interpretation/noves/hooks/useDescribeTxs';
@@ -65,7 +69,6 @@ const TxsContent = ({
   isError,
   setSorting,
   sort,
-  stickyHeader = true,
   resetKey,
   withBlockSort,
 }: Props) => {
@@ -79,23 +82,26 @@ const TxsContent = ({
   const translationQuery = useDescribeTxs(items, currentAddress, isInitialLoading);
 
   const content = items && items.length > 0 ? (
-    <TableContainerScrollable>
-      <TxsTable
-        txs={ items }
-        sort={ sort }
-        onSortToggle={ setSorting ? onSortToggle : undefined }
-        showBlockInfo={ showBlockInfo }
-        socketType={ socketType }
-        top={ top || (pagination.isVisible ? ACTION_BAR_HEIGHT_DESKTOP : 0) }
-        currentAddress={ currentAddress }
-        enableTimeIncrement={ enableTimeIncrement }
-        isLoading={ isInitialLoading }
-        stickyHeader={ !isMobile && stickyHeader }
-        translationQuery={ translationQuery }
-        resetKey={ resetKey }
-        withBlockSort={ withBlockSort }
-      />
-    </TableContainerScrollable>
+    <ListCard>
+      <TableContainerScrollable>
+        <TxsTable
+          txs={ items }
+          sort={ sort }
+          onSortToggle={ setSorting ? onSortToggle : undefined }
+          showBlockInfo={ showBlockInfo }
+          socketType={ socketType }
+          top={ top || (pagination.isVisible ? ACTION_BAR_HEIGHT_DESKTOP : 0) }
+          currentAddress={ currentAddress }
+          enableTimeIncrement={ enableTimeIncrement }
+          isLoading={ isInitialLoading }
+          // ListCard overflow clips sticky headers and overlaps the first row.
+          stickyHeader={ false }
+          translationQuery={ translationQuery }
+          resetKey={ resetKey }
+          withBlockSort={ withBlockSort }
+        />
+      </TableContainerScrollable>
+    </ListCard>
   ) : null;
 
   const actionBar = isMobile ? (

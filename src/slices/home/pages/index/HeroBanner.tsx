@@ -2,26 +2,23 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 // we use custom heading size for hero banner
 // eslint-disable-next-line no-restricted-imports
 import { Box, Flex, Heading, Text } from '@chakra-ui/react';
 import React from 'react';
 
+import { useExplorerModeOptional } from 'src/slices/home/hooks/useExplorerMode';
 import SearchBar from 'src/slices/search/components/search-bar/SearchBarDesktop';
 import SearchBarMobile from 'src/slices/search/components/search-bar/SearchBarMobile';
 
-import UserProfileDesktop from 'src/features/account/components/user-profile/UserProfileDesktop';
-import AdBanner from 'src/features/ads/banner/components/AdBanner';
-import RewardsButton from 'src/features/rewards/components/RewardsButton';
-
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
+import { useLocale } from 'src/shared/i18n/LocaleProvider';
 import CopyToClipboard from 'src/shared/texts/CopyToClipboard';
 
-export const BACKGROUND_DEFAULT =
-  'radial-gradient(103.03% 103.03% at 0% 0%, rgba(183, 148, 244, 0.8) 0%, rgba(0, 163, 196, 0.8) 100%), var(--chakra-colors-blue-400)';
-const TEXT_COLOR_DEFAULT = 'white';
-const BORDER_DEFAULT = 'none';
+// Match tjrscan-frontend/pro.css .hero
+export const TJRSCAN_HERO_BG = 'linear-gradient(115deg,#06110e 0%,#0b2019 55%,#11352b 100%)';
 
 const copyableHoverStyle = {
   color: 'white',
@@ -42,97 +39,99 @@ const copyableHoverStyle = {
 };
 
 const HeroBanner = () => {
+  const explorerMode = useExplorerModeOptional();
+  const { t, isRtl } = useLocale();
+  const mode = explorerMode?.mode ?? 'simple';
 
-  const isMobile = useIsMobile();
-
-  const background = {
-    _light:
-      config.slices.home.heroBanner?.background?.[0] ||
-      BACKGROUND_DEFAULT,
-    _dark:
-      config.slices.home.heroBanner?.background?.[1] ||
-      config.slices.home.heroBanner?.background?.[0] ||
-      BACKGROUND_DEFAULT,
-  };
-
-  const textColor = {
-    _light:
-      // light mode
-      config.slices.home.heroBanner?.text_color?.[0] ||
-      TEXT_COLOR_DEFAULT,
-    // dark mode
-    _dark:
-      config.slices.home.heroBanner?.text_color?.[1] ||
-      config.slices.home.heroBanner?.text_color?.[0] ||
-      TEXT_COLOR_DEFAULT,
-  };
-
-  const border = {
-    _light:
-      config.slices.home.heroBanner?.border?.[0] || BORDER_DEFAULT,
-    _dark:
-      config.slices.home.heroBanner?.border?.[1] || config.slices.home.heroBanner?.border?.[0] || BORDER_DEFAULT,
-  };
-
-  const text = (() => {
-    if (config.slices.home.heroBanner?.text) {
-      return config.slices.home.heroBanner.text;
-    }
-
-    return `${ config.chain.name } explorer`;
-  })();
-
-  const showNetworkInfo = config.slices.home.showNetworkInfo &&
+  const showNetworkInfo = mode === 'advanced' &&
+    config.slices.home.showNetworkInfo &&
     Boolean(config.chain.rpcUrls?.[0] || config.chain.id);
 
   return (
-    <Flex
+    <Box
+      id="hero-search"
+      as="section"
       w="100%"
-      background={ background }
-      border={ border }
-      borderRadius="lg"
-      p={{ base: 4, lg: 8 }}
-      columnGap={ 8 }
-      alignItems="center"
+      maxW="100%"
+      background={ TJRSCAN_HERO_BG }
+      borderBottomWidth="1px"
+      borderBottomColor="rgba(255,255,255,0.08)"
+      borderRadius={ 0 }
+      overflow="hidden"
     >
-      <Box flexGrow={ 1 } minW={ 0 }>
-        <Flex mb={{ base: 2, lg: 3 }} justifyContent="space-between" alignItems="center" columnGap={ 2 }>
-          <Heading
-            as="h1"
-            fontSize={{ base: '18px', lg: '30px' }}
-            lineHeight={{ base: '24px', lg: '36px' }}
-            fontWeight={{ base: 500, lg: 700 }}
-            color={ textColor }
-          >
-            { text }
-          </Heading>
-          { config.shell.navigation.layout === 'vertical' && (
-            <Box display={{ base: 'none', lg: 'flex' }} gap={ 2 }>
-              { config.features.rewards.isEnabled && <RewardsButton variant="hero"/> }
-              <UserProfileDesktop buttonVariant="hero"/>
-            </Box>
-          ) }
-        </Flex>
+      <Flex
+        direction="column"
+        alignItems="flex-start"
+        textAlign="start"
+        gap={ 2 }
+        px={{ base: 4, lg: 6 }}
+        pt={{ base: '28px', lg: '56px' }}
+        pb={{ base: '22px', lg: '48px' }}
+        maxW="1200px"
+        mx="auto"
+        w="100%"
+      >
+        <Text
+          fontSize={ isRtl ? '14px' : '12px' }
+          fontWeight={ 600 }
+          letterSpacing={ isRtl ? 0 : '0.08em' }
+          color="#F3CD52"
+          textTransform={ isRtl ? 'none' : 'uppercase' }
+        >
+          { t('eyebrow') }
+        </Text>
+
+        <Heading
+          as="h1"
+          fontSize={{ base: '1.45rem', lg: '1.6rem' }}
+          lineHeight="1.25"
+          fontWeight={ 700 }
+          color="white"
+          letterSpacing={ isRtl ? 0 : '-0.01em' }
+        >
+          { t('h1Before') }{ ' ' }
+          <Text as="span" color="#F3CD52">
+            { t('h1Accent') }
+          </Text>
+        </Heading>
+
+        <Text
+          fontSize="14px"
+          color="rgba(255,255,255,0.72)"
+          maxW="80ch"
+          mb={ 1 }
+        >
+          { t('lead') }
+        </Text>
+
+        <Box w="100%" maxW="720px" mt={ 1 } display={{ base: 'flex', lg: 'none' }}>
+          <SearchBarMobile isHeroBanner/>
+        </Box>
+        <Box w="100%" maxW="720px" mt={ 1 } display={{ base: 'none', lg: 'flex' }}>
+          <SearchBar isHeroBanner/>
+        </Box>
 
         { showNetworkInfo && (
           <Flex
-            display={{ base: 'flex', lg: 'none' }}
-            direction="column"
-            alignItems="stretch"
-            gap={ 2 }
-            mb={ 3 }
+            direction={{ base: 'column', sm: 'row' }}
+            gap={ 3 }
             w="100%"
-            minW={ 0 }
-            bg="blackAlpha.400"
-            backdropFilter="blur(12px)"
-            borderRadius="md"
-            border="1px solid"
-            borderColor="whiteAlpha.200"
-            py={ 2 }
-            px={ 3 }
+            mt={ 2 }
           >
             { config.chain.rpcUrls?.[0] && (
-              <Box minW={ 0 }>
+              <Box
+                bg="blackAlpha.400"
+                backdropFilter="blur(12px)"
+                borderRadius="md"
+                border="1px solid"
+                borderColor="whiteAlpha.200"
+                py={ 2 }
+                px={ 3 }
+                textAlign="start"
+                minW={ 0 }
+                flex="1"
+                maxW="420px"
+              >
                 <Text fontSize="2xs" fontWeight="medium" color="whiteAlpha.600">
                   RPC URL
                 </Text>
@@ -155,24 +154,27 @@ const HeroBanner = () => {
                   >
                     { config.chain.rpcUrls[0] }
                   </Text>
-                  <CopyToClipboard
-                    text={ config.chain.rpcUrls[0] }
-                    boxSize={ 5 }
-                    ml={ 1 }
-                    flexShrink={ 0 }
-                  />
+                  <CopyToClipboard text={ config.chain.rpcUrls[0] } boxSize={ 5 } ml={ 1 } flexShrink={ 0 }/>
                 </Flex>
               </Box>
             ) }
-
             { config.chain.id && (
-              <Box minW={ 0 }>
+              <Box
+                bg="blackAlpha.400"
+                backdropFilter="blur(12px)"
+                borderRadius="md"
+                border="1px solid"
+                borderColor="whiteAlpha.200"
+                py={ 2 }
+                px={ 3 }
+                textAlign="start"
+                minW="140px"
+              >
                 <Text fontSize="2xs" fontWeight="medium" color="whiteAlpha.600">
                   Chain ID
                 </Text>
                 <Flex
                   alignItems="center"
-                  minW={ 0 }
                   borderRadius="md"
                   cursor="pointer"
                   position="relative"
@@ -182,97 +184,14 @@ const HeroBanner = () => {
                   <Text fontSize="xs" color="inherit">
                     { config.chain.id }
                   </Text>
-                  <CopyToClipboard
-                    text={ String(config.chain.id) }
-                    boxSize={ 5 }
-                    ml={ 1 }
-                    flexShrink={ 0 }
-                  />
+                  <CopyToClipboard text={ String(config.chain.id) } boxSize={ 5 } ml={ 1 }/>
                 </Flex>
               </Box>
             ) }
           </Flex>
         ) }
-
-        <Box display={{ base: 'flex', lg: 'none' }}>
-          <SearchBarMobile isHeroBanner/>
-        </Box>
-        <Box display={{ base: 'none', lg: 'flex' }}>
-          <SearchBar isHeroBanner/>
-        </Box>
-      </Box>
-
-      { showNetworkInfo && (
-        <Flex
-          display={{ base: 'none', lg: 'flex' }}
-          direction="column"
-          justifyContent="center"
-          alignItems="flex-start"
-          flexShrink={ 0 }
-          bg="blackAlpha.400"
-          backdropFilter="blur(12px)"
-          borderRadius="md"
-          border="1px solid"
-          borderColor="whiteAlpha.200"
-          py={ 2.5 }
-          px={ 4 }
-          gap={ 2 }
-          boxShadow="0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)"
-        >
-          { config.chain.rpcUrls?.[0] && (
-            <Box>
-              <Text fontSize="xs" fontWeight="normal" color="whiteAlpha.700">
-                RPC URL
-              </Text>
-              <Flex
-                alignItems="center"
-                borderRadius="md"
-                cursor="pointer"
-                position="relative"
-                color="white"
-                _hover={ copyableHoverStyle }
-              >
-                <Text fontSize="xs" color="inherit" maxW="260px" overflow="hidden" textOverflow="ellipsis" whiteSpace="nowrap">
-                  { config.chain.rpcUrls[0] }
-                </Text>
-                <CopyToClipboard
-                  text={ config.chain.rpcUrls[0] }
-                  boxSize={ 5 }
-                  ml={ 1 }
-                />
-              </Flex>
-            </Box>
-          ) }
-
-          { config.chain.id && (
-            <Box>
-              <Text fontSize="xs" fontWeight="normal" color="whiteAlpha.700">
-                Chain ID
-              </Text>
-              <Flex
-                alignItems="center"
-                borderRadius="md"
-                cursor="pointer"
-                position="relative"
-                color="white"
-                _hover={ copyableHoverStyle }
-              >
-                <Text fontSize="xs" color="inherit">
-                  { config.chain.id }
-                </Text>
-                <CopyToClipboard
-                  text={ String(config.chain.id) }
-                  boxSize={ 5 }
-                  ml={ 1 }
-                />
-              </Flex>
-            </Box>
-          ) }
-        </Flex>
-      ) }
-
-      { !isMobile && !showNetworkInfo && <AdBanner format="mobile" w="fit-content" flexShrink={ 0 } borderRadius="md" overflow="hidden"/> }
-    </Flex>
+      </Flex>
+    </Box>
   );
 };
 

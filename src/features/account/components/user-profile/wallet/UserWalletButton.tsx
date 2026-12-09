@@ -3,13 +3,15 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import type { ButtonProps } from '@chakra-ui/react';
-import { Box, HStack } from '@chakra-ui/react';
+import { Box, Flex, HStack } from '@chakra-ui/react';
 import React from 'react';
+
+import { toolPillShell } from 'src/shell/top-bar/toolPill';
 
 import config from 'src/config';
 import useIsMobile from 'src/shared/hooks/useIsMobile';
+import SpriteIcon from 'src/sprite/SpriteIcon';
 
-import { Button } from 'src/toolkit/chakra/button';
 import { Tooltip } from 'src/toolkit/chakra/tooltip';
 import { shortenString } from 'src/toolkit/utils/texts';
 
@@ -24,47 +26,66 @@ interface Props {
   domain?: string;
 }
 
-const UserWalletButton = ({ size, variant, isPending, isAutoConnectDisabled, address, domain, ...rest }: Props, ref: React.ForwardedRef<HTMLButtonElement>) => {
-
+const UserWalletButton = ({
+  size: _size,
+  variant: _variant,
+  isPending,
+  isAutoConnectDisabled,
+  address,
+  domain,
+  ...rest
+}: Props, ref: React.ForwardedRef<HTMLButtonElement>) => {
   const isMobile = useIsMobile();
-
-  const content = (() => {
-    if (!address) {
-      return 'Connect';
-    }
-
-    const text = domain || shortenString(address);
-
-    return (
-      <HStack gap={ 2 }>
-        <UserIdenticon address={ address } isAutoConnectDisabled={ isAutoConnectDisabled }/>
-        <Box display={{ base: 'none', md: 'block' }}>{ text }</Box>
-      </HStack>
-    );
-  })();
+  const label = address ? (domain || shortenString(address)) : 'Connect';
 
   return (
     <Tooltip
-      content={ `Connect your wallet to ${ config.chain.name || 'Tajir Chain' } for full-featured access` }
+      content={ `Connect your wallet to ${ config.chain.name || 'Tajir Chain' }` }
       disabled={ isMobile || Boolean(address) }
-      openDelay={ 500 }
+      openDelay={ 300 }
       disableOnMobile
+      contentProps={{
+        fontSize: '13px',
+        fontWeight: 500,
+        px: 3,
+        py: 2,
+        borderRadius: '8px',
+      }}
     >
-      <span>
-        <Button
-          ref={ ref }
-          size={ size }
-          variant={ variant }
-          selected={ Boolean(address) }
-          highlighted={ isAutoConnectDisabled }
-          px={{ base: 2.5, lg: 3 }}
-          fontWeight={ address ? 700 : 600 }
-          loading={ isPending }
-          { ...rest }
-        >
-          { content }
-        </Button>
-      </span>
+      <Flex
+        as="button"
+        type="button"
+        ref={ ref }
+        { ...toolPillShell }
+        gap={ 1.5 }
+        px={ 2.5 }
+        opacity={ isPending ? 0.7 : 1 }
+        pointerEvents={ isPending ? 'none' : 'auto' }
+        { ...rest }
+      >
+        { address ? (
+          <HStack gap={ 1.5 }>
+            <UserIdenticon address={ address } isAutoConnectDisabled={ isAutoConnectDisabled }/>
+            <Box
+              display={{ base: 'none', md: 'block' }}
+              fontSize="13px"
+              fontWeight={ 500 }
+              color="text.primary"
+              lineHeight="1"
+              whiteSpace="nowrap"
+            >
+              { label }
+            </Box>
+          </HStack>
+        ) : (
+          <>
+            <SpriteIcon name="wallet" boxSize={ 4 } color="text.secondary" flexShrink={ 0 }/>
+            <Box fontSize="13px" fontWeight={ 500 } color="text.primary" lineHeight="1" whiteSpace="nowrap">
+              Connect
+            </Box>
+          </>
+        ) }
+      </Flex>
     </Tooltip>
   );
 };

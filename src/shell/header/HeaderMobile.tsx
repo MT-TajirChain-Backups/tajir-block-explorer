@@ -3,22 +3,19 @@
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 import { Box, Flex } from '@chakra-ui/react';
-import dynamic from 'next/dynamic';
 import React from 'react';
+
+import ThemeToggle from 'src/shell/top-bar/ThemeToggle';
 
 import SearchBarMobile from 'src/slices/search/components/search-bar/SearchBarMobile';
 
-import UserProfileAuth0 from 'src/features/account/components/user-profile/auth0/UserProfileMobile';
 import UserWalletMobile from 'src/features/account/components/user-profile/wallet/UserWalletMobile';
-import RewardsButton from 'src/features/rewards/components/RewardsButton';
 
 import config from 'src/config';
 
 import { useIsSticky } from 'src/toolkit/hooks/useIsSticky';
 
 import Burger from './Burger';
-
-const UserProfileDynamic = dynamic(() => import('src/features/account/components/user-profile/dynamic/UserProfile'), { ssr: false });
 
 type Props = {
   hideSearchButton?: boolean;
@@ -29,27 +26,10 @@ const HeaderMobile = ({ hideSearchButton, onGoToSearchResults }: Props) => {
   const ref = React.useRef<HTMLDivElement>(null);
   const isSticky = useIsSticky(ref, 5);
 
-  const userProfile = (() => {
-    const accountFeature = config.features.account;
-    if (accountFeature.isEnabled) {
-      switch (accountFeature.authProvider) {
-        case 'auth0':
-          return <UserProfileAuth0/>;
-        case 'dynamic':
-          return <UserProfileDynamic/>;
-        default:
-          return null;
-      }
-    }
-    if (config.features.connectWallet.isEnabled) {
-      return <UserWalletMobile/>;
-    }
-  })();
-
   return (
     <Box
       ref={ ref }
-      bgColor="bg.primary"
+      bgColor={{ _light: 'theme.topbar.bg._light', _dark: 'theme.topbar.bg._dark' }}
       display={{ base: 'block', lg: 'none' }}
       position="sticky"
       top="-1px"
@@ -57,12 +37,14 @@ const HeaderMobile = ({ hideSearchButton, onGoToSearchResults }: Props) => {
       zIndex="sticky2"
       pt="1px"
       height="56px"
+      borderBottomWidth="1px"
+      borderColor="border.divider"
     >
       <Flex
         as="header"
         paddingX={ 3 }
         paddingY={ 2 }
-        bgColor="bg.primary"
+        bgColor={{ _light: 'theme.topbar.bg._light', _dark: 'theme.topbar.bg._dark' }}
         width="100%"
         alignItems="center"
         transitionProperty="box-shadow"
@@ -71,10 +53,10 @@ const HeaderMobile = ({ hideSearchButton, onGoToSearchResults }: Props) => {
       >
         <Burger/>
         <Box flexGrow={ 1 }/>
-        <Flex columnGap={ 2 }>
+        <Flex columnGap={ 2 } alignItems="center">
           { !hideSearchButton && <SearchBarMobile onGoToSearchResults={ onGoToSearchResults }/> }
-          { config.features.rewards.isEnabled && <RewardsButton/> }
-          { userProfile }
+          { config.features.connectWallet.isEnabled && <UserWalletMobile/> }
+          <ThemeToggle/>
         </Flex>
       </Flex>
     </Box>

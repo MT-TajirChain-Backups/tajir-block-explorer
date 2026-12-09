@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { HTMLChakraProps } from '@chakra-ui/react';
 import { GrowthBookProvider } from '@growthbook/growthbook-react';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -24,6 +26,8 @@ import Layout from 'src/shell/layout/Layout';
 import { SettingsContextProvider } from 'src/shell/top-bar/settings/context';
 import { SettingsModalContextProvider } from 'src/shell/top-bar/settings/modal/context';
 
+import { ExplorerModeProvider } from 'src/slices/home/hooks/useExplorerMode';
+
 import { Web3Provider } from 'src/features/connect-wallet/context';
 import { CsvExportContextProvider } from 'src/features/csv-export/utils/context';
 import { MarketplaceContextProvider } from 'src/features/marketplace/context';
@@ -35,6 +39,7 @@ import { Provider as RollbarProvider } from 'src/services/rollbar';
 import AppErrorBoundary from 'src/shared/errors/AppErrorBoundary';
 import AppErrorGlobalContainer from 'src/shared/errors/AppErrorGlobalContainer';
 import useIsMounted from 'src/shared/hooks/useIsMounted';
+import { LocaleProvider } from 'src/shared/i18n';
 import NextRouterProvider from 'src/shared/router/NextRouterProvider';
 import type { Route } from 'src/shared/router/routes';
 import { FallbackProvider } from 'src/shared/utils/fallback-provider';
@@ -99,16 +104,18 @@ function MyApp({ Component, pageProps, router }: AppPropsWithLayout) {
     const getLayout = Component.getLayout ?? ((page) => <Layout>{ page }</Layout>);
 
     return (
-      <>
-        { getLayout(<Component { ...pageProps }/>) }
-        <Toaster/>
-        { config.features.rewards.isEnabled && (
-          <>
-            <RewardsLoginModal/>
-            <RewardsActivityTracker/>
-          </>
-        ) }
-      </>
+      <LocaleProvider>
+        <ExplorerModeProvider>
+          { getLayout(<Component { ...pageProps }/>) }
+          <Toaster/>
+          { config.features.rewards.isEnabled && (
+            <>
+              <RewardsLoginModal/>
+              <RewardsActivityTracker/>
+            </>
+          ) }
+        </ExplorerModeProvider>
+      </LocaleProvider>
     );
   })();
 

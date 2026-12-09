@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import {
   Box,
   GridItem,
@@ -111,7 +113,10 @@ const TxDetails = ({ data, isLoading, socketStatus, noTxActions }: Props) => {
   const hasInterop = rollupFeature.isEnabled && rollupFeature.interopEnabled && data.op_interop_messages && data.op_interop_messages.length > 0;
 
   return (
-    <DetailedInfo.Container templateColumns={{ base: 'minmax(0, 1fr)', lg: 'minmax(215px, auto) minmax(0, 1fr)' }}>
+    <DetailedInfo.Container
+      plain
+      templateColumns={{ base: 'minmax(0, 1fr)', lg: 'minmax(215px, auto) minmax(0, 1fr)' }}
+    >
 
       { config.features.metasuites.isEnabled && (
         <>

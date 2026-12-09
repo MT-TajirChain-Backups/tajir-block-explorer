@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { WalletType } from 'src/features/web3-wallet/types/config';
 import type { TokenTransferSurface } from 'src/slices/token-transfer/types/client';
 
@@ -61,7 +63,7 @@ Type extends EventTypes.ADD_TO_WALLET ? (
   {
     Wallet: WalletType;
     Target: 'network';
-    Source: 'Footer' | 'Top bar' | 'Chain widget';
+    Source: 'Footer' | 'Top bar' | 'Chain widget' | 'Home';
   } | {
     Wallet: WalletType;
     Target: 'token';

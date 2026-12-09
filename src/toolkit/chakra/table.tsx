@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Table as ChakraTable, Icon } from '@chakra-ui/react';
 import * as React from 'react';
 
@@ -93,7 +95,7 @@ export const TableHeaderSticky = (props: TableHeaderProps) => {
       // we assume tables on mobile cannot have sticky header due to the scrollable container
       position={{ base: 'unset', lg: 'sticky' }}
       top={{ base: 0, lg: top ? `${ top }px` : 0 }}
-      backgroundColor={{ _light: 'white', _dark: 'black' }}
+      backgroundColor="table.header.bg"
       boxShadow={ isSticky ? 'action_bar' : 'none' }
       zIndex="1"
       { ...rest }

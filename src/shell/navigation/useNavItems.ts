@@ -2,9 +2,13 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import React from 'react';
 
 import type { NavItemInternal, NavItem, NavGroupItem } from './types';
+
+import { useExplorerModeOptional } from 'src/slices/home/hooks/useExplorerMode';
 
 import { layerLabels } from 'src/features/rollup/common/utils/layer';
 
@@ -35,6 +39,8 @@ export default function useNavItems(): ReturnType {
   const pathname = router.pathname;
   const query = router.query;
   const tab = query.tab;
+  const explorerMode = useExplorerModeOptional();
+  const isAdvanced = explorerMode?.isAdvanced ?? false;
 
   return React.useMemo(() => {
     let blockchainNavItems: Array<NavItem> | Array<Array<NavItem>> = [];
@@ -388,13 +394,14 @@ export default function useNavItems(): ReturnType {
         isActive: pathname.startsWith('/app') || pathname.startsWith('/essential-dapps'),
       } : null,
       statsNavItem,
-      apiNavItem,
-      {
+      // Power-user destinations stay behind Advanced mode.
+      isAdvanced ? apiNavItem : null,
+      isAdvanced ? {
         text: 'Other',
         icon: 'navigation/other',
         isActive: otherNavItems.flat().some(item => isInternalItem(item) && item.isActive),
         subItems: otherNavItems,
-      },
+      } : null,
     ].filter(Boolean);
 
     const accountNavItems: ReturnType['accountNavItems'] = [
@@ -431,5 +438,5 @@ export default function useNavItems(): ReturnType {
     ].filter(Boolean);
 
     return { mainNavItems, accountNavItems };
-  }, [ pathname, tab ]);
+  }, [ pathname, tab, isAdvanced ]);
 }

@@ -2,9 +2,11 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import React from 'react';
 
-import { BACKGROUND_DEFAULT } from 'src/slices/home/pages/index/HeroBanner';
+import { TJRSCAN_HERO_BG } from 'src/slices/home/pages/index/HeroBanner';
 
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
@@ -181,7 +183,7 @@ const ButtonShowcase = () => {
             </PopoverRoot>
           </Sample>
 
-          <Sample label="variant: hero" p={ 6 } background={ BACKGROUND_DEFAULT }>
+          <Sample label="variant: hero" p={ 6 } background={ TJRSCAN_HERO_BG }>
             <Button variant="hero">Default</Button>
             <Button variant="hero" data-hover>Hovered</Button>
             <Button variant="hero" loading loadingText="Loading">Loading</Button>

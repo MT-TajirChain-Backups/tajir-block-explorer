@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Flex } from '@chakra-ui/react';
 import React from 'react';
 
@@ -11,6 +13,7 @@ import type { TabItemRegular } from 'src/toolkit/components/AdaptiveTabs/types';
 import PageTitle from 'src/shell/page/title/PageTitle';
 
 import { AddressHighlightProvider } from 'src/slices/address/contexts/address-highlight';
+import useExplorerMode from 'src/slices/home/hooks/useExplorerMode';
 import TxInternals from 'src/slices/internal-tx/pages/tx/TxInternals';
 import TxTokenTransfer from 'src/slices/token-transfer/pages/tx/TxTokenTransfer';
 import useTxQuery from 'src/slices/tx/hooks/useTxQuery';
@@ -35,13 +38,13 @@ import getQueryParamString from 'src/shared/router/get-query-param-string';
 import useEtherscanRedirects from 'src/shared/router/useEtherscanRedirects';
 import { useRouter } from 'src/shared/router/useRouter';
 
-import RoutedTabs from 'src/toolkit/components/RoutedTabs/RoutedTabs';
-
 import TxDetailsApi from './info/TxDetailsApi';
 import TxDetailsRpc from './info/TxDetailsRpc';
 import TxLogs from './logs/TxLogs';
 import TxRawTrace from './raw-trace/TxRawTrace';
 import TxState from './state/TxState';
+import TxAdvancedPanel from './TxAdvancedPanel';
+import TxReceiptSummary from './TxReceiptSummary';
 import TxSubHeading from './TxSubHeading';
 
 const txInterpretation = config.features.txInterpretation;
@@ -49,6 +52,7 @@ const rollupFeature = config.features.rollup;
 
 const TransactionPageContent = () => {
   const router = useRouter();
+  const { isAdvanced } = useExplorerMode();
 
   const hash = getQueryParamString(router.query.hash);
 
@@ -156,7 +160,10 @@ const TransactionPageContent = () => {
         contentAfter={ contentAfter }
         secondRow={ titleSecondRow }
       />
-      <RoutedTabs tabs={ tabs } isLoading={ isTabsLoading }/>
+      <TxReceiptSummary data={ data } isLoading={ isTabsLoading }/>
+      { isAdvanced && (
+        <TxAdvancedPanel tabs={ tabs } isLoading={ isTabsLoading }/>
+      ) }
     </AddressHighlightProvider>
   );
 };

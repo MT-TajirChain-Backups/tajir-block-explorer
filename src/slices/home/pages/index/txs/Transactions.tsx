@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import React from 'react';
 
 import { SocketProvider } from 'src/api/socket/context';
@@ -15,6 +17,7 @@ import { layerLabels } from 'src/features/rollup/common/utils/layer';
 import LatestOptimisticDeposits from 'src/features/rollup/optimism/pages/home/LatestOptimisticDeposits';
 
 import config from 'src/config';
+import { useLocale } from 'src/shared/i18n/LocaleProvider';
 
 import { Heading } from 'src/toolkit/chakra/heading';
 import AdaptiveTabs from 'src/toolkit/components/AdaptiveTabs/AdaptiveTabs';
@@ -26,7 +29,7 @@ const zetachainFeature = config.features.zetachain;
 const crossChainTxsFeature = config.features.crossChainTxs;
 
 const Transactions = () => {
-
+  const { t } = useLocale();
   const isAuth = useAuth();
 
   const tabs = [
@@ -76,7 +79,7 @@ const Transactions = () => {
 
   return (
     <>
-      <Heading level="3" mb={ 3 }>Latest transactions</Heading>
+      <Heading level="3" mb={ 3 }>{ t('latestTx') }</Heading>
       <AdaptiveTabs tabs={ tabs } unmountOnExit={ false } listProps={{ mb: 3 }}/>
     </>
   );

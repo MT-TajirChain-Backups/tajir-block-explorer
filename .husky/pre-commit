@@ -3,10 +3,10 @@
 
 # lint js/ts files
 echo 🧿 Running file linter...
-npx lint-staged
+pnpm exec lint-staged
 
 echo 🧿 Running spelling checker...
-git diff --diff-filter=ACMRT --cached --name-only | npx cspell --config cspell.jsonc --file-list stdin --no-must-find-files
+git diff --diff-filter=ACMRT --cached --name-only | pnpm exec cspell --config cspell.jsonc --file-list stdin --no-must-find-files
 
 # format svg
 echo 🧿 Running svg formatter...

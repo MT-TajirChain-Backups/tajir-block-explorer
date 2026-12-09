@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { defineSlotRecipe } from '@chakra-ui/react';
 
 export const recipe = defineSlotRecipe({
@@ -47,7 +49,8 @@ export const recipe = defineSlotRecipe({
           borderColor: 'border.divider',
         },
         row: {
-          bg: 'bg.primary',
+          // Match white ListCard / page cards (page surface is gray)
+          bg: { _light: 'white', _dark: 'bg.primary' },
         },
       },
     },

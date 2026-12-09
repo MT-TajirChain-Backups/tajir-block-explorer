@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { pickBy } from 'es-toolkit';
 import type { DocumentContext } from 'next/document';
 import Document, { Html, Head, Main, NextScript } from 'next/document';
@@ -68,6 +70,19 @@ class MyDocument extends Document {
             href={ config.misc.fonts.body?.url ?? 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap' }
             rel="stylesheet"
           />
+          <link
+            href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+          />
+          <style>{ `
+            html[lang="ar"] body {
+              font-family: "IBM Plex Sans Arabic", Inter, system-ui, sans-serif;
+            }
+            html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 {
+              letter-spacing: 0;
+              line-height: 1.5;
+            }
+          ` }</style>
 
           { /* eslint-disable-next-line @next/next/no-sync-scripts */ }
           <script src="/assets/envs.js"/>

@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -51,7 +53,12 @@ const TxState = ({ txQuery }: Props) => {
   ) : null;
 
   const actionBar = pagination.isVisible ? (
-    <ActionBar mt={ -6 } showShadow>
+    <ActionBar
+      mt={ 0 }
+      pt={ 0 }
+      pb={ 3 }
+      backgroundColor={{ _light: '#FFFFFF', _dark: '#131415' }}
+    >
       <Pagination ml="auto" { ...pagination }/>
     </ActionBar>
   ) : null;

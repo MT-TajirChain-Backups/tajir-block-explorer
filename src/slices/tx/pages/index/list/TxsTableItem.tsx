@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Flex, VStack } from '@chakra-ui/react';
 import React from 'react';
 
@@ -61,8 +63,13 @@ const TxsTableItem = ({
   const protocolTag = tx.to?.hash !== currentAddress && getVisibleProtocolTags(tx.to?.metadata?.tags)[0];
 
   return (
-    <TableRow key={ tx.hash } animation={ animation }>
-      <TableCell textAlign="center">
+    <TableRow
+      key={ tx.hash }
+      animation={ animation }
+      transition="background 0.15s"
+      _hover={{ bg: { _light: 'blackAlpha.50', _dark: 'whiteAlpha.50' } }}
+    >
+      <TableCell textAlign="center" py={ 3 }>
         <TxAdditionalInfo tx={ tx } isMobile={ isMobile } isLoading={ isLoading }/>
       </TableCell>
       { chainData && (
@@ -70,12 +77,12 @@ const TxsTableItem = ({
           <ChainIcon data={ chainData } isLoading={ isLoading } my="2px"/>
         </TableCell>
       ) }
-      <TableCell pr={ 4 }>
-        <VStack alignItems="start" lineHeight="24px">
+      <TableCell pr={ 4 } py={ 3 }>
+        <VStack alignItems="start" lineHeight="24px" gap={ 0.5 }>
           <TxEntity
             hash={ tx.hash }
             isLoading={ isLoading }
-            fontWeight="bold"
+            fontWeight={ 600 }
             noIcon
             maxW="100%"
             truncation="constant"
@@ -85,11 +92,12 @@ const TxsTableItem = ({
             enableIncrement={ enableTimeIncrement }
             isLoading={ isLoading }
             color="text.secondary"
+            fontSize="sm"
           />
         </VStack>
       </TableCell>
-      <TableCell>
-        <VStack alignItems="stretch">
+      <TableCell py={ 3 }>
+        <VStack alignItems="stretch" gap={ 1 }>
           { translationIsLoading || translationData ? (
             <TxTranslationType
               txTypes={ tx.transaction_types }
@@ -103,8 +111,8 @@ const TxsTableItem = ({
           <TxWatchListTags tx={ tx } isLoading={ isLoading }/>
         </VStack>
       </TableCell>
-      <TableCell whiteSpace="nowrap">
-        <VStack alignItems="flex-start">
+      <TableCell whiteSpace="nowrap" py={ 3 }>
+        <VStack alignItems="flex-start" gap={ 1 }>
           { tx.method && (
             <Badge colorPalette={ tx.method === 'Multicall' ? 'teal' : 'gray' } loading={ isLoading } truncated>
               <span>{ tx.method }</span>

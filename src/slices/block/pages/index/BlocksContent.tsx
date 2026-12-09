@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { HStack } from '@chakra-ui/react';
 import { useQueryClient } from '@tanstack/react-query';
 import React from 'react';
@@ -17,10 +19,12 @@ import ActionBar from 'src/shell/page/action-bar/ActionBar';
 
 import BlocksTable from 'src/slices/block/pages/index/BlocksTable';
 import ChainUtilization from 'src/slices/chain/ChainUtilization';
+import { ListCard } from 'src/slices/home/components/cards';
 
 import { useMultichainContext } from 'src/features/multichain/context';
 
 import useIsMobile from 'src/shared/hooks/useIsMobile';
+import { useLocale } from 'src/shared/i18n/LocaleProvider';
 import DataList from 'src/shared/lists/DataList';
 import Pagination from 'src/shared/pagination/Pagination';
 import type { ApiPaginatedQueryResult } from 'src/shared/pagination/useApiPaginatedQuery';
@@ -43,6 +47,7 @@ export interface Props {
 const BlocksContent = ({ type, query, enableSocket = true, top }: Props) => {
   const queryClient = useQueryClient();
   const isMobile = useIsMobile();
+  const { t } = useLocale();
   const multichainContext = useMultichainContext();
 
   const [ showSocketAlert, setShowSocketAlert ] = React.useState(false);
@@ -115,19 +120,21 @@ const BlocksContent = ({ type, query, enableSocket = true, top }: Props) => {
   const chainData = multichainContext?.chain;
 
   const content = query.data?.items ? (
-    <TableContainerScrollable>
-      <BlocksTable
-        data={ query.data.items }
-        top={ top || (query.pagination.isVisible ? TABS_HEIGHT : 0) }
-        page={ query.pagination.page }
-        isLoading={ query.isInitialLoading }
-        showSocketInfo={ query.pagination.page === 1 && enableSocket }
-        socketInfoNum={ newItemsCount }
-        showSocketErrorAlert={ showSocketAlert }
-        chainData={ chainData }
-        resetKey={ query.queryHash }
-      />
-    </TableContainerScrollable>
+    <ListCard>
+      <TableContainerScrollable>
+        <BlocksTable
+          data={ query.data.items }
+          top={ top || (query.pagination.isVisible ? TABS_HEIGHT : 0) }
+          page={ query.pagination.page }
+          isLoading={ query.isInitialLoading }
+          showSocketInfo={ query.pagination.page === 1 && enableSocket }
+          socketInfoNum={ newItemsCount }
+          showSocketErrorAlert={ showSocketAlert }
+          chainData={ chainData }
+          resetKey={ query.queryHash }
+        />
+      </TableContainerScrollable>
+    </ListCard>
   ) : null;
 
   const actionBar = isMobile ? (
@@ -149,7 +156,7 @@ const BlocksContent = ({ type, query, enableSocket = true, top }: Props) => {
     <DataList
       isError={ query.isError }
       itemsNum={ query.data?.items?.length }
-      emptyText="There are no blocks."
+      emptyText={ t('emptyBl') }
       actionBar={ actionBar }
       isTransitioning={ query.isTransitioning }
     >

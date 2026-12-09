@@ -26,7 +26,9 @@
         // raw Figma payloads: the designer's layer names are data, not prose
         "tools/design-readout/fixtures",
         // calibration snapshots: the mockups' own layer names and text, plus the Figma file key
-        "tools/design-readout/calibration"
+        "tools/design-readout/calibration",
+        // bilingual UI dictionary — Arabic strings fail English spellcheck by design
+        "src/shared/i18n/dictionaries.ts"
     ],
     "enableGlobDot": true,
     "ignoreRandomStrings": true,
@@ -43,11 +45,21 @@
         // GitHub account names
         "@(\\w|-)+",
         // Russian copy in agent skills (DevOps / Slack templates)
-        "[А-Яа-яЁё]+"
+        "[А-Яа-яЁё]+",
+        // Arabic UI strings (EN/AR i18n dictionaries)
+        "[\\u0600-\\u06FF]+"
     ],
     // words - list of words to be always considered correct
     "words": [
         "aatx",
+        "Tajir",
+        "TAJIR",
+        "tajirchain",
+        "tjrscan",
+        "TJRscan",
+        "TJRSCAN",
+        "Qaif",
+        "txno",
         "abfnrtv",
         "abitype",
         "abkw",

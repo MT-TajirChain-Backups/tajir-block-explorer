@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: LicenseRef-Blockscout
+
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
@@ -15,6 +17,7 @@ import { useHomeDataContext } from 'src/slices/home/contexts/home-data-context';
 
 import config from 'src/config';
 import useIsMobile from 'src/shared/hooks/useIsMobile';
+import { useLocale } from 'src/shared/i18n/LocaleProvider';
 import useInitialList from 'src/shared/lists/useInitialList';
 import { route } from 'src/shared/router/routes';
 
@@ -25,6 +28,7 @@ import LatestBlocksDegraded from './LatestBlocksDegraded';
 import LatestBlocksItem from './LatestBlocksItem';
 
 const LatestBlocks = () => {
+  const { t } = useLocale();
   const isMobile = useIsMobile();
   // const blocksMaxCount = isMobile ? 2 : 3;
   let blocksMaxCount: number;
@@ -76,7 +80,15 @@ const LatestBlocks = () => {
             ))) }
           </VStack>
           <Flex justifyContent="center">
-            <Link textStyle="sm" href={ route({ pathname: '/blocks' }) } loading={ blocksQuery.isPlaceholderData } color="yellow.600" textDecor="underline">View all blocks</Link>
+            <Link
+              textStyle="sm"
+              href={ route({ pathname: '/blocks' }) }
+              loading={ blocksQuery.isPlaceholderData }
+              color="yellow.600"
+              textDecor="underline"
+            >
+              { t('allBl') }
+            </Link>
           </Flex>
         </>
       );
@@ -92,7 +104,7 @@ const LatestBlocks = () => {
   return (
     <Box width={{ base: '100%', lg: '280px' }} flexShrink={ 0 }>
       <Flex alignItems="center" justifyContent="space-between" columnGap={ 2 }>
-        <Heading level="3">Latest blocks</Heading>
+        <Heading level="3">{ t('latestBl') }</Heading>
         <ChainUtilization/>
       </Flex>
       { statsQueryResult.data?.celo && (

@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { HTMLChakraProps } from '@chakra-ui/react';
 import { Box } from '@chakra-ui/react';
 import React from 'react';
@@ -103,7 +105,8 @@ const AdaptiveTabsList = (props: Props) => {
       flexWrap="nowrap"
       alignItems="center"
       whiteSpace="nowrap"
-      bgColor="bg.primary"
+      // Opaque page gray only when sticky (covers scrolling content). Nested/card toolbars stay transparent.
+      bgColor={ stickyEnabled ? 'bg.primary' : 'transparent' }
       marginBottom={ 6 }
       mx={{ base: '-12px', lg: 'unset' }}
       px={{ base: '12px', lg: 'unset' }}
@@ -121,7 +124,7 @@ const AdaptiveTabsList = (props: Props) => {
         scrollbarWidth: 'none', /* Firefox */
       }}
       {
-        ...(props.stickyEnabled ? {
+        ...(stickyEnabled ? {
           position: 'sticky',
           boxShadow: { base: isSticky ? 'md' : 'none', lg: 'none' },
           top: 0,

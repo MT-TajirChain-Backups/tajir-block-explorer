@@ -12,15 +12,18 @@ import SpriteIcon from 'src/sprite/SpriteIcon';
 interface Props {
   className?: string;
   item: NavItem | NavGroupItem;
+  boxSize?: string | number;
 }
 
-const NavLinkIcon = ({ item, className }: Props) => {
+const NavLinkIcon = ({ item, className, boxSize = '30px' }: Props) => {
+  const size = typeof boxSize === 'number' ? boxSize : Number.parseInt(String(boxSize), 10) || 30;
+
   if ('icon' in item && item.icon) {
-    return <SpriteIcon className={ className } name={ item.icon } boxSize="30px" flexShrink={ 0 } fill="currentColor"/>;
+    return <SpriteIcon className={ className } name={ item.icon } boxSize={ boxSize } flexShrink={ 0 } fill="currentColor"/>;
   }
   if ('iconComponent' in item && item.iconComponent) {
     const IconComponent = item.iconComponent;
-    return <IconComponent className={ className } size={ 30 }/>;
+    return <IconComponent className={ className } size={ size }/>;
   }
 
   return null;

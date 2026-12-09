@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 // Config-free theme defaults: the runtime theme composes them with the app config in ./colors.ts,
 // the design-readout color map reads them as they are (tools/design-readout/).
 
@@ -297,7 +299,8 @@ export const SEMANTIC_TOKENS_DEFAULT = {
         error: { value: '{colors.text.error}' },
       },
       bg: {
-        DEFAULT: { value: '{colors.bg.primary}' },
+        // White field on gray page surface (header search + form inputs)
+        DEFAULT: { value: { _light: '{colors.white}', _dark: '{colors.bg.primary}' } },
         readOnly: { value: { _light: '{colors.gray.200}', _dark: '{colors.gray.800}' } },
       },
       border: {

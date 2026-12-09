@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import React from 'react';
 
 import * as analytics from 'src/shared/analytics';
@@ -13,7 +15,7 @@ import useProvider from './useProvider';
 import useSwitchChain from './useSwitchChain';
 
 interface Props {
-  source: 'Footer' | 'Top bar' | 'Chain widget';
+  source: 'Footer' | 'Top bar' | 'Chain widget' | 'Home';
   onSuccess?: () => void;
 }
 

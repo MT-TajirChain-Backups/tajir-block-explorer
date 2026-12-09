@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { HStack, chakra, Separator } from '@chakra-ui/react';
 import React from 'react';
 
@@ -27,26 +29,26 @@ const NavLinkGroup = ({ item }: Props) => {
   const hasGroups = item.subItems.some((subItem) => Array.isArray(subItem));
 
   const content = hasGroups ? (
-    <HStack separator={ <Separator/> } alignItems="stretch">
+    <HStack separator={ <Separator/> } alignItems="stretch" gap={ 2 }>
       { item.subItems.map((subItem, index) => {
         if (!Array.isArray(subItem)) {
-          return <NavLink key={ subItem.text } item={ subItem } minH="48px"/>;
+          return <NavLink key={ subItem.text } item={ subItem } isDropdownItem/>;
         }
 
         return (
-          <chakra.ul key={ index } display="flex" flexDir="column" rowGap={ 1 }>
-            { subItem.map((navItem) => <NavLink key={ navItem.text } item={ navItem } minH="48px"/>) }
+          <chakra.ul key={ index } display="flex" flexDir="column" rowGap={ 0.5 }>
+            { subItem.map((navItem) => <NavLink key={ navItem.text } item={ navItem } isDropdownItem/>) }
           </chakra.ul>
         );
       }) }
     </HStack>
   ) : (
-    <chakra.ul display="flex" flexDir="column" rowGap={ 1 }>
+    <chakra.ul display="flex" flexDir="column" rowGap={ 0.5 }>
       { item.subItems.map((subItem) => {
         if (Array.isArray(subItem)) {
           return null;
         }
-        return <NavLink key={ subItem.text } item={ subItem } minH="48px"/>;
+        return <NavLink key={ subItem.text } item={ subItem } isDropdownItem/>;
       }) }
     </chakra.ul>
   );
@@ -55,6 +57,7 @@ const NavLinkGroup = ({ item }: Props) => {
     <Tooltip
       variant="popover"
       content={ content }
+      contentProps={{ p: 2, borderRadius: 'lg' }}
       onOpenChange={ onOpenChange }
       lazyMount={ false }
       positioning={{
@@ -68,14 +71,14 @@ const NavLinkGroup = ({ item }: Props) => {
         listStyleType="none"
         display="flex"
         alignItems="center"
-        px={ 2 }
+        px={ 2.5 }
         py={ 1.5 }
         textStyle="sm"
         fontWeight={ 500 }
         variant="navigation"
         { ...(item.isActive ? { 'data-selected': true } : {}) }
         { ...(open ? { 'data-active': true } : {}) }
-        borderRadius="base"
+        borderRadius="lg"
       >
         { item.text }
         { isHighlighted && (

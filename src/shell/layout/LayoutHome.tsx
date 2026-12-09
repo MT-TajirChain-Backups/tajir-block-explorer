@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import React from 'react';
 
 import type { Props } from './types';
@@ -16,16 +18,14 @@ import * as Layout from './components';
 const LayoutHome = ({ children }: Props) => {
   return (
     <Layout.Root content={ children }>
-      <Layout.Container>
+      <Layout.Container fullWidth>
         <Layout.TopRow/>
         <Layout.NavBar/>
         <HeaderMobile hideSearchButton/>
-        <Layout.MainArea>
+        <Layout.MainArea fullWidth>
           <Layout.SideBar/>
-          <Layout.MainColumn
-            paddingTop={{ base: 3, lg: 6 }}
-          >
-            <HeaderAlert mb={ 3 }/>
+          <Layout.MainColumn noPadding>
+            <HeaderAlert mb={ 3 } mx={{ base: 3, lg: 5 }}/>
             <AppErrorBoundary>
               { children }
             </AppErrorBoundary>

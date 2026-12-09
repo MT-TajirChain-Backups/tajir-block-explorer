@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { BoxProps } from '@chakra-ui/react';
 import React from 'react';
 
@@ -74,7 +76,7 @@ const TxsStats = (props: Props) => {
   }) : null;
 
   return (
-    <StatsContainer mb={ 6 } { ...props } >
+    <StatsContainer mb={ 4 } opacity={ 0.92 } { ...props } >
       { txCount24h && (
         <StatsWidget
           label={ txsStatsQuery.data?.transactions_24h?.title ?

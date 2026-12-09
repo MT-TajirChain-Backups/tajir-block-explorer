@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { chakra } from '@chakra-ui/react';
 import React from 'react';
 
@@ -20,14 +22,36 @@ interface Props {
   className?: string;
   item: NavItem;
   noIcon?: boolean;
+  isDropdownItem?: boolean;
 }
 
-const NavLink = ({ className, item, noIcon }: Props) => {
+const NavLink = ({ className, item, noIcon, isDropdownItem }: Props) => {
   const isInternalLink = isInternalItem(item);
 
   const isActive = 'isActive' in item && item.isActive;
 
   const isHighlighted = checkRouteHighlight(item);
+
+  let linkWidth: string | undefined = '224px';
+  if (noIcon) {
+    linkWidth = 'fit-content';
+  } else if (isDropdownItem) {
+    linkWidth = '196px';
+  }
+
+  let linkPx: number | string = 2;
+  if (noIcon) {
+    linkPx = 2.5;
+  } else if (isDropdownItem) {
+    linkPx = 1.5;
+  }
+
+  let linkPy: number | string = '9px';
+  if (noIcon) {
+    linkPy = 1.5;
+  } else if (isDropdownItem) {
+    linkPy = '6px';
+  }
 
   return (
     <chakra.li
@@ -41,14 +65,21 @@ const NavLink = ({ className, item, noIcon }: Props) => {
         alignItems="center"
         variant="navigation"
         { ...(isActive ? { 'data-selected': true } : {}) }
-        w="224px"
-        px={ 2 }
-        py="9px"
+        w={ linkWidth }
+        minH={ isDropdownItem ? '40px' : undefined }
+        px={ linkPx }
+        py={ linkPy }
         textStyle="sm"
         fontWeight={ 500 }
-        borderRadius="base"
+        borderRadius="lg"
       >
-        { !noIcon && <NavLinkIcon item={ item } mr={ 3 }/> }
+        { !noIcon && (
+          <NavLinkIcon
+            item={ item }
+            mr={ isDropdownItem ? 2 : 3 }
+            boxSize={ isDropdownItem ? '24px' : '30px' }
+          />
+        ) }
         <chakra.span>{ item.text }</chakra.span>
         { isHighlighted && (
           <LightningLabel

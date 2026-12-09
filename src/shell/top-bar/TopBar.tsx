@@ -2,104 +2,70 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { Flex, Separator, Box, HStack } from '@chakra-ui/react';
+import { Flex, Box, HStack } from '@chakra-ui/react';
 import React from 'react';
 
-import { useAppContext } from 'src/shell/app/context';
 import { CONTENT_MAX_WIDTH } from 'src/shell/layout/utils';
 
 import NetworkLogo from 'src/slices/chain/logo/NetworkLogo';
 import TestnetBadge from 'src/slices/chain/TestnetBadge';
+import { useExplorerModeOptional } from 'src/slices/home/hooks/useExplorerMode';
+import ModeSegment from 'src/slices/home/pages/index/ModeSegment';
 
-import CsvExportDownloads from 'src/features/csv-export/components/downloads/CsvExportDownloads';
-import DeFiDropdown from 'src/features/defi-dropdown/components/DeFiDropdown';
-import NetworkAddToWallet from 'src/features/web3-wallet/components/NetworkAddToWallet';
-import useProvider from 'src/features/web3-wallet/hooks/useProvider';
+import UserWalletDesktop from 'src/features/account/components/user-profile/wallet/UserWalletDesktop';
 
 import config from 'src/config';
-import useIsMobile from 'src/shared/hooks/useIsMobile';
-import * as cookies from 'src/shared/storage/cookies';
+import { LanguageSwitcher } from 'src/shared/i18n';
 
-import NetworkMenu from './chain-menu/ChainMenu';
-import Settings from './settings/Settings';
-import TopBarCustomRpc from './TopBarCustomRpc';
-import TopBarStats from './TopBarStats';
+import ThemeToggle from './ThemeToggle';
+
+const isHorizontal = config.shell.navigation.layout === 'horizontal';
 
 const TopBar = () => {
-  const hideAddToWalletButtonCookie = cookies.get(cookies.NAMES.HIDE_ADD_TO_WALLET_BUTTON, useAppContext().cookies);
-  const [ isAddChainButtonVisible, setIsAddChainButtonVisible ] = React.useState(hideAddToWalletButtonCookie !== 'topbar');
-
-  const web3 = useProvider();
-  const isMobile = useIsMobile();
-
-  const hasAddChainButton = Boolean(
-    isAddChainButtonVisible &&
-    web3.data?.provider &&
-    web3.data?.wallet &&
-    config.chain.rpcUrls.length &&
-    config.features.web3Wallet.isEnabled &&
-    !config.features.multichain.isEnabled &&
-    !isMobile,
-  );
-  const hasDeFiDropdown = Boolean(config.features.deFiDropdown.isEnabled);
-
-  const handleAddSuccess = React.useCallback(() => {
-    cookies.set(cookies.NAMES.HIDE_ADD_TO_WALLET_BUTTON, 'topbar', { expires: 3 * 365 });
-    setIsAddChainButtonVisible(false);
-  }, [ ]);
+  const explorerMode = useExplorerModeOptional();
 
   return (
-    // not ideal if scrollbar is visible, but better than having a horizontal scroll
     <Box
-      bgColor={{ _light: 'theme.topbar.bg._light', _dark: 'black' }}
+      bgColor={{ _light: 'theme.topbar.bg._light', _dark: 'theme.topbar.bg._dark' }}
       position="sticky"
+      top={ 0 }
+      zIndex="sticky"
       left={ 0 }
       width="100%"
-      maxWidth="100vw"
+      maxWidth="100%"
       borderBottomWidth="1px"
       borderColor="border.divider"
     >
       <Flex
-        py={{ base: 2.5, lg: 2 }}
+        py={{ base: 2, lg: 2 }}
         px={{ base: 3, lg: 6 }}
-        minH={{ lg: '56px' }}
+        minH={{ lg: isHorizontal ? '48px' : '56px' }}
         m="0 auto"
         justifyContent="space-between"
         alignItems="center"
         maxW={ `${ CONTENT_MAX_WIDTH }px` }
-        position="relative"
+        gap={ 3 }
       >
-        <HStack gap={ 0 } fontSize="xs" flex="1" minW={ 0 }>
-          { Boolean(config.shell.topBar.chainMenu.items || config.features.multichain.isEnabled) && <NetworkMenu/> }
-          { !config.features.multichain.isEnabled ? <TopBarStats/> : <div/> }
-        </HStack>
-        <Flex
-          position="absolute"
-          left="50%"
-          transform="translateX(-50%)"
-          alignItems="center"
-          gap={ 2 }
-        >
-          <NetworkLogo logoHeight="40px"/>
+        <HStack gap={ 2 } flexShrink={ 0 } minW={ 0 }>
+          <NetworkLogo logoHeight={{ base: '24px', lg: '28px' }}/>
           <TestnetBadge/>
-        </Flex>
+        </HStack>
+
         <HStack
+          display={{ base: 'none', lg: 'flex' }}
           alignItems="center"
-          flex="1"
           justifyContent="flex-end"
-          separator={ <Separator mx={{ base: 2, lg: 3 }} height={ 4 }/> }
+          gap={ 2 }
+          minW={ 0 }
         >
-          { (hasAddChainButton || hasDeFiDropdown) && (
-            <HStack>
-              { hasAddChainButton && <NetworkAddToWallet source="Top bar" onAddSuccess={ handleAddSuccess }/> }
-              { hasDeFiDropdown && <DeFiDropdown/> }
-            </HStack>
+          { config.features.connectWallet.isEnabled && (
+            <UserWalletDesktop buttonSize="sm"/>
           ) }
-          <HStack gap={ 0 }>
-            <TopBarCustomRpc/>
-            <CsvExportDownloads/>
-            <Settings/>
-          </HStack>
+          { explorerMode && (
+            <ModeSegment mode={ explorerMode.mode } onChange={ explorerMode.setMode }/>
+          ) }
+          <LanguageSwitcher/>
+          <ThemeToggle/>
         </HStack>
       </Flex>
     </Box>

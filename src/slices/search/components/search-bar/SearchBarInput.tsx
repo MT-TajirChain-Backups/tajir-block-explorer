@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { HTMLChakraProps } from '@chakra-ui/react';
 import { chakra, Center } from '@chakra-ui/react';
 import React from 'react';
@@ -9,6 +11,7 @@ import type { ChangeEvent, FormEvent, FocusEvent } from 'react';
 
 import config from 'src/config';
 import useIsMobile from 'src/shared/hooks/useIsMobile';
+import { useLocaleOptional } from 'src/shared/i18n';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Input } from 'src/toolkit/chakra/input';
@@ -41,6 +44,7 @@ const SearchBarInput = (
   React.useImperativeHandle(ref, () => innerRef.current as HTMLFormElement, []);
   const isMobile = useIsMobile();
 
+  const locale = useLocaleOptional();
   const inputConfig = isHeroBanner ? config.slices.home.heroBanner?.search : undefined;
   const defaultBorderWidth = isHeroBanner ? '0px' : '2px';
 
@@ -84,6 +88,9 @@ const SearchBarInput = (
   }, [ handleKeyPress ]);
 
   const getPlaceholder = () => {
+    if (locale) {
+      return locale.t('ph');
+    }
     const clusterText = nameServicesFeature.isEnabled && nameServicesFeature.clusters.isEnabled ? ' / cluster ' : '';
     return `Search by address / txn hash / block / token${ clusterText }/... `;
   };
@@ -121,7 +128,7 @@ const SearchBarInput = (
       onBlur={ onBlur }
       onClick={ onFormClick }
       w="100%"
-      backgroundColor="bg.primary"
+      bg={ isHeroBanner ? 'bg.primary' : { _light: '#FFFFFF', _dark: 'gray.900' } }
       borderRadius="base"
       position="relative"
       zIndex={ isSuggestOpen ? 'modal' : 'auto' }
@@ -148,13 +155,13 @@ const SearchBarInput = (
             _dark: inputConfig?.border_color?._filled?.[1] ?? inputConfig?.border_color?._filled?.[0] ?? DEFAULT_BORDER_COLOR._dark,
           }}
           color={{ _light: 'black', _dark: 'white' }}
-          backgroundColor={
+          bg={
             isHeroBanner ?
               ({
                 _light: inputConfig?.background?.[0] ?? 'input.bg',
                 _dark: inputConfig?.background?.[1] ?? inputConfig?.background?.[0] ?? 'input.bg',
               }) :
-              { base: 'dialog.bg', lg: 'input.bg' }
+              { _light: '#FFFFFF', _dark: 'gray.900' }
           }
           _placeholderShown={{
             borderColor: {

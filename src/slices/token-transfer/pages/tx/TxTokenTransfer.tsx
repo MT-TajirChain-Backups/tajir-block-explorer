@@ -2,7 +2,7 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { HStack } from '@chakra-ui/react';
+import { Flex, HStack } from '@chakra-ui/react';
 import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
@@ -42,6 +42,16 @@ const LOCAL_TAB_RIGHT_SLOT_PROPS = {
   display: 'flex',
   widthAllocation: 'available' as const,
 };
+
+const TOOLBAR_SURFACE = {
+  mt: 0,
+  pt: 0,
+  pb: 3,
+  mx: 0,
+  px: 0,
+  bg: 'transparent',
+  backgroundColor: 'transparent',
+} as const;
 
 interface Props {
   txQuery: TxQuery;
@@ -89,21 +99,87 @@ const TxTokenTransfer = ({ txQuery, tokenTransferFilter, noCrossChain }: Props) 
     (chainConfig.features.crossChainTxs.isEnabled && crossChainQuery.isPlaceholderData && !noCrossChain),
   );
 
+  const { onFilterChange } = localQuery;
+  const handleTypeFilterChange = React.useCallback((nextValue: Array<TokenType>) => {
+    onFilterChange({ type: nextValue });
+  }, [ onFilterChange ]);
+
+  const rightSlotProps = React.useMemo(() => {
+    if (isLocalTab) {
+      return { ...LOCAL_TAB_RIGHT_SLOT_PROPS, ml: 6 };
+    }
+  }, [ isLocalTab ]);
+
+  const tabsListProps = React.useMemo(() => {
+    return {
+      ...TOOLBAR_SURFACE,
+      marginTop: 0,
+      marginBottom: 0,
+      bgColor: 'transparent',
+    };
+  }, [ ]);
+
+  const showLocalToolbar = Boolean(typeFilter.length || localQuery.data?.items.length);
+
+  const localToolbar = showLocalToolbar ? (
+    <Flex alignItems="center" gap={{ base: 2, lg: 3 }} flexWrap="wrap" w="100%">
+      <HStack gap={{ base: 2, lg: 3 }}>
+        <TokenTransferFilter
+          defaultTypeFilters={ typeFilter }
+          onTypeFilterChange={ handleTypeFilterChange }
+          appliedFiltersNum={ typeFilter.length }
+          isLoading={ txQuery.isPlaceholderData || localQuery.isInitialLoading }
+          chainConfig={ multichainContext?.chain?.app_config }
+        />
+        <ColumnsButton
+          tableColumns={ columnsState.selectableColumns }
+          columns={ columnsState.checkedColumns }
+          onChange={ columnsState.onColumnsChange }
+          onOrderChange={ columnsState.onColumnsReorder }
+          selected={ columnsState.isCustomized }
+          onReset={ columnsState.onColumnsReset }
+          isLoading={ txQuery.isPlaceholderData || localQuery.isInitialLoading }
+        />
+      </HStack>
+      <Pagination ml="auto" { ...localQuery.pagination }/>
+    </Flex>
+  ) : null;
+
+  const localContent = (
+    <TxTokenTransferLocal
+      txQuery={ txQuery }
+      tokenTransferFilter={ tokenTransferFilter }
+      tokenTransferQuery={ localQuery }
+      numActiveFilters={ typeFilter.length }
+      columnsState={ columnsState }
+    />
+  );
+
+  if (!txQuery.isPending && !txQuery.isPlaceholderData && !txQuery.isError && !txQuery.data.status) {
+    return txQuery.socketStatus ? <TxSocketAlert status={ txQuery.socketStatus }/> : <TxPendingAlert/>;
+  }
+
+  // No nested AdaptiveTabsList — it paints bg.primary and sits under the Technical details divider.
+  if (!hasCrossChainTab) {
+    return (
+      <>
+        { localToolbar && (
+          <Flex { ...TOOLBAR_SURFACE } mb={ 1 }>
+            { localToolbar }
+          </Flex>
+        ) }
+        { localContent }
+      </>
+    );
+  }
+
   const tabs = [
     {
       id: 'token_transfers',
       title: 'Transfers',
-      component: (
-        <TxTokenTransferLocal
-          txQuery={ txQuery }
-          tokenTransferFilter={ tokenTransferFilter }
-          tokenTransferQuery={ localQuery }
-          numActiveFilters={ typeFilter.length }
-          columnsState={ columnsState }
-        />
-      ),
+      component: localContent,
     },
-    hasCrossChainTab && {
+    {
       id: 'token_transfers_cross_chain',
       title: 'Cross-chain',
       component: (
@@ -113,70 +189,18 @@ const TxTokenTransfer = ({ txQuery, tokenTransferFilter, noCrossChain }: Props) 
           isLoading={ isTabsLoading }
           tableTop={ ACTION_BAR_HEIGHT_DESKTOP }
           actionBar={ isMobile && crossChainQuery.pagination.isVisible && (
-            <ActionBar>
+            <ActionBar { ...TOOLBAR_SURFACE }>
               <Pagination ml="auto" { ...crossChainQuery.pagination }/>
             </ActionBar>
           ) }
         />
       ),
     },
-  ].filter(Boolean);
-
-  const { onFilterChange } = localQuery;
-  const handleTypeFilterChange = React.useCallback((nextValue: Array<TokenType>) => {
-    onFilterChange({ type: nextValue });
-  }, [ onFilterChange ]);
-
-  const rightSlotProps = React.useMemo(() => {
-    if (tabs.length === 1) {
-      return { ...LOCAL_TAB_RIGHT_SLOT_PROPS, ml: 0 };
-    }
-    if (isLocalTab) {
-      return { ...LOCAL_TAB_RIGHT_SLOT_PROPS, ml: 6 };
-    }
-  }, [ isLocalTab, tabs.length ]);
-
-  const tabsListProps = React.useMemo(() => {
-    return {
-      marginBottom: 0,
-      pt: 6,
-      pb: 3,
-      marginTop: -6,
-    };
-  }, [ ]);
-
-  if (!txQuery.isPending && !txQuery.isPlaceholderData && !txQuery.isError && !txQuery.data.status) {
-    return txQuery.socketStatus ? <TxSocketAlert status={ txQuery.socketStatus }/> : <TxPendingAlert/>;
-  }
+  ];
 
   const rightSlot = (() => {
     if (isLocalTab) {
-      if (!typeFilter.length && !localQuery.data?.items.length) {
-        return null;
-      }
-      return (
-        <>
-          <HStack gap={{ base: 2, lg: 3 }}>
-            <TokenTransferFilter
-              defaultTypeFilters={ typeFilter }
-              onTypeFilterChange={ handleTypeFilterChange }
-              appliedFiltersNum={ typeFilter.length }
-              isLoading={ txQuery.isPlaceholderData || localQuery.isInitialLoading }
-              chainConfig={ multichainContext?.chain?.app_config }
-            />
-            <ColumnsButton
-              tableColumns={ columnsState.selectableColumns }
-              columns={ columnsState.checkedColumns }
-              onChange={ columnsState.onColumnsChange }
-              onOrderChange={ columnsState.onColumnsReorder }
-              selected={ columnsState.isCustomized }
-              onReset={ columnsState.onColumnsReset }
-              isLoading={ txQuery.isPlaceholderData || localQuery.isInitialLoading }
-            />
-          </HStack>
-          <Pagination ml="auto" { ...localQuery.pagination }/>
-        </>
-      );
+      return localToolbar;
     }
 
     if (isMobile) {
@@ -197,7 +221,7 @@ const TxTokenTransfer = ({ txQuery, tokenTransferFilter, noCrossChain }: Props) 
       listProps={ tabsListProps }
       rightSlot={ rightSlot }
       rightSlotProps={ rightSlotProps }
-      stickyEnabled={ !isMobile }
+      stickyEnabled={ false }
     />
   );
 };

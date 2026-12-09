@@ -2,9 +2,13 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { GridItemProps, GridProps } from '@chakra-ui/react';
 import { Flex, Grid, GridItem, Text } from '@chakra-ui/react';
 import React from 'react';
+
+import { ContentCard } from 'src/slices/home/components/cards';
 
 import * as ContainerWithScrollY from 'src/shared/containers/ContainerWithScrollY';
 
@@ -13,15 +17,39 @@ import { Hint } from 'src/toolkit/components/Hint/Hint';
 
 export const ITEM_VALUE_LINE_HEIGHT = { base: '30px', lg: '32px' };
 
-export const Container = (props: GridProps) => {
-  return (
+type ContainerProps = GridProps & {
+
+  /** Skip ContentCard chrome (for nested use inside another card, e.g. tx Technical details). */
+  plain?: boolean;
+};
+
+export const Container = (props: ContainerProps) => {
+  const { mb, mt, plain, ...gridProps } = props;
+
+  const grid = (
     <Grid
       columnGap={ 8 }
       rowGap={{ base: 0, lg: 3 }}
       templateColumns={{ base: 'minmax(0, 1fr)', lg: 'max-content minmax(728px, auto)' }}
       textStyle={{ base: 'sm', lg: 'md' }}
-      { ...props }
+      { ...gridProps }
     />
+  );
+
+  if (plain) {
+    return grid;
+  }
+
+  return (
+    <ContentCard
+      mb={ mb ?? 6 }
+      mt={ mt }
+      px={{ base: 4, lg: 5 }}
+      py={{ base: 4, lg: 5 }}
+      overflow="hidden"
+    >
+      { grid }
+    </ContentCard>
   );
 };
 
@@ -68,7 +96,7 @@ export const ItemValue = ({ children, multiRow = false, ...rest }: ItemValueProp
     <GridItem
       display="flex"
       alignItems="center"
-      pl={{ base: 6, lg: 0 }}
+      ps={{ base: 6, lg: 0 }}
       minH={ ITEM_VALUE_LINE_HEIGHT }
       whiteSpace="nowrap"
       { ...(multiRow ? {

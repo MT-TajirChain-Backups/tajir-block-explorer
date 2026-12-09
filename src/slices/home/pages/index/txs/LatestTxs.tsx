@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -13,6 +15,7 @@ import useNewTxsSocket from 'src/slices/tx/hooks/useTxsSocketTypeAll';
 import { TX } from 'src/slices/tx/stubs/tx';
 
 import config from 'src/config';
+import { useLocale } from 'src/shared/i18n/LocaleProvider';
 import { route } from 'src/shared/router/routes';
 
 import { Link } from 'src/toolkit/chakra/link';
@@ -24,6 +27,7 @@ import LatestTxsItem, { LATEST_TXS_TABLE_MIN_WIDTH } from './LatestTxsItem';
 const zetachainFeature = config.features.zetachain;
 
 const LatestTxs = () => {
+  const { t } = useLocale();
   const txsCount = 5;
   const { data, isPlaceholderData, isError } = useApiQuery('core:homepage_txs', {
     queryOptions: {
@@ -67,7 +71,7 @@ const LatestTxs = () => {
           </Box>
         </AddressHighlightProvider>
         <Flex justifyContent="center">
-          <Link textStyle="sm" loading={ isPlaceholderData } href={ txsUrl } color="yellow.600" textDecor="underline">View all transactions</Link>
+          <Link textStyle="sm" loading={ isPlaceholderData } href={ txsUrl } color="yellow.600" textDecor="underline">{ t('allTx') }</Link>
         </Flex>
       </>
     );
