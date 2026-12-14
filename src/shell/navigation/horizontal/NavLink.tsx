@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { chakra } from '@chakra-ui/react';
 import React from 'react';
 
@@ -71,7 +73,7 @@ const NavLink = ({ className, item, noIcon, isDropdownItem }: Props) => {
         py={ linkPy }
         textStyle="sm"
         fontWeight={ 500 }
-        borderRadius="lg"
+        borderRadius="8px"
       >
         { !noIcon && (
           <NavLinkIcon

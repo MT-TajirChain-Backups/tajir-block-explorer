@@ -2,12 +2,17 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { ThemingConfig } from '@chakra-ui/react';
 
 import type { ExcludeUndefined } from 'src/shared/types/utils';
 
 const shadows: ExcludeUndefined<ThemingConfig['tokens']>['shadows'] = {
   action_bar: { value: '0 4px 4px -4px rgb(0 0 0 / 10%), 0 2px 4px -4px rgb(0 0 0 / 6%)' },
+  // Soft lift for list/table cards (tjrscan-inspired, lighter than --shadow)
+  card: { value: '0 8px 28px rgba(14, 30, 25, 0.06)' },
+  'card-dark': { value: '0 10px 28px rgba(0, 0, 0, 0.35)' },
   size: {
     xs: { value: '0px 0px 0px 1px rgba(0, 0, 0, 0.05)' },
     sm: { value: '0px 1px 2px 0px rgba(0, 0, 0, 0.05)' },

@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -46,7 +48,7 @@ const LatestTxs = () => {
     return (
       <>
         <AddressHighlightProvider>
-          <Box mb={ 3 } textStyle="sm">
+          <Box mb={ 3 } textStyle="sm" w="100%" minW={ 0 } overflow="hidden">
             <TableContainerScrollable>
               <SocketNewItemsNotice
                 borderBottomRadius={ 0 }

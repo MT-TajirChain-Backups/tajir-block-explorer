@@ -2,9 +2,13 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { Box } from '@chakra-ui/react';
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
+import { Box, Flex } from '@chakra-ui/react';
 import type { FormEvent } from 'react';
 import React from 'react';
+
+import { TOOL_PILL_H, toolPillShell } from 'src/shell/top-bar/toolPill';
 
 import useQuickSearchQuery from 'src/slices/search/hooks/useQuickSearchQuery';
 import { getRecentSearchKeywords, saveToRecentKeywords } from 'src/slices/search/utils/recent-search-keywords';
@@ -15,7 +19,6 @@ import type { Route } from 'src/shared/router/routes';
 import { useRouter } from 'src/shared/router/useRouter';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
-import { Button } from 'src/toolkit/chakra/button';
 import {
   DrawerRoot,
   DrawerTrigger,
@@ -121,17 +124,21 @@ const SearchBarMobile = ({ isHeroBanner, onGoToSearchResults }: Props) => {
     );
   } else {
     trigger = (
-      <Button
-        variant="header"
-        flexShrink={ 0 }
-        p={ 0 }
+      <Flex
+        as="button"
+        { ...toolPillShell }
+        justifyContent="center"
+        w={ TOOL_PILL_H }
+        px={ 0 }
+        aria-label="Search"
       >
         <SpriteIcon
           name="search"
-          boxSize={ 6 }
+          boxSize={ 4 }
+          color="text.secondary"
           flexShrink={ 0 }
         />
-      </Button>
+      </Flex>
     );
   }
 

@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import * as guards from './guards';
 import { factory } from './utils';
 
@@ -30,6 +32,7 @@ export const validatorDetails = factory([ guards.validatorDetails ]);
 export const gasTracker = factory([ guards.gasTracker ]);
 export const hotContracts = factory([ guards.hotContracts ]);
 export const l1Holders = factory([ guards.l1Holders ]);
+export const verifiedWallets = factory([ guards.verifiedWallets ]);
 export const advancedFilter = factory([ guards.advancedFilter ]);
 export const dataAvailability = factory([ guards.dataAvailability ]);
 export const login = factory([ guards.login ]);

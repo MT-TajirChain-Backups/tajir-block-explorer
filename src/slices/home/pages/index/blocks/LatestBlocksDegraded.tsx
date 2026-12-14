@@ -2,7 +2,9 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { Box, Flex, VStack } from '@chakra-ui/react';
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
+import { Box, Flex } from '@chakra-ui/react';
 import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
@@ -53,16 +55,17 @@ const LatestBlocksDegraded = ({ maxNum }: Props) => {
 
   return (
     <>
-      <VStack gap={ 2 } mb={ 3 } overflow="hidden" alignItems="stretch">
+      <Box mb={ 3 } overflow="hidden" minW={ 0 }>
         { items.map(((block, index) => (
           <LatestBlocksItem
             key={ block.height + (isLoading ? String(index) : '') }
             block={ block }
             isLoading={ isLoading }
             animation={ initialList.getAnimationProp(block) }
+            isLast={ index === items.length - 1 }
           />
         ))) }
-      </VStack>
+      </Box>
       <Flex justifyContent="center">
         <Link textStyle="sm" href={ route({ pathname: '/blocks' }) } loading={ isLoading }>View all blocks</Link>
       </Flex>

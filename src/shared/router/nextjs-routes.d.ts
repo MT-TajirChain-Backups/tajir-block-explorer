@@ -32,6 +32,7 @@ declare module "nextjs-routes" {
     | StaticRoute<"/api/metrics">
     | StaticRoute<"/api/monitoring/invalid-api-schema">
     | StaticRoute<"/api/proxy">
+    | StaticRoute<"/api/tjr-token-balances">
     | DynamicRoute<"/api/tokens/[hash]/instances/[id]/media-type", { "hash": string; "id": string }>
     | StaticRoute<"/apps">
     | DynamicRoute<"/apps/[id]", { "id": string }>
@@ -45,6 +46,7 @@ declare module "nextjs-routes" {
     | StaticRoute<"/block/countdown">
     | DynamicRoute<"/block/countdown/[height]", { "height": string }>
     | StaticRoute<"/blocks">
+    | StaticRoute<"/bug-bounty">
     | DynamicRoute<"/bridge/[bridgeId]/cross-chain-tx/[id]", { "bridgeId": string; "id": string }>
     | DynamicRoute<"/cc/tx/[hash]", { "hash": string }>
     | DynamicRoute<"/chain/[chain_slug_or_id]/accounts/label/[slug]", { "chain_slug_or_id": string; "slug": string }>
@@ -60,6 +62,7 @@ declare module "nextjs-routes" {
     | StaticRoute<"/chakra">
     | StaticRoute<"/contract-verification">
     | StaticRoute<"/deposits">
+    | StaticRoute<"/developers">
     | StaticRoute<"/dispute-games">
     | StaticRoute<"/ecosystems">
     | StaticRoute<"/epochs">
@@ -72,6 +75,7 @@ declare module "nextjs-routes" {
     | StaticRoute<"/interop-messages">
     | StaticRoute<"/l1-holders">
     | DynamicRoute<"/l1-holders/[hash]", { "hash": string }>
+    | StaticRoute<"/learn">
     | StaticRoute<"/login">
     | StaticRoute<"/name-services">
     | DynamicRoute<"/name-services/clusters/[name]", { "name": string }>
@@ -99,6 +103,8 @@ declare module "nextjs-routes" {
     | StaticRoute<"/uptime">
     | StaticRoute<"/validators">
     | DynamicRoute<"/validators/[id]", { "id": string }>
+    | StaticRoute<"/verified">
+    | DynamicRoute<"/verified/[id]", { "id": string }>
     | StaticRoute<"/verified-contracts">
     | StaticRoute<"/visualize/sol2uml">
     | StaticRoute<"/withdrawals">;

@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, chakra, Flex } from '@chakra-ui/react';
 import React from 'react';
 
@@ -33,8 +35,8 @@ const NavigationDesktop = () => {
         m="0 auto"
         gap={ 3 }
       >
-        <chakra.nav ml="auto" minW={ 0 }>
-          <Flex as="ul" columnGap={ 1 } alignItems="center" flexWrap="wrap" justifyContent="flex-end">
+        <chakra.nav minW={ 0 } flex="1">
+          <Flex as="ul" columnGap={ 1 } alignItems="center" flexWrap="wrap" justifyContent="flex-start">
             { mainNavItems.map((item) => {
               if (isGroupItem(item)) {
                 return <NavLinkGroup key={ item.text } item={ item }/>;
@@ -44,7 +46,7 @@ const NavigationDesktop = () => {
             }) }
           </Flex>
         </chakra.nav>
-        <Flex gap={ 2 } _empty={{ display: 'none' }} flexShrink={ 0 }>
+        <Flex gap={ 2 } _empty={{ display: 'none' }} flexShrink={ 0 } ml="auto">
           <NavigationPromoBanner/>
         </Flex>
       </Flex>

@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import {
   Text,
   HStack,
@@ -23,9 +25,10 @@ type Props = {
   item: NavGroupItem;
   onClick: () => void;
   isExpanded?: boolean;
+  noIcon?: boolean;
 };
 
-const NavLinkGroup = ({ item, onClick, isExpanded }: Props) => {
+const NavLinkGroup = ({ item, onClick, isExpanded, noIcon }: Props) => {
   const styleProps = useNavLinkStyleProps({ isActive: item.isActive, isExpanded });
 
   const isHighlighted = checkRouteHighlight(item.subItems);
@@ -42,10 +45,10 @@ const NavLinkGroup = ({ item, onClick, isExpanded }: Props) => {
       >
         <Flex justifyContent="space-between" width="100%" alignItems="center" pr={ 1 }>
           <HStack gap={ 0 } overflow="hidden">
-            <NavLinkIcon item={ item }/>
+            { !noIcon && <NavLinkIcon item={ item }/> }
             <Text
               { ...styleProps.textProps }
-              ml={ 3 }
+              ml={ noIcon ? 0 : 3 }
             >
               { item.text }
             </Text>

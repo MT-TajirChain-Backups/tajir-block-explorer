@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, chakra } from '@chakra-ui/react';
 import React from 'react';
 import type { WatchAssetParams } from 'viem';
@@ -13,6 +15,7 @@ import { WALLETS_INFO } from 'src/features/web3-wallet/types/wallets';
 import useRewardsActivity from 'src/features/rewards/hooks/useRewardsActivity';
 import useProvider from 'src/features/web3-wallet/hooks/useProvider';
 import useSwitchOrAddChain from 'src/features/web3-wallet/hooks/useSwitchOrAddChain';
+import getFriendlyWalletError from 'src/features/web3-wallet/utils/get-friendly-wallet-error';
 
 import config from 'src/config';
 import * as analytics from 'src/shared/analytics';
@@ -108,9 +111,10 @@ const TokenAddToWallet = ({ className, token, tokenId, isLoading, variant = 'ico
         });
       }
     } catch (error) {
+      const friendly = getFriendlyWalletError(error);
       toaster.error({
-        title: 'Error',
-        description: (error as Error)?.message || 'Something went wrong',
+        title: friendly.title,
+        description: friendly.description,
       });
     }
   }, [ wallet, token, tokenId, switchOrAddChain, provider, trackUsage ]);

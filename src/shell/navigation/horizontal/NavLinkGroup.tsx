@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { HStack, chakra, Separator } from '@chakra-ui/react';
 import React from 'react';
 
@@ -78,7 +80,7 @@ const NavLinkGroup = ({ item }: Props) => {
         variant="navigation"
         { ...(item.isActive ? { 'data-selected': true } : {}) }
         { ...(open ? { 'data-active': true } : {}) }
-        borderRadius="lg"
+        borderRadius="8px"
       >
         { item.text }
         { isHighlighted && (

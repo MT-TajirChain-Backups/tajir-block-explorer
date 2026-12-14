@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Flex, Box, HStack } from '@chakra-ui/react';
 import React from 'react';
 
@@ -10,6 +12,7 @@ import { CONTENT_MAX_WIDTH } from 'src/shell/layout/utils';
 import NetworkLogo from 'src/slices/chain/logo/NetworkLogo';
 import TestnetBadge from 'src/slices/chain/TestnetBadge';
 import { useExplorerModeOptional } from 'src/slices/home/hooks/useExplorerMode';
+import useExplorerModeChange from 'src/slices/home/hooks/useExplorerModeChange';
 import ModeSegment from 'src/slices/home/pages/index/ModeSegment';
 
 import UserWalletDesktop from 'src/features/account/components/user-profile/wallet/UserWalletDesktop';
@@ -23,6 +26,7 @@ const isHorizontal = config.shell.navigation.layout === 'horizontal';
 
 const TopBar = () => {
   const explorerMode = useExplorerModeOptional();
+  const handleModeChange = useExplorerModeChange();
 
   return (
     <Box
@@ -33,8 +37,7 @@ const TopBar = () => {
       left={ 0 }
       width="100%"
       maxWidth="100%"
-      borderBottomWidth="1px"
-      borderColor="border.divider"
+      display={{ base: 'none', lg: 'block' }}
     >
       <Flex
         py={{ base: 2, lg: 2 }}
@@ -62,7 +65,7 @@ const TopBar = () => {
             <UserWalletDesktop buttonSize="sm"/>
           ) }
           { explorerMode && (
-            <ModeSegment mode={ explorerMode.mode } onChange={ explorerMode.setMode }/>
+            <ModeSegment mode={ explorerMode.mode } onChange={ handleModeChange }/>
           ) }
           <LanguageSwitcher/>
           <ThemeToggle/>

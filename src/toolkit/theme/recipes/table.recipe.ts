@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { defineSlotRecipe } from '@chakra-ui/react';
 
 export const recipe = defineSlotRecipe({
@@ -37,11 +39,13 @@ export const recipe = defineSlotRecipe({
         columnHeader: {
           color: 'table.header.fg',
           backgroundColor: 'table.header.bg',
+          borderBottomWidth: '1px',
+          borderColor: 'border.divider',
           _first: {
-            borderTopLeftRadius: '8px',
+            borderTopLeftRadius: '6px',
           },
           _last: {
-            borderTopRightRadius: '8px',
+            borderTopRightRadius: '6px',
           },
         },
         cell: {
@@ -51,6 +55,16 @@ export const recipe = defineSlotRecipe({
         row: {
           // Match white ListCard / page cards (page surface is gray)
           bg: { _light: 'white', _dark: 'bg.primary' },
+          transitionProperty: 'background-color',
+          transitionDuration: 'fast',
+          _hover: {
+            bg: 'table.row.hover',
+          },
+          _last: {
+            '& td': {
+              borderBottomWidth: 0,
+            },
+          },
         },
       },
     },

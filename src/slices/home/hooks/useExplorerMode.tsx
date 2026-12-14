@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import React from 'react';
 
 export type ExplorerMode = 'simple' | 'advanced';
@@ -27,15 +29,20 @@ type ExplorerModeContextValue = {
   setMode: (mode: ExplorerMode) => void;
   isAdvanced: boolean;
   isSimple: boolean;
+
+  /** False until localStorage mode has been read on the client. */
+  isReady: boolean;
 };
 
 const ExplorerModeContext = React.createContext<ExplorerModeContextValue | null>(null);
 
 export function ExplorerModeProvider({ children }: { children: React.ReactNode }) {
   const [ mode, setModeState ] = React.useState<ExplorerMode>('simple');
+  const [ isReady, setIsReady ] = React.useState(false);
 
   React.useEffect(() => {
     setModeState(readMode());
+    setIsReady(true);
   }, []);
 
   const setMode = React.useCallback((next: ExplorerMode) => {
@@ -50,7 +57,8 @@ export function ExplorerModeProvider({ children }: { children: React.ReactNode }
     setMode,
     isAdvanced: mode === 'advanced',
     isSimple: mode === 'simple',
-  }), [ mode, setMode ]);
+    isReady,
+  }), [ mode, setMode, isReady ]);
 
   return (
     <ExplorerModeContext.Provider value={ value }>

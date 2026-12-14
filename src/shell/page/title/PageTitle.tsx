@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { JsxStyleProps } from '@chakra-ui/react';
 import { Flex, chakra } from '@chakra-ui/react';
 import { debounce } from 'es-toolkit';
@@ -26,11 +28,14 @@ interface Props {
   secondRowProps?: JsxStyleProps;
   isLoading?: boolean;
   withTextAd?: boolean;
+
+  /** Outer margin; use 0 when the title sits inside a ContentCard. */
+  mb?: JsxStyleProps['mb'];
 };
 
 const TEXT_MAX_LINES = 1;
 
-const PageTitle = ({ title, contentAfter, withTextAd, className, isLoading = false, afterTitle, beforeTitle, secondRow, secondRowProps }: Props) => {
+const PageTitle = ({ title, contentAfter, withTextAd, className, isLoading = false, afterTitle, beforeTitle, secondRow, secondRowProps, mb = 6 }: Props) => {
   const tooltip = useDisclosure();
   const isMobile = useIsMobile();
   const [ isTextTruncated, setIsTextTruncated ] = React.useState(false);
@@ -76,7 +81,7 @@ const PageTitle = ({ title, contentAfter, withTextAd, className, isLoading = fal
   }, [ tooltip ]);
 
   return (
-    <Flex className={ className } flexDir="column" rowGap={ 3 } mb={ 6 }>
+    <Flex className={ className } flexDir="column" rowGap={ 3 } mb={ mb }>
       <Flex
         flexDir="row"
         flexWrap="wrap"

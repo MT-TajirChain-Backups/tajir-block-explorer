@@ -4,12 +4,15 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import React from 'react';
 
 import * as analytics from 'src/shared/analytics';
 
 import { toaster } from 'src/toolkit/chakra/toaster';
 
+import getFriendlyWalletError from '../utils/get-friendly-wallet-error';
 import useAddChain from './useAddChain';
 import useProvider from './useProvider';
 import useSwitchChain from './useSwitchChain';
@@ -34,8 +37,8 @@ export default function useAddChainClick({ source, onSuccess }: Props) {
       await switchChain();
 
       toaster.success({
-        title: 'Success',
-        description: 'Successfully added network to your wallet',
+        title: 'Network added',
+        description: 'Tajir Chain is now available in your wallet.',
       });
 
       analytics.logEvent(analytics.EventTypes.ADD_TO_WALLET, {
@@ -46,9 +49,10 @@ export default function useAddChainClick({ source, onSuccess }: Props) {
 
       onSuccess?.();
     } catch (error) {
+      const friendly = getFriendlyWalletError(error);
       toaster.error({
-        title: 'Error',
-        description: (error as Error)?.message || 'Something went wrong',
+        title: friendly.title,
+        description: friendly.description,
       });
     }
   }, [ addChain, provider, wallet, switchChain, source, onSuccess ]);

@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 // Config-free theme defaults: the runtime theme composes them with the app config in ./colors.ts,
 // the design-readout color map reads them as they are (tools/design-readout/).
 
@@ -54,7 +56,7 @@ export const SEMANTIC_TOKENS_DEFAULT = {
       primary: { value: { _light: '{colors.theme.bg.primary._light}', _dark: '{colors.theme.bg.primary._dark}' } },
     },
     border: {
-      divider: { value: { _light: '{colors.blackAlpha.100}', _dark: '{colors.whiteAlpha.100}' } },
+      divider: { value: { _light: 'rgba(14, 30, 25, 0.10)', _dark: '{colors.whiteAlpha.100}' } },
       error: { value: '{colors.red.500}' },
     },
     icon: {
@@ -475,15 +477,20 @@ export const SEMANTIC_TOKENS_DEFAULT = {
     },
     table: {
       header: {
-        bg: { value: { _light: '{colors.blackAlpha.100}', _dark: '{colors.whiteAlpha.200}' } },
+        // Flat header (no gray bar) so row hover stays clear — border does the separation
+        bg: { value: { _light: '{colors.white}', _dark: '{colors.bg.primary}' } },
         fg: { value: { _light: '{colors.blackAlpha.700}', _dark: '{colors.whiteAlpha.700}' } },
+      },
+      row: {
+        // Soft tinted hover (tjrscan glass2 tone), readable on white rows
+        hover: { value: { _light: 'rgba(14, 30, 25, 0.05)', _dark: 'rgba(255, 255, 255, 0.06)' } },
       },
     },
     checkbox: {
       control: {
         border: {
-          DEFAULT: { value: { _light: '{colors.gray.100}', _dark: '{colors.gray.700}' } },
-          hover: { value: { _light: '{colors.gray.200}', _dark: '{colors.gray.500}' } },
+          DEFAULT: { value: { _light: 'rgba(14, 30, 25, 0.28)', _dark: '{colors.gray.700}' } },
+          hover: { value: { _light: 'rgba(14, 30, 25, 0.40)', _dark: '{colors.gray.500}' } },
           readOnly: { value: { _light: '{colors.gray.200}', _dark: '{colors.gray.800}' } },
         },
       },

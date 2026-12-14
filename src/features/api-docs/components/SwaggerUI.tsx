@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 const SwaggerUIReact = dynamic(() => import('swagger-ui-react'), {
   loading: () => <ContentLoader/>,
   ssr: false,
@@ -17,11 +19,10 @@ import type { SwaggerRequest } from '../types/client';
 import { ContentLoader } from 'src/toolkit/components/loaders/ContentLoader';
 
 import 'swagger-ui-react/swagger-ui.css';
-import { ExtendedOpsFilterPlugin } from './plugins/ExtendedOpsFilterPlugin';
 import { KeepFirstTagOnlyPlugin } from './plugins/KeepFirstTagOnlyPlugin';
 import { NeverShowInfoPlugin } from './plugins/NeverShowInfoPlugin';
 
-const PLUGINS = [ NeverShowInfoPlugin, KeepFirstTagOnlyPlugin, ExtendedOpsFilterPlugin ];
+const PLUGINS = [ NeverShowInfoPlugin, KeepFirstTagOnlyPlugin ];
 
 interface Props {
   url: string;
@@ -114,14 +115,6 @@ const SwaggerUI = ({ url, requestInterceptor }: Props) => {
       color: useToken('colors', 'text_.secondary'),
       wordBreak: 'break-all',
     },
-
-    // FILTER
-    '& .swagger-ui .filter .operation-filter-input': {
-      bgColor: 'transparent',
-      maxW: 'none',
-      color: mainColor,
-      borderColor,
-    },
   };
 
   return (
@@ -130,7 +123,6 @@ const SwaggerUI = ({ url, requestInterceptor }: Props) => {
         url={ url }
         plugins={ PLUGINS }
         requestInterceptor={ requestInterceptor }
-        filter
       />
     </Box>
   );

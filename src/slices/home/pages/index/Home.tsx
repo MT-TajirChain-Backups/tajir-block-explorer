@@ -2,8 +2,6 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-// SPDX-License-Identifier: LicenseRef-Blockscout
-
 import { Box, Flex } from '@chakra-ui/react';
 import React from 'react';
 
@@ -19,7 +17,6 @@ import config from 'src/config';
 import useIsMobile from 'src/shared/hooks/useIsMobile';
 
 import LatestBlocks from './blocks/LatestBlocks';
-import ChainIndicators from './charts/ChainIndicators';
 import HeroBanner from './HeroBanner';
 import HomeBiz from './HomeBiz';
 import HomeDataCards from './HomeDataCards';
@@ -77,25 +74,28 @@ const Home = () => {
             mt={{ base: 10, lg: 12 }}
           >
             { isAdvanced ? (
-              <Flex mt={ 0 } direction={{ base: 'column', lg: 'row' }} columnGap={ 8 } rowGap={ 6 }>
-                <Box flexShrink={ 0 } w={{ lg: '360px' }}>
-                  <ContentCard p={{ base: 3, lg: 4 }}>
+              <Flex
+                mt={ 0 }
+                direction={{ base: 'column', lg: 'row' }}
+                alignItems="stretch"
+                columnGap={ 6 }
+                rowGap={ 6 }
+                w="100%"
+                minW={ 0 }
+              >
+                <Box flexShrink={ 0 } w={{ base: '100%', lg: '320px' }} maxW={{ lg: '320px' }} minW={ 0 }>
+                  <ContentCard p={{ base: 3, lg: 4 }} overflow="hidden">
                     { leftWidget }
                   </ContentCard>
-                  <Box mt={ 4 }>
-                    <ContentCard p={{ base: 3, lg: 4 }} overflow="hidden">
-                      <ChainIndicators/>
-                    </ContentCard>
-                  </Box>
                 </Box>
-                <Box flexGrow={ 1 } minW={ 0 }>
-                  <ContentCard p={{ base: 3, lg: 4 }}>
+                <Box flex="1" minW={ 0 } overflow="hidden">
+                  <ContentCard p={{ base: 3, lg: 4 }} overflow="hidden">
                     <Transactions/>
                   </ContentCard>
                 </Box>
               </Flex>
             ) : (
-              <ContentCard p={{ base: 3, lg: 4 }}>
+              <ContentCard p={{ base: 3, lg: 4 }} overflow="hidden">
                 <Transactions/>
               </ContentCard>
             ) }

@@ -2,8 +2,6 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-// SPDX-License-Identifier: LicenseRef-Blockscout
-
 import { Box, Grid, Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -16,18 +14,7 @@ import { useLocale } from 'src/shared/i18n/LocaleProvider';
 
 import { toaster } from 'src/toolkit/chakra/toaster';
 
-function focusHeroSearch(t: (key: 'ph') => string) {
-  const input = document.querySelector<HTMLInputElement>('#hero-search input, #hero-search [type="search"]');
-  if (input) {
-    input.focus();
-    input.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    return;
-  }
-  toaster.create({
-    title: t('ph'),
-    type: 'info',
-  });
-}
+import { focusHeroSearch } from '../../utils/focus-hero-search';
 
 const HomeTasks = () => {
   const { t } = useLocale();
@@ -62,8 +49,8 @@ const HomeTasks = () => {
   ]), [ t ]);
 
   const handleFocus = React.useCallback(() => {
-    focusHeroSearch(t);
-  }, [ t ]);
+    focusHeroSearch();
+  }, []);
 
   const handleAddNet = React.useCallback(async() => {
     if (!wallet) {

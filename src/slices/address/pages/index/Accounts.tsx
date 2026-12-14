@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import BigNumber from 'bignumber.js';
 import React from 'react';
 
@@ -9,6 +11,7 @@ import ActionBar, { ACTION_BAR_HEIGHT_DESKTOP } from 'src/shell/page/action-bar/
 import PageTitle from 'src/shell/page/title/PageTitle';
 
 import { TOP_ADDRESS } from 'src/slices/address/stubs/address';
+import { ListCard } from 'src/slices/home/components/cards';
 
 import DataList from 'src/shared/lists/DataList';
 import getItemIndex from 'src/shared/lists/get-item-index';
@@ -52,16 +55,20 @@ const Accounts = () => {
   }, [ data?.total_supply ]);
 
   const content = data?.items ? (
-    <TableContainerScrollable>
-      <AddressesTable
-        top={ pagination.isVisible ? ACTION_BAR_HEIGHT_DESKTOP : 0 }
-        items={ data.items }
-        totalSupply={ totalSupply }
-        pageStartIndex={ pageStartIndex }
-        isLoading={ isInitialLoading }
-        resetKey={ queryHash }
-      />
-    </TableContainerScrollable>
+    <ListCard>
+      <TableContainerScrollable>
+        <AddressesTable
+          top={ pagination.isVisible ? ACTION_BAR_HEIGHT_DESKTOP : 0 }
+          items={ data.items }
+          totalSupply={ totalSupply }
+          pageStartIndex={ pageStartIndex }
+          isLoading={ isInitialLoading }
+          resetKey={ queryHash }
+          // ListCard overflow clips sticky headers and overlaps the first row.
+          stickyHeader={ false }
+        />
+      </TableContainerScrollable>
+    </ListCard>
   ) : null;
 
   return (

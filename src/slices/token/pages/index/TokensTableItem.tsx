@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Flex } from '@chakra-ui/react';
 import BigNumber from 'bignumber.js';
 import React from 'react';
@@ -84,79 +86,84 @@ const TokensTableItem = ({
 
   return (
     <TableRow className="group">
-      <TableCell>
-        <Flex alignItems="flex-start">
-          <Skeleton
-            loading={ isLoading }
+      <TableCell verticalAlign="top">
+        <Skeleton
+          loading={ isLoading }
+          textStyle="sm"
+          fontWeight={ 600 }
+          display="inline-block"
+          minW={ 6 }
+          lineHeight="24px"
+          my="2px"
+        >
+          { getItemIndex(index, page) }
+        </Skeleton>
+      </TableCell>
+      <TableCell verticalAlign="top">
+        <Flex overflow="hidden" flexDir="column" rowGap={ 2 }>
+          <TokenEntity
+            token={ token }
+            chain={ chainInfo }
+            isLoading={ isLoading }
+            jointSymbol
+            noCopy
             textStyle="sm"
-            fontWeight={ 600 }
-            mr={ 3 }
-            minW="28px"
-          >
-            { getItemIndex(index, page) }
-          </Skeleton>
-          <Flex overflow="hidden" flexDir="column" rowGap={ 2 }>
-            <TokenEntity
-              token={ token }
-              chain={ chainInfo }
-              isLoading={ isLoading }
-              jointSymbol
-              noCopy
-              textStyle="sm"
-              fontWeight="700"
-              noLink={ type === 'NATIVE' }
-            />
-            { type !== 'NATIVE' && (
-              <Flex columnGap={ 2 } py="5px" alignItems="center">
-                <AddressEntity
-                  address={ tokenAddress }
-                  isLoading={ isLoading }
-                  noIcon
-                  textStyle="sm"
-                  fontWeight={ 500 }
-                  link={{ variant: 'secondary' }}
-                />
-                <TokenAddToWallet
-                  token={ token }
-                  isLoading={ isLoading }
-                  iconSize={ 5 }
-                  opacity={ 0 }
-                  _groupHover={{ opacity: 1 }}
-                  chainConfig={ chainInfo?.app_config }
-                />
-              </Flex>
-            ) }
-            <Flex columnGap={ 1 }>
-              <Tag loading={ isLoading }>{ getTokenTypeName(type, chainInfo?.app_config) }</Tag>
-              { bridgedChainTag && <Tag loading={ isLoading }>{ bridgedChainTag }</Tag> }
+            fontWeight="700"
+            noLink={ type === 'NATIVE' }
+          />
+          { type !== 'NATIVE' && (
+            <Flex columnGap={ 2 } py="5px" alignItems="center">
+              <AddressEntity
+                address={ tokenAddress }
+                isLoading={ isLoading }
+                noIcon
+                textStyle="sm"
+                fontWeight={ 500 }
+                link={{ variant: 'secondary' }}
+              />
+              <TokenAddToWallet
+                token={ token }
+                isLoading={ isLoading }
+                iconSize={ 5 }
+                opacity={ 0 }
+                _groupHover={{ opacity: 1 }}
+                chainConfig={ chainInfo?.app_config }
+              />
             </Flex>
+          ) }
+          <Flex columnGap={ 1 }>
+            <Tag loading={ isLoading }>{ getTokenTypeName(type, chainInfo?.app_config) }</Tag>
+            { bridgedChainTag && <Tag loading={ isLoading }>{ bridgedChainTag }</Tag> }
           </Flex>
         </Flex>
       </TableCell>
-      <TableCell isNumeric>
+      <TableCell isNumeric verticalAlign="top">
         { exchangeRate ? (
           <SimpleValue
             value={ BigNumber(exchangeRate) }
             accuracy={ 4 }
             loading={ isLoading }
             prefix="$"
+            lineHeight="24px"
           />
         ) : null }
       </TableCell>
-      <TableCell isNumeric>
+      <TableCell isNumeric verticalAlign="top">
         { marketCap && (
           <SimpleValue
             value={ BigNumber(marketCap) }
             loading={ isLoading }
             prefix="$"
             accuracy={ DEFAULT_ACCURACY_USD }
+            lineHeight="24px"
           />
         ) }
       </TableCell>
-      <TableCell isNumeric>
+      <TableCell isNumeric verticalAlign="top">
         <Skeleton
           loading={ isLoading }
           display="inline-block"
+          lineHeight="24px"
         >
           { Number(holdersCount).toLocaleString() }
         </Skeleton>

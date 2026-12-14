@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 /* eslint-disable max-len */
 
 import type { OgTemplateValue, TemplateValue } from '../types';
@@ -355,6 +357,56 @@ export const TEMPLATE_MAP: Record<Route['pathname'], RouteTemplateRecord> = {
       },
       description: {
         'default': 'Explore the %chain_explorer_title% API documentation and access %chain_name% blockchain data programmatically through explorer APIs.',
+      },
+    },
+  },
+  '/developers': {
+    metadata: {
+      title: {
+        'default': '%chain_name% developers - network details and tools',
+      },
+      description: {
+        'default': 'Everything you need to connect an app or wallet to %chain_name%: RPC, chain ID, API docs, contract verification and more.',
+      },
+    },
+  },
+  '/bug-bounty': {
+    metadata: {
+      title: {
+        'default': '%chain_name% bug bounty program',
+      },
+      description: {
+        'default': 'Help keep TJRscan and Tajir Chain safe. Report security issues responsibly and earn rewards.',
+      },
+    },
+  },
+  '/learn': {
+    metadata: {
+      title: {
+        'default': '%chain_name% learn - glossary and guides',
+      },
+      description: {
+        'default': 'Learn how to confirm a payment on %chain_name% and what common blockchain terms mean in plain language.',
+      },
+    },
+  },
+  '/verified': {
+    metadata: {
+      title: {
+        'default': '%chain_name% verified wallets - TJR allocation',
+      },
+      description: {
+        'default': 'Official TJR allocation wallets with verified names, balances and purposes.',
+      },
+    },
+  },
+  '/verified/[id]': {
+    metadata: {
+      title: {
+        'default': '%chain_name% verified wallet',
+      },
+      description: {
+        'default': 'Official TJR allocation wallet details on %chain_name%.',
       },
     },
   },
@@ -999,6 +1051,16 @@ export const TEMPLATE_MAP: Record<Route['pathname'], RouteTemplateRecord> = {
     metadata: {
       title: {
         'default': '%chain_name% node API app config',
+      },
+      description: {
+        'default': DESCRIPTION_DEFAULT,
+      },
+    },
+  },
+  '/api/tjr-token-balances': {
+    metadata: {
+      title: {
+        'default': '%chain_name% node API TJR token balances',
       },
       description: {
         'default': DESCRIPTION_DEFAULT,

@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 // Config-free theme defaults: the runtime theme composes them with the app config in ./colors.ts,
 // the design-readout color map reads them as they are (tools/design-readout/).
 
@@ -110,7 +112,7 @@ export const DEFAULT_THEME_COLORS = {
   stats: {
     bg: {
       // Hex — `{colors.white}` / `{colors.gray.50}` links break in this map (same as bg.primary)
-      _light: { value: '#F7FAFC' }, // gray.50 — home stats / chart widgets
+      _light: { value: '#FFFFFF' }, // card white — stats / chart widgets
       _dark: { value: '#131415' }, // Card Black
     },
   },

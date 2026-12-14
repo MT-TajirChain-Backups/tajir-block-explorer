@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Flex, Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -23,9 +25,10 @@ interface Props {
   chartQuery: UseFetchChartDataResult;
   title: string;
   hint?: string;
+  chartHeight?: { base?: string; lg?: string } | string;
 }
 
-const ChainIndicatorsChart = ({ isLoading: isLoadingProp, value, valueDiff, chartQuery, title, hint }: Props) => {
+const ChainIndicatorsChart = ({ isLoading: isLoadingProp, value, valueDiff, chartQuery, title, hint, chartHeight }: Props) => {
   const isLoading = isLoadingProp || chartQuery.isPending;
 
   const valueTitleElement = (() => {
@@ -73,7 +76,7 @@ const ChainIndicatorsChart = ({ isLoading: isLoadingProp, value, valueDiff, char
         { valueTitleElement }
         { valueDiffElement }
       </Flex>
-      <Flex h={{ base: '80px', lg: '110px' }} alignItems="flex-start" flexGrow={ 1 }>
+      <Flex h={ chartHeight ?? { base: '80px', lg: '110px' } } alignItems="flex-start" flexGrow={ 1 }>
         <ChainIndicatorChartContainer { ...chartQuery } isPending={ isLoading }/>
       </Flex>
     </Flex>

@@ -89,6 +89,7 @@ The value is used as set: apostrophes and single-quoted attribute values stay as
   - [Gas tracker](#gas-tracker)
   - [Get gas button](#get-gas-button)
   - [Hot contracts](#hot-contracts)
+  - [Verified wallets / TJR supply](#verified-wallets--tjr-supply)
   - [L1 holders](#l1-holders)
   - [Marketplace](#marketplace)
   - [MetaSuites extension](#metasuites-extension)
@@ -1052,6 +1053,17 @@ Show the page with aggregate metrics for the most popular contracts.
 | Variable | Type | Description | Compulsoriness | Default value | Example value | Version |
 | --- | --- | --- | --- | --- | --- | --- |
 | NEXT_PUBLIC_HOT_CONTRACTS_ENABLED | `boolean` | Set to true to enable the feature | Required | - | `true` | v2.6.0+ |
+
+&nbsp;
+
+### Verified wallets / TJR supply
+
+| Variable | Type | Description | Compulsoriness | Default value | Example value | Version |
+| --- | --- | --- | --- | --- | --- | --- |
+| NEXT_PUBLIC_VERIFIED_WALLETS_ENABLED | `boolean` | Enables home TJR supply card, `/verified` pages, and live balances. When unset, defaults to off on testnet (`NEXT_PUBLIC_IS_TESTNET=true`) and on otherwise. | - | `!isTestnet` | `true` | custom |
+| NEXT_PUBLIC_TJR_TOKEN_ADDRESS | `string` (0x…) | Mainnet ERC-20 TJR token for live `balanceOf` via `/api/tjr-token-balances`. | - | - | `0x…` | custom |
+| NEXT_PUBLIC_TJR_TOKEN_DECIMALS | `number` | Token decimals for balance formatting | - | `18` | `18` | custom |
+| TJR_TOKEN_RPC_URL | `string` (URL) | Server-only Ethereum RPC for `eth_call` `balanceOf`. | - | public Sepolia RPC | `https://eth.llamarpc.com` | custom |
 
 &nbsp;
 

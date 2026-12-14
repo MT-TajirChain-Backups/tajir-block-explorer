@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { HStack, Box, useBreakpointValue, chakra } from '@chakra-ui/react';
 import React from 'react';
 
@@ -24,9 +26,10 @@ type Props = {
   onClick?: (e: React.MouseEvent) => void;
   isCollapsed?: boolean;
   isDisabled?: boolean;
+  noIcon?: boolean;
 };
 
-const NavLink = ({ item, onClick, isCollapsed, isDisabled }: Props) => {
+const NavLink = ({ item, onClick, isCollapsed, isDisabled, noIcon }: Props) => {
   const isMobile = useIsMobile();
 
   const isInternalLink = isInternalItem(item);
@@ -81,7 +84,7 @@ const NavLink = ({ item, onClick, isCollapsed, isDisabled }: Props) => {
           interactive
         >
           <HStack gap={ 0 } overflow="hidden">
-            <NavLinkIcon item={ item } mr={ 3 }/>
+            { !noIcon && <NavLinkIcon item={ item } mr={ 3 }/> }
             <chakra.span
               { ...styleProps.textProps }
               display={{ base: 'inline-flex', lg: isExpanded ? 'inline-flex' : 'none', xl: isCollapsed ? 'none' : 'inline-flex' }}

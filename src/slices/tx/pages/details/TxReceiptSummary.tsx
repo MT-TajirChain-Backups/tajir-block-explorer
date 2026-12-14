@@ -4,7 +4,9 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { Box, Flex, Text, Separator, chakra } from '@chakra-ui/react';
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
+import { Box, Flex, Grid, Text, Separator, chakra } from '@chakra-ui/react';
 import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
@@ -103,48 +105,52 @@ type ActionButtonProps = {
   disabled?: boolean;
 };
 
-const actionBaseStyles = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: 1.5,
-  px: 3,
-  py: 1.5,
-  borderRadius: '8px',
-  borderWidth: '1px',
-  fontSize: 'sm',
-  fontWeight: 600,
-  lineHeight: 1.2,
-  cursor: 'pointer',
-  textDecoration: 'none',
-  _disabled: { opacity: 0.5, cursor: 'not-allowed' },
-} as const;
-
 const ReceiptActionButton = ({ children, icon, onClick, href, variant = 'default', disabled }: ActionButtonProps) => {
-  const styles = {
-    ...actionBaseStyles,
-    borderColor: variant === 'gold' ? '#F3CD52' : 'border.divider',
-    bg: variant === 'gold' ?
-      { _light: '#F3CD52', _dark: '#F3CD52' } :
-      { _light: '#FFFFFF', _dark: '#131415' },
-    color: variant === 'gold' ? 'black' : 'text.primary',
-    _hover: variant === 'gold' ?
+  const isGold = variant === 'gold';
+  let hoverStyle: { bg?: string; borderColor?: string } | undefined;
+  if (!disabled) {
+    hoverStyle = isGold ?
       { bg: '#E8C045', borderColor: '#E8C045' } :
-      { borderColor: 'green.500' },
+      { borderColor: 'green.500' };
+  }
+  const commonProps = {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 1.5,
+    px: 3,
+    py: 2,
+    w: '100%',
+    minH: '40px',
+    borderRadius: '8px',
+    borderWidth: '1px',
+    borderColor: isGold ? '#F3CD52' : 'border.divider',
+    bg: isGold ? '#F3CD52' : { _light: '#FFFFFF', _dark: '#131415' },
+    color: isGold ? 'black' : 'text.primary',
+    fontSize: 'sm',
+    fontWeight: 600,
+    lineHeight: 1.2,
+    textAlign: 'center' as const,
+    cursor: disabled ? 'not-allowed' : 'pointer',
+    textDecoration: 'none',
+    opacity: disabled ? 0.5 : 1,
+    whiteSpace: 'normal' as const,
+    _hover: hoverStyle,
   };
 
   if (href) {
     return (
-      <chakra.a href={ href } target="_blank" rel="noopener noreferrer" { ...styles }>
-        <SpriteIcon name={ icon } boxSize={ 4 }/>
-        { children }
+      <chakra.a href={ href } target="_blank" rel="noopener noreferrer" { ...commonProps }>
+        <SpriteIcon name={ icon } boxSize={ 4 } flexShrink={ 0 }/>
+        <chakra.span>{ children }</chakra.span>
       </chakra.a>
     );
   }
 
   return (
-    <chakra.button type="button" onClick={ onClick } disabled={ disabled } { ...styles }>
-      <SpriteIcon name={ icon } boxSize={ 4 }/>
-      { children }
+    <chakra.button type="button" onClick={ onClick } disabled={ disabled } { ...commonProps }>
+      <SpriteIcon name={ icon } boxSize={ 4 } flexShrink={ 0 }/>
+      <chakra.span>{ children }</chakra.span>
     </chakra.button>
   );
 };
@@ -305,7 +311,14 @@ const TxReceiptSummary = ({ data, isLoading }: Props) => {
 
       <Separator borderColor="border.divider"/>
 
-      <Flex px={{ base: 4, lg: 5 }} py={ 3 } gap={ 2 } flexWrap="wrap">
+      <Grid
+        px={{ base: 4, lg: 5 }}
+        py={ 3 }
+        gap={ 2 }
+        w="100%"
+        templateColumns={{ base: '1fr', md: 'repeat(3, max-content)' }}
+        justifyContent={{ md: 'start' }}
+      >
         <ReceiptActionButton
           icon={ hasCopied ? 'check' : 'link' }
           variant="gold"
@@ -324,7 +337,7 @@ const TxReceiptSummary = ({ data, isLoading }: Props) => {
         <ReceiptActionButton icon="scope" href={ buildQaifUrl(data?.hash) }>
           { t('qaif') }
         </ReceiptActionButton>
-      </Flex>
+      </Grid>
     </ReceiptCard>
   );
 };

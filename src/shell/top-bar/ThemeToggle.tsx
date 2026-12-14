@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Flex } from '@chakra-ui/react';
 import React from 'react';
 
@@ -34,7 +36,6 @@ const ThemeToggle = () => {
   return (
     <Flex
       as="button"
-      type="button"
       { ...toolPillShell }
       justifyContent="center"
       w={ TOOL_PILL_H }

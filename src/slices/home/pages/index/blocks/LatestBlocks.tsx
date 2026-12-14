@@ -4,7 +4,9 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { chakra, Box, Flex, VStack } from '@chakra-ui/react';
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
+import { chakra, Box, Flex } from '@chakra-ui/react';
 import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
@@ -69,16 +71,17 @@ const LatestBlocks = () => {
       return (
         <>
           { newBlocksNotice }
-          <VStack gap={ 2 } mb={ 3 } overflow="hidden" alignItems="stretch">
+          <Box mb={ 3 } overflow="hidden" minW={ 0 }>
             { dataToShow.map(((block, index) => (
               <LatestBlocksItem
                 key={ block.height + (blocksQuery.isPlaceholderData ? String(index) : '') }
                 block={ block }
                 isLoading={ blocksQuery.isPlaceholderData }
                 animation={ initialList.getAnimationProp(block) }
+                isLast={ index === dataToShow.length - 1 }
               />
             ))) }
-          </VStack>
+          </Box>
           <Flex justifyContent="center">
             <Link
               textStyle="sm"
@@ -102,8 +105,8 @@ const LatestBlocks = () => {
   })();
 
   return (
-    <Box width={{ base: '100%', lg: '280px' }} flexShrink={ 0 }>
-      <Flex alignItems="center" justifyContent="space-between" columnGap={ 2 }>
+    <Box width="100%" minW={ 0 } overflow="hidden">
+      <Flex alignItems="center" justifyContent="space-between" columnGap={ 2 } minW={ 0 }>
         <Heading level="3">{ t('latestBl') }</Heading>
         <ChainUtilization/>
       </Flex>
@@ -113,7 +116,7 @@ const LatestBlocks = () => {
           <chakra.span fontWeight={ 700 }>#{ statsQueryResult.data.celo.epoch_number }</chakra.span>
         </Box>
       ) }
-      <Box mt={ 3 }>
+      <Box mt={ 3 } minW={ 0 }>
         { content }
       </Box>
     </Box>

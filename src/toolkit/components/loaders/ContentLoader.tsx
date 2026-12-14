@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { BoxProps } from '@chakra-ui/react';
 import { Box, Text } from '@chakra-ui/react';
 import React from 'react';
@@ -25,7 +27,7 @@ export const ContentLoader = React.memo(({ text, ...props }: Props) => {
           animation: `fromLeftToRight 700ms ease-in-out infinite alternate`,
           left: '0%',
           top: 0,
-          backgroundColor: 'blue.300',
+          backgroundColor: 'green.500',
           borderRadius: 'full',
         }}
       />

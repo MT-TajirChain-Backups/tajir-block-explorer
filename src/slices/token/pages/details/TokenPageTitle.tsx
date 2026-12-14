@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Flex, useToken } from '@chakra-ui/react';
 import type { UseQueryResult } from '@tanstack/react-query';
 import React from 'react';
@@ -19,6 +21,7 @@ import PageTitle from 'src/shell/page/title/PageTitle';
 import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 import AddressAlerts from 'src/slices/address/pages/details/info/AddressAlerts';
 import AddressQrCode from 'src/slices/address/pages/details/info/AddressQrCode';
+import { ContentCard } from 'src/slices/home/components/cards';
 import * as TokenEntity from 'src/slices/token/components/entity/TokenEntity';
 
 import AppActionButton from 'src/features/address-metadata/components/AppActionButton';
@@ -174,20 +177,23 @@ const TokenPageTitle = ({ tokenQuery, addressQuery, verifiedInfoQuery, hash }: P
 
   return (
     <>
-      <PageTitle
-        title={ `${ tokenQuery.data?.name || 'Unnamed token' }${ tokenSymbolText }` }
-        isLoading={ isMainDataLoading }
-        beforeTitle={ tokenQuery.data ? (
-          <TokenEntity.Icon
-            token={ tokenQuery.data }
-            isLoading={ isMainDataLoading }
-            variant="heading"
-            chain={ multichainContext?.chain }
-          />
-        ) : null }
-        contentAfter={ contentAfter }
-        secondRow={ secondRow }
-      />
+      <ContentCard px={{ base: 4, lg: 5 }} py={{ base: 3, lg: 4 }} mb={ 6 }>
+        <PageTitle
+          title={ `${ tokenQuery.data?.name || 'Unnamed token' }${ tokenSymbolText }` }
+          isLoading={ isMainDataLoading }
+          beforeTitle={ tokenQuery.data ? (
+            <TokenEntity.Icon
+              token={ tokenQuery.data }
+              isLoading={ isMainDataLoading }
+              variant="heading"
+              chain={ multichainContext?.chain }
+            />
+          ) : null }
+          contentAfter={ contentAfter }
+          secondRow={ secondRow }
+          mb={ 0 }
+        />
+      </ContentCard>
       { !addressMetadataQuery.isPending && (
         <AddressAlerts
           tags={ addressMetadataTags }

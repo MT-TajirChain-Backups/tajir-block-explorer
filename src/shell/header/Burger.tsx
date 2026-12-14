@@ -2,6 +2,9 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
+import { Flex } from '@chakra-ui/react';
 import React from 'react';
 
 import NavigationMobile from 'src/shell/navigation/mobile/NavigationMobile';
@@ -41,11 +44,13 @@ const Burger = ({ isMarketplaceAppPage }: Props) => {
           />
         </IconButton>
       </DrawerTrigger>
-      <DrawerContent >
-        <DrawerBody display="flex" flexDirection="column" overflowX="hidden" overflowY="auto">
-          <TestnetBadge alignSelf="flex-start" mb={ 2 }/>
-          <RollupStageBadge alignSelf="flex-start" mb={ 2 }/>
-          <NetworkLogo/>
+      <DrawerContent>
+        <DrawerBody display="flex" flexDirection="column" overflowX="hidden" overflowY="auto" pt={ 5 } pb={ 4 }>
+          <Flex alignItems="center" gap={ 2 } mb={ 1 } flexWrap="wrap">
+            <NetworkLogo logoHeight="28px"/>
+            <TestnetBadge/>
+            <RollupStageBadge/>
+          </Flex>
           <NavigationMobile onNavLinkClick={ onClose } isMarketplaceAppPage={ isMarketplaceAppPage }/>
         </DrawerBody>
       </DrawerContent>

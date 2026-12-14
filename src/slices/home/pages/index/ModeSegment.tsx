@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Flex, chakra } from '@chakra-ui/react';
 import React from 'react';
 
@@ -48,9 +50,9 @@ const ModeSegment = ({ mode, onChange }: Props) => {
               onClick={ onSelect }
               aria-pressed={ active }
               h="100%"
-              px={ 2.5 }
+              px={{ base: 2, sm: 2.5 }}
               borderRadius="6px"
-              fontSize="13px"
+              fontSize={{ base: '12px', sm: '13px' }}
               fontWeight={ 500 }
               lineHeight="1"
               color={ active ? 'black' : 'text.secondary' }
@@ -95,7 +97,10 @@ const ModeSegment = ({ mode, onChange }: Props) => {
           boxSize="20px"
           borderRadius="full"
           borderWidth="1px"
-          borderColor="border.divider"
+          borderColor={{
+            _light: 'rgba(14, 30, 25, 0.12)',
+            _dark: 'rgba(255, 255, 255, 0.18)',
+          }}
           bg={{ _light: '#FFFFFF', _dark: '#131415' }}
           color="text.secondary"
           fontFamily="heading"
@@ -108,7 +113,7 @@ const ModeSegment = ({ mode, onChange }: Props) => {
           transitionDuration="fast"
           _hover={{
             color: 'text.primary',
-            borderColor: { _light: 'blackAlpha.400', _dark: 'whiteAlpha.400' },
+            borderColor: { _light: 'rgba(14, 30, 25, 0.28)', _dark: 'rgba(255, 255, 255, 0.32)' },
           }}
           _focusVisible={{
             outline: '2px solid',

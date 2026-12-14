@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { ButtonProps } from '@chakra-ui/react';
 import { Box, Flex, HStack } from '@chakra-ui/react';
 import React from 'react';
@@ -34,7 +36,7 @@ const UserWalletButton = ({
   address,
   domain,
   ...rest
-}: Props, ref: React.ForwardedRef<HTMLButtonElement>) => {
+}: Props, ref: React.ForwardedRef<HTMLDivElement>) => {
   const isMobile = useIsMobile();
   const label = address ? (domain || shortenString(address)) : 'Connect';
 
@@ -54,7 +56,6 @@ const UserWalletButton = ({
     >
       <Flex
         as="button"
-        type="button"
         ref={ ref }
         { ...toolPillShell }
         gap={ 1.5 }

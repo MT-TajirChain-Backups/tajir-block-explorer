@@ -2,9 +2,13 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import React from 'react';
 
 import type { TokensSortingValue } from 'src/slices/token/types/api';
+
+import { ListCard } from 'src/slices/home/components/cards';
 
 import ApiFetchAlert from 'src/shared/alerts/ApiFetchAlert';
 import DataList from 'src/shared/lists/DataList';
@@ -32,16 +36,20 @@ const Tokens = ({ query, onSortChange, sort, actionBar, hasActiveFilters }: Prop
   }
 
   const content = data?.items ? (
-    <TableContainerScrollable>
-      <TokensTable
-        items={ data.items }
-        page={ pagination.page }
-        isLoading={ isInitialLoading }
-        setSorting={ onSortChange }
-        sorting={ sort }
-        resetKey={ query.queryHash }
-      />
-    </TableContainerScrollable>
+    <ListCard>
+      <TableContainerScrollable>
+        <TokensTable
+          items={ data.items }
+          page={ pagination.page }
+          isLoading={ isInitialLoading }
+          setSorting={ onSortChange }
+          sorting={ sort }
+          resetKey={ query.queryHash }
+          // ListCard overflow clips sticky headers and overlaps the first row.
+          stickyHeader={ false }
+        />
+      </TableContainerScrollable>
+    </ListCard>
   ) : null;
 
   return (

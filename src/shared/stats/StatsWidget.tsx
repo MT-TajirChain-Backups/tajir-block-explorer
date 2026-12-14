@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { BoxProps } from '@chakra-ui/react';
 import { Box, Flex, Text, chakra } from '@chakra-ui/react';
 import React from 'react';
@@ -70,13 +72,18 @@ const StatsWidget = React.forwardRef<HTMLDivElement, Props>(({
     <Container ref={ ref } href={ !isLoading ? href : undefined } { ...containerProps }>
       <Flex
         alignItems="center"
-        bgColor={ isLoading ? { _light: 'blackAlpha.50', _dark: 'whiteAlpha.50' } : { _light: 'theme.stats.bg._light', _dark: 'theme.stats.bg._dark' } }
-        p={ 3 }
-        borderRadius="base"
+        bgColor={ isLoading ? { _light: 'blackAlpha.50', _dark: 'whiteAlpha.50' } : { _light: '#FFFFFF', _dark: 'theme.stats.bg._dark' } }
+        px={ 3 }
+        py={ 3.5 }
+        borderRadius="md"
+        borderWidth="1px"
+        borderColor="border.divider"
+        boxShadow={{ _light: '0 1px 2px rgba(16, 24, 40, 0.05)', _dark: 'none' }}
         justifyContent="space-between"
         columnGap={ 2 }
         w="100%"
-        h="100%"
+        minH="72px"
+        overflow="visible"
       >
         { icon && (
           <SpriteIcon

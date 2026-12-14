@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { HTMLChakraProps } from '@chakra-ui/react';
 import { GrowthBookProvider } from '@growthbook/growthbook-react';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -26,6 +28,7 @@ import Layout from 'src/shell/layout/Layout';
 import { SettingsContextProvider } from 'src/shell/top-bar/settings/context';
 import { SettingsModalContextProvider } from 'src/shell/top-bar/settings/modal/context';
 
+import AutoPromoteAdvancedMode from 'src/slices/home/components/AutoPromoteAdvancedMode';
 import { ExplorerModeProvider } from 'src/slices/home/hooks/useExplorerMode';
 
 import { Web3Provider } from 'src/features/connect-wallet/context';
@@ -106,6 +109,7 @@ function MyApp({ Component, pageProps, router }: AppPropsWithLayout) {
     return (
       <LocaleProvider>
         <ExplorerModeProvider>
+          <AutoPromoteAdvancedMode/>
           { getLayout(<Component { ...pageProps }/>) }
           <Toaster/>
           { config.features.rewards.isEnabled && (

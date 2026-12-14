@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type BigNumber from 'bignumber.js';
 import React from 'react';
 
@@ -14,7 +16,7 @@ import { useMultichainContext } from 'src/features/multichain/context';
 import { useUniqueKeys } from 'src/shared/lists/get-unique-keys';
 import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
 
-import { TableBody, TableColumnHeader, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
+import { TableBody, TableColumnHeader, TableHeader, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
 import { ZERO } from 'src/toolkit/utils/consts';
 
 import AddressesTableItem from './AddressesTableItem';
@@ -26,19 +28,21 @@ interface Props {
   top: number;
   isLoading?: boolean;
   resetKey?: string;
+  stickyHeader?: boolean;
 }
 
 const getBaseKey = (item: schemas['TopAddress']): string => item.hash;
 
-const AddressesTable = ({ items, totalSupply, pageStartIndex, top, isLoading, resetKey }: Props) => {
+const AddressesTable = ({ items, totalSupply, pageStartIndex, top, isLoading, resetKey, stickyHeader = true }: Props) => {
   const { cutRef, renderedItemsNum } = useLazyRenderedList({ list: items, isEnabled: !isLoading, resetKey });
   const keys = useUniqueKeys(items, getBaseKey);
   const hasPercentage = !totalSupply.eq(ZERO);
   const multichainContext = useMultichainContext();
   const currencySymbol = multichainContext?.chain.app_config.chain.currency.symbol ?? currencyUnits.ether;
+  const TableHeaderComponent = stickyHeader ? TableHeaderSticky : TableHeader;
   return (
     <TableRoot minW="900px">
-      <TableHeaderSticky top={ top }>
+      <TableHeaderComponent top={ stickyHeader ? top : undefined }>
         <TableRow>
           <TableColumnHeader width="64px">Rank</TableColumnHeader>
           <TableColumnHeader width={ hasPercentage ? '50%' : '60%' }>Address</TableColumnHeader>
@@ -46,7 +50,7 @@ const AddressesTable = ({ items, totalSupply, pageStartIndex, top, isLoading, re
           { hasPercentage && <TableColumnHeader width="15%" isNumeric>Percentage</TableColumnHeader> }
           <TableColumnHeader width="15%" isNumeric>Txn count</TableColumnHeader>
         </TableRow>
-      </TableHeaderSticky>
+      </TableHeaderComponent>
       <TableBody>
         { items.slice(0, renderedItemsNum).map((item, index) => (
           <AddressesTableItem

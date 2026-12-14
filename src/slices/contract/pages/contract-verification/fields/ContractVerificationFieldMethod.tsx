@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import {
   List,
   Box,
@@ -41,15 +43,15 @@ const ContractVerificationFieldMethod = ({ methods }: Props) => {
       case 'multi-part':
         return <List.Item key={ method }>Verification of multi-part Solidity files.</List.Item>;
       case 'sourcify':
-        return <List.Item key={ method }>Verification through <Link href="https://sourcify.dev/" external noIcon className="dark">Sourcify</Link>.</List.Item>;
+        return <List.Item key={ method }>Verification through <Link href="https://sourcify.dev/" external noIcon>Sourcify</Link>.</List.Item>;
       case 'standard-input':
         return (
           <List.Item key={ method }>
             <span>Verification using </span>
             <Link
               href="https://docs.soliditylang.org/en/latest/using-the-compiler.html#input-description"
-              external noIcon
-              className="dark"
+              external
+              noIcon
             >
               Standard input JSON
             </Link>
@@ -66,8 +68,8 @@ const ContractVerificationFieldMethod = ({ methods }: Props) => {
             <span>Verification of Vyper contract using </span>
             <Link
               href="https://docs.vyperlang.org/en/stable/compiling-a-contract.html#compiler-input-and-output-json-description"
-              external noIcon
-              className="dark"
+              external
+              noIcon
             >
               Standard input JSON
             </Link>
@@ -98,7 +100,11 @@ const ContractVerificationFieldMethod = ({ methods }: Props) => {
         Currently, Tajir Explorer supports { methods.length }{ nbsp }contract verification methods
         <Hint
           label={ tooltipContent }
-          tooltipProps={{ interactive: true, contentProps: { textAlign: 'left' } }}
+          tooltipProps={{
+            interactive: true,
+            variant: 'popover',
+            contentProps: { textAlign: 'left', maxW: '360px' },
+          }}
           ml={ 1 }
         />
       </Heading>

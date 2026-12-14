@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 export { default as advancedFilter } from 'src/features/advanced-filter/config';
 export { default as account } from 'src/features/account/config';
 export { default as addressMetadata } from 'src/features/address-metadata/config';
@@ -48,6 +50,7 @@ export { default as userOps } from 'src/features/user-ops/config';
 export { default as addressProfileAPI } from 'src/features/address-profile-api/config';
 export { default as validators } from 'src/features/validators/config';
 export { default as verifiedTokens } from 'src/features/verified-tokens/config';
+export { default as verifiedWallets } from 'src/features/verified-wallets/config';
 export { default as web3Wallet } from 'src/features/web3-wallet/config';
 export { default as xStarScore } from 'src/features/x-star-score/config';
 export { default as zetachain } from 'src/features/chain-variants/zeta-chain/config';

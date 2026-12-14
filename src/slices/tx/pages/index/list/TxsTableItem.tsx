@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Flex, VStack } from '@chakra-ui/react';
 import React from 'react';
 
@@ -67,7 +69,7 @@ const TxsTableItem = ({
       key={ tx.hash }
       animation={ animation }
       transition="background 0.15s"
-      _hover={{ bg: { _light: 'blackAlpha.50', _dark: 'whiteAlpha.50' } }}
+      _hover={{ bg: 'table.row.hover' }}
     >
       <TableCell textAlign="center" py={ 3 }>
         <TxAdditionalInfo tx={ tx } isMobile={ isMobile } isLoading={ isLoading }/>

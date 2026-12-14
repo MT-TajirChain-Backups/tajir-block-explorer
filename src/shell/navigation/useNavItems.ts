@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import React from 'react';
 
 import type { NavItemInternal, NavItem, NavGroupItem } from './types';
@@ -274,83 +276,23 @@ export default function useNavItems(): ReturnType {
       },
     ].filter(Boolean);
 
-    const statsNavItem: NavGroupItem | null = (() => {
-      const megaEthFeature = config.features.megaEth;
+    // tjrscan: Statistics is a top-level page (/stats). Gas tracker / accounts link from that page.
+    const statsNavItem: NavItem = {
+      text: 'Statistics',
+      nextRoute: { pathname: '/stats' as const },
+      icon: 'navigation/stats',
+      isActive: pathname.startsWith('/stats'),
+    };
 
-      const items = [
-        config.features.stats.isEnabled && {
-          text: 'Chain stats',
-          nextRoute: { pathname: '/stats' as const },
-          icon: 'navigation/chain_stats',
-          isActive: pathname.startsWith('/stats'),
-        },
-        config.features.multichain.isEnabled && {
-          text: 'Ecosystems',
-          nextRoute: { pathname: '/ecosystems' as const },
-          icon: 'navigation/ecosystems',
-          isActive: pathname.startsWith('/ecosystems'),
-        },
-        megaEthFeature.isEnabled && megaEthFeature.socketUrl.metrics && {
-          text: 'Uptime',
-          nextRoute: { pathname: '/uptime' as const },
-          icon: 'navigation/uptime',
-          isActive: pathname.startsWith('/uptime'),
-        },
-        config.features.hotContracts.isEnabled && {
-          text: 'Hot contracts',
-          nextRoute: { pathname: '/hot-contracts' as const },
-          icon: 'navigation/hot_contracts',
-          isActive: pathname.startsWith('/hot-contracts'),
-        },
-        config.features.gasTracker.isEnabled && {
-          text: 'Gas tracker',
-          nextRoute: { pathname: '/gas-tracker' as const },
-          icon: 'navigation/gas_tracker',
-          isActive: pathname.startsWith('/gas-tracker'),
-        },
-        config.features.crossChainTxs.isEnabled && !config.features.multichain.isEnabled && {
-          text: 'ICTT users',
-          nextRoute: { pathname: '/ictt-users' as const },
-          icon: 'navigation/ictt_users',
-          isActive: pathname.startsWith('/ictt-users'),
-        },
-      ].filter(Boolean);
-
-      if (items.length === 0) {
-        return null;
-      }
-
-      return {
-        text: 'Charts & stats',
-        nextRoute: { pathname: '/stats' as const },
-        icon: 'navigation/stats',
-        isActive: items.some(item => isInternalItem(item) && item.isActive),
-        subItems: items,
-      };
-    })();
-
-    const apiNavItem: NavItem | null = (() => {
-      const feature = getFeaturePayload(config.features.apiDocs);
-
-      if (!feature) {
-        return null;
-      }
-
-      if (feature.mode === 'external') {
-        return {
-          text: 'API',
-          url: feature.url,
-          icon: 'navigation/api_docs',
-        };
-      }
-
-      return {
-        text: 'API',
-        nextRoute: { pathname: '/api-docs' as const },
-        icon: 'navigation/api_docs',
-        isActive: pathname.startsWith('/api-docs'),
-      };
-    })();
+    // tjrscan Advanced: "Developers" (replaces Blockscout "API" menu item)
+    const developersNavItem: NavItem = {
+      text: 'Developers',
+      nextRoute: { pathname: '/developers' as const },
+      icon: 'navigation/api_docs',
+      isActive:
+        pathname.startsWith('/developers') ||
+        pathname.startsWith('/api-docs'),
+    };
 
     const otherNavItems: Array<NavItem> | Array<Array<NavItem>> = [
       config.features.multichain.isEnabled ? {
@@ -374,7 +316,15 @@ export default function useNavItems(): ReturnType {
       ...config.shell.navigation.otherLinks,
     ].filter(Boolean);
 
+    // tjrscan: Home first in both Simple and Advanced
+    const homeNavItem: NavItem = {
+      text: 'Home',
+      nextRoute: { pathname: '/' as const },
+      isActive: pathname === '/',
+    };
+
     const mainNavItems: ReturnType['mainNavItems'] = [
+      homeNavItem,
       {
         text: 'Blockchain',
         icon: 'navigation/blockchain',
@@ -394,8 +344,8 @@ export default function useNavItems(): ReturnType {
         isActive: pathname.startsWith('/app') || pathname.startsWith('/essential-dapps'),
       } : null,
       statsNavItem,
-      // Power-user destinations stay behind Advanced mode.
-      isAdvanced ? apiNavItem : null,
+      // tjrscan: Developers only in Advanced (API tools live under /developers)
+      isAdvanced ? developersNavItem : null,
       isAdvanced ? {
         text: 'Other',
         icon: 'navigation/other',

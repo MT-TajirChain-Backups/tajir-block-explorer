@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { Route } from 'src/shared/router/routes';
 
 export const PAGE_TYPE_DICT: Record<Route['pathname'], string> = {
@@ -34,6 +36,11 @@ export const PAGE_TYPE_DICT: Record<Route['pathname'], string> = {
   '/l1-holders': 'L1 holders',
   '/l1-holders/[hash]': 'L1 token details',
   '/api-docs': 'REST API',
+  '/developers': 'Developers',
+  '/learn': 'Learn',
+  '/bug-bounty': 'Bug bounty',
+  '/verified': 'Verified wallets',
+  '/verified/[id]': 'Verified wallet details',
   '/search-results': 'Search results',
   '/auth/profile': 'Profile',
   '/account/merits': 'Merits',
@@ -100,6 +107,7 @@ export const PAGE_TYPE_DICT: Record<Route['pathname'], string> = {
   '/api/csrf': 'Node API: CSRF token',
   '/api/healthz': 'Node API: Health check',
   '/api/config': 'Node API: App config',
+  '/api/tjr-token-balances': 'Node API: TJR token balances',
 };
 
 export default function getPageType(pathname: Route['pathname']) {

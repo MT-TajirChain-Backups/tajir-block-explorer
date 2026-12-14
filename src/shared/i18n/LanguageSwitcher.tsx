@@ -2,12 +2,14 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Flex, Text } from '@chakra-ui/react';
 import React from 'react';
 
 import { LOCALES, type Locale } from './types';
 
-import { toolPillShell } from 'src/shell/top-bar/toolPill';
+import { TOOL_PILL_H, toolPillShell } from 'src/shell/top-bar/toolPill';
 
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
@@ -16,7 +18,13 @@ import { useDisclosure } from 'src/toolkit/hooks/useDisclosure';
 
 import { useLocale } from './LocaleProvider';
 
-const LanguageSwitcher = () => {
+type Props = {
+
+  /** Icon-only trigger for tight mobile toolbars. */
+  compact?: boolean;
+};
+
+const LanguageSwitcher = ({ compact }: Props) => {
   const { locale, setLocale, t } = useLocale();
   const menu = useDisclosure();
   const current = LOCALES.find((item) => item.code === locale) ?? LOCALES[0];
@@ -37,24 +45,29 @@ const LanguageSwitcher = () => {
       <MenuTrigger asChild>
         <Flex
           as="button"
-          type="button"
           { ...toolPillShell }
-          gap={ 1.5 }
-          px={ 2.5 }
+          gap={ compact ? 0 : 1.5 }
+          px={ compact ? 0 : 2.5 }
+          w={ compact ? TOOL_PILL_H : undefined }
+          justifyContent="center"
           aria-label={ t('language') }
         >
           <SpriteIcon name="globe" boxSize={ 4 } color="text.secondary" flexShrink={ 0 }/>
-          <Text fontSize="13px" fontWeight={ 500 } color="text.primary" whiteSpace="nowrap" lineHeight="1">
-            { current.label }
-          </Text>
-          <SpriteIcon
-            name="arrows/east-mini"
-            boxSize={ 4 }
-            color="text.secondary"
-            flexShrink={ 0 }
-            transitionDuration="faster"
-            transform={ menu.open ? 'rotate(90deg)' : 'rotate(-90deg)' }
-          />
+          { !compact && (
+            <>
+              <Text fontSize="13px" fontWeight={ 500 } color="text.primary" whiteSpace="nowrap" lineHeight="1">
+                { current.label }
+              </Text>
+              <SpriteIcon
+                name="arrows/east-mini"
+                boxSize={ 4 }
+                color="text.secondary"
+                flexShrink={ 0 }
+                transitionDuration="faster"
+                transform={ menu.open ? 'rotate(90deg)' : 'rotate(-90deg)' }
+              />
+            </>
+          ) }
         </Flex>
       </MenuTrigger>
 

@@ -13,6 +13,7 @@ import BlockEntity from 'src/slices/block/components/entity/BlockEntity';
 import getBlockTotalReward from 'src/slices/block/utils/get-block-total-reward';
 import { currencyUnits } from 'src/slices/chain/units';
 import getChainValidatorTitle from 'src/slices/chain/verification-type/utils/get-chain-validator-title';
+import { ListRow } from 'src/slices/home/components/cards';
 
 import config from 'src/config';
 import TimeWithTooltip from 'src/shared/date-and-time/TimeWithTooltip';
@@ -27,20 +28,14 @@ type Props = {
   block: schemas['Block'];
   isLoading?: boolean;
   animation?: string;
+  isLast?: boolean;
 };
 
-const LatestBlocksItem = ({ block, isLoading, animation }: Props) => {
+const LatestBlocksItem = ({ block, isLoading, animation, isLast }: Props) => {
   const totalReward = getBlockTotalReward(block);
   return (
-    <Box
-      animation={ animation }
-      borderRadius="md"
-      border="1px solid"
-      borderColor="border.divider"
-      p={ 3 }
-      bg={{ _light: '#FFFFFF', _dark: '#131415' }}
-    >
-      <Flex alignItems="center" overflow="hidden" w="100%" mb={ 3 }>
+    <ListRow animation={ animation } isLast={ isLast } minW={ 0 } overflow="hidden">
+      <Flex alignItems="center" overflow="hidden" w="100%" minW={ 0 } mb={ 3 }>
         <BlockEntity
           isLoading={ isLoading }
           number={ block.height }
@@ -48,6 +43,7 @@ const LatestBlocksItem = ({ block, isLoading, animation }: Props) => {
           textStyle="md"
           fontWeight={ 500 }
           mr="auto"
+          minW={ 0 }
         />
         { typeof block.celo?.l1_era_finalized_epoch_number === 'number' && (
           <Tooltip content={ `Finalized epoch #${ block.celo.l1_era_finalized_epoch_number }` }>
@@ -66,7 +62,7 @@ const LatestBlocksItem = ({ block, isLoading, animation }: Props) => {
           ml={ 2 }
         />
       </Flex>
-      <Grid gridGap={ 2 } templateColumns="auto minmax(0, 1fr)" textStyle="sm">
+      <Grid gridGap={ 2 } templateColumns="auto minmax(0, 1fr)" textStyle="sm" minW={ 0 } overflow="hidden">
         <Skeleton loading={ isLoading }>Txn</Skeleton>
         <Skeleton loading={ isLoading } color="text.secondary"><span>{ block.transactions_count }</span></Skeleton>
 
@@ -85,16 +81,18 @@ const LatestBlocksItem = ({ block, isLoading, animation }: Props) => {
         { !config.features.rollup.isEnabled && !config.slices.block.hiddenFields?.miner && (
           <>
             <Skeleton loading={ isLoading }>{ capitalize(getChainValidatorTitle()) }</Skeleton>
-            <AddressEntity
-              address={ block.miner }
-              isLoading={ isLoading }
-              noIcon
-              truncation="constant"
-            />
+            <Box minW={ 0 } overflow="hidden">
+              <AddressEntity
+                address={ block.miner }
+                isLoading={ isLoading }
+                noIcon
+                truncation="constant"
+              />
+            </Box>
           </>
         ) }
       </Grid>
-    </Box>
+    </ListRow>
   );
 };
 

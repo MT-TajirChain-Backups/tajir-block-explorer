@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import * as v from 'valibot';
 
 import type { AlternativeExplorer } from 'src/features/alternative-explorers/types/client';
@@ -108,6 +110,10 @@ const singleVariableFeaturesSchema = v.pipe(
     NEXT_PUBLIC_TX_EXTERNAL_TRACK_CONFIG: v.optional(envJson(txExternalTrackConfigSchema)),
     NEXT_PUBLIC_TX_SPONSORED_INFO_ENABLED: v.optional(envBoolean()),
     NEXT_PUBLIC_HOT_CONTRACTS_ENABLED: v.optional(envBoolean()),
+    NEXT_PUBLIC_VERIFIED_WALLETS_ENABLED: v.optional(envBoolean()),
+    NEXT_PUBLIC_TJR_TOKEN_ADDRESS: v.optional(v.pipe(v.string(), v.regex(/^0x[a-fA-F0-9]{40}$/))),
+    NEXT_PUBLIC_TJR_TOKEN_DECIMALS: v.optional(v.pipe(v.string(), v.regex(/^\d+$/))),
+    TJR_TOKEN_RPC_URL: v.optional(envUrl()),
     NEXT_PUBLIC_L1_HOLDERS_ENABLED: v.optional(envBoolean()),
     NEXT_PUBLIC_L1_BLOCKSCOUT_API_HOST: v.optional(envUrl()),
     NEXT_PUBLIC_L1_HOLDERS_TOKENS: v.optional(envJson(v.array(l1HolderTokenConfigSchema))),

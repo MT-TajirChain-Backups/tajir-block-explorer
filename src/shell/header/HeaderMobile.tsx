@@ -2,11 +2,15 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { Box, Flex } from '@chakra-ui/react';
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
+import { Box, Flex, HStack } from '@chakra-ui/react';
 import React from 'react';
 
 import ThemeToggle from 'src/shell/top-bar/ThemeToggle';
 
+import NetworkLogo from 'src/slices/chain/logo/NetworkLogo';
+import TestnetBadge from 'src/slices/chain/TestnetBadge';
 import SearchBarMobile from 'src/slices/search/components/search-bar/SearchBarMobile';
 
 import UserWalletMobile from 'src/features/account/components/user-profile/wallet/UserWalletMobile';
@@ -36,28 +40,36 @@ const HeaderMobile = ({ hideSearchButton, onGoToSearchResults }: Props) => {
       left={ 0 }
       zIndex="sticky2"
       pt="1px"
-      height="56px"
+      h="56px"
       borderBottomWidth="1px"
       borderColor="border.divider"
     >
       <Flex
         as="header"
-        paddingX={ 3 }
-        paddingY={ 2 }
+        px={ 3 }
+        py={ 2 }
         bgColor={{ _light: 'theme.topbar.bg._light', _dark: 'theme.topbar.bg._dark' }}
-        width="100%"
+        w="100%"
+        h="100%"
         alignItems="center"
+        gap={ 2 }
         transitionProperty="box-shadow"
         transitionDuration="slow"
         boxShadow={ isSticky ? 'md' : 'none' }
       >
-        <Burger/>
-        <Box flexGrow={ 1 }/>
-        <Flex columnGap={ 2 } alignItems="center">
+        <HStack gap={ 1.5 } flexShrink={ 0 } minW={ 0 }>
+          <Burger/>
+          <NetworkLogo logoHeight="24px"/>
+          <TestnetBadge/>
+        </HStack>
+
+        <Flex flex="1" minW={ 0 }/>
+
+        <HStack gap={ 2 } flexShrink={ 0 } alignItems="center">
           { !hideSearchButton && <SearchBarMobile onGoToSearchResults={ onGoToSearchResults }/> }
           { config.features.connectWallet.isEnabled && <UserWalletMobile/> }
           <ThemeToggle/>
-        </Flex>
+        </HStack>
       </Flex>
     </Box>
   );

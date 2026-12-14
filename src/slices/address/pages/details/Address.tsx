@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, HStack } from '@chakra-ui/react';
 import React from 'react';
 
@@ -34,6 +36,7 @@ import getCheckedSummedAddress from 'src/slices/address/utils/get-checked-summed
 import getChainValidationActionText from 'src/slices/chain/verification-type/utils/get-chain-validation-action-text';
 import Contract from 'src/slices/contract/pages/details/Contract';
 import { CONTRACT_TAB_IDS } from 'src/slices/contract/utils/tabs';
+import { ContentCard } from 'src/slices/home/components/cards';
 
 import AddressFavoriteButton from 'src/features/account/pages/address/AddressFavoriteButton';
 import Address3rdPartyWidgets from 'src/features/address-3rd-party-widgets/pages/address/Address3rdPartyWidgets';
@@ -471,12 +474,15 @@ const AddressPageContent = () => {
   return (
     <>
       <TextAd mb={ 6 }/>
-      <PageTitle
-        title={ `${ addressQuery.data?.is_contract && addressQuery.data?.proxy_type !== 'eip7702' ? 'Contract' : 'Address' } details` }
-        contentAfter={ titleContentAfter }
-        secondRow={ titleSecondRow }
-        isLoading={ isLoading }
-      />
+      <ContentCard px={{ base: 4, lg: 5 }} py={{ base: 3, lg: 4 }} mb={ 6 }>
+        <PageTitle
+          title={ `${ addressQuery.data?.is_contract && addressQuery.data?.proxy_type !== 'eip7702' ? 'Contract' : 'Address' } details` }
+          contentAfter={ titleContentAfter }
+          secondRow={ titleSecondRow }
+          isLoading={ isLoading }
+          mb={ 0 }
+        />
+      </ContentCard>
       <AddressAlerts
         tags={ addressMetadataQuery.data?.addresses?.[hash.toLowerCase()]?.tags }
         isScamAddress={ addressQuery.data?.is_scam }

@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { defineSlotRecipe } from '@chakra-ui/react';
 
 export const recipe = defineSlotRecipe({
@@ -54,7 +56,8 @@ export const recipe = defineSlotRecipe({
       'true': {
         label: {
           pos: 'absolute',
-          bg: 'bg.primary',
+          // Match the input fill so the idle floating label does not paint a page-gray slab over the field
+          bg: 'input.bg',
           top: '2px',
           left: '2px',
           color: 'input.placeholder',

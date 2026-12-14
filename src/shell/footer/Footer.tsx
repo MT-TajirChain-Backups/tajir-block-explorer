@@ -21,16 +21,22 @@ import { Link } from 'src/toolkit/chakra/link';
 const SITE_URL = 'https://tajirchain.com';
 const PRIVACY_URL = 'https://www.tajirchain.com/privacy-policy';
 const TERMS_URL = 'https://www.tajirchain.com/terms-and-conditions';
-const TJRSCAN_ORIGIN = 'https://tjrscan.com';
 
-const FOOTER_LINKS: Array<{ key?: MessageKey; text?: string; href: string; tone: 'nav' | 'link' }> = [
-  { key: 'learn', href: `${ TJRSCAN_ORIGIN }/learn`, tone: 'nav' },
-  { key: 'developers', href: `${ TJRSCAN_ORIGIN }/developers`, tone: 'nav' },
-  { key: 'bugBounty', href: `${ TJRSCAN_ORIGIN }/bug-bounty`, tone: 'nav' },
-  { key: 'handoff', href: `${ TJRSCAN_ORIGIN }/developer-notes`, tone: 'nav' },
-  { key: 'privacy', href: PRIVACY_URL, tone: 'link' },
-  { key: 'terms', href: TERMS_URL, tone: 'link' },
-  { text: 'tajirchain.com', href: SITE_URL, tone: 'link' },
+type FooterLink = {
+  key?: MessageKey;
+  text?: string;
+  href: string;
+  tone: 'nav' | 'link';
+  external?: boolean;
+};
+
+const FOOTER_LINKS: Array<FooterLink> = [
+  { key: 'learn', href: route({ pathname: '/learn' }), tone: 'nav' },
+  { key: 'developers', href: route({ pathname: '/developers' }), tone: 'nav' },
+  { key: 'bugBounty', href: route({ pathname: '/bug-bounty' }), tone: 'nav' },
+  { key: 'privacy', href: PRIVACY_URL, tone: 'link', external: true },
+  { key: 'terms', href: TERMS_URL, tone: 'link', external: true },
+  { text: 'tajirchain.com', href: SITE_URL, tone: 'link', external: true },
 ];
 
 const Footer = () => {
@@ -52,17 +58,30 @@ const Footer = () => {
         maxW={ `${ CONTENT_MAX_WIDTH }px` }
         m="0 auto"
         px={{ base: 4, lg: 6 }}
-        py="28px"
-        gap="18px"
+        py={{ base: 5, lg: '28px' }}
+        gap={{ base: 4, lg: '18px' }}
         justifyContent="space-between"
-        alignItems="center"
+        alignItems={{ base: 'flex-start', md: 'center' }}
+        flexDirection={{ base: 'column', md: 'row' }}
         flexWrap="wrap"
         fontSize="13px"
         color="text.secondary"
         lineHeight="1.65"
       >
-        <Flex alignItems="center" gap="10px" minW={ 0 }>
-          <chakra.a href={ route({ pathname: '/' }) } aria-label="TJRscan" flexShrink={ 0 }>
+        <Flex
+          alignItems={{ base: 'flex-start', md: 'center' }}
+          gap="10px"
+          minW={ 0 }
+          w={{ base: '100%', md: 'auto' }}
+        >
+          <chakra.a
+            href={ route({ pathname: '/' }) }
+            aria-label="TJRscan"
+            flexShrink={ 0 }
+            display="inline-flex"
+            mt={{ base: '2px', md: 0 }}
+            lineHeight={ 0 }
+          >
             <Image
               src={ iconSrc }
               alt=""
@@ -79,24 +98,30 @@ const Footer = () => {
           </Text>
         </Flex>
 
-        <Flex gap="14px" flexWrap="wrap" alignItems="center">
+        <Flex
+          gap={{ base: 3, md: '14px' }}
+          flexWrap="wrap"
+          alignItems="center"
+          w={{ base: '100%', md: 'auto' }}
+          rowGap={ 2 }
+        >
           { FOOTER_LINKS.map((link) => {
-            const isExternalLink = link.tone === 'link';
+            const isExternalLink = link.tone === 'link' || Boolean(link.external);
             const label = link.key ? t(link.key) : (link.text || '');
             return (
               <Link
                 key={ link.href }
                 href={ link.href }
-                external
+                external={ isExternalLink }
                 noIcon
                 variant="plain"
                 fontSize="13px"
                 fontWeight={ 600 }
-                color={ isExternalLink ?
+                color={ link.tone === 'link' ?
                   { _light: 'green.700', _dark: 'green.300' } :
                   'text.secondary'
                 }
-                _hover={ isExternalLink ?
+                _hover={ link.tone === 'link' ?
                   { textDecoration: 'underline' } :
                   { color: 'text.primary', textDecoration: 'none' }
                 }

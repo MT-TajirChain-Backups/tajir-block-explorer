@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
@@ -15,7 +17,7 @@ import useLazyRenderedList from 'src/shared/lists/useLazyRenderedList';
 import { default as getNextSortValueShared } from 'src/shared/sort/get-next-sort-value';
 
 import type { OnValueChangeHandler } from 'src/toolkit/chakra/select';
-import { TableBody, TableColumnHeader, TableColumnHeaderSortable, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
+import { TableBody, TableColumnHeader, TableColumnHeaderSortable, TableHeader, TableHeaderSticky, TableRoot, TableRow } from 'src/toolkit/chakra/table';
 
 import TokensTableItem from './TokensTableItem';
 
@@ -43,13 +45,15 @@ type Props = {
   isLoading?: boolean;
   top?: number;
   resetKey?: string;
+  stickyHeader?: boolean;
 };
 
-const TokensTable = ({ items, page, isLoading, sorting, setSorting, top, resetKey }: Props) => {
+const TokensTable = ({ items, page, isLoading, sorting, setSorting, top, resetKey, stickyHeader = true }: Props) => {
 
   const hasSorting = setSorting && sorting;
   const { cutRef, renderedItemsNum } = useLazyRenderedList({ list: items, isEnabled: !isLoading, resetKey });
   const keys = useUniqueKeys(items, getBaseKey);
+  const TableHeaderComponent = stickyHeader ? TableHeaderSticky : TableHeader;
 
   const sort = React.useCallback((field: TokensSortingField) => {
     if (!hasSorting) {
@@ -61,9 +65,10 @@ const TokensTable = ({ items, page, isLoading, sorting, setSorting, top, resetKe
 
   return (
     <TableRoot minW="900px">
-      <TableHeaderSticky top={ top ?? ACTION_BAR_HEIGHT_DESKTOP }>
+      <TableHeaderComponent top={ stickyHeader ? (top ?? ACTION_BAR_HEIGHT_DESKTOP) : undefined }>
         <TableRow>
-          <TableColumnHeader w="50%">Token</TableColumnHeader>
+          <TableColumnHeader width="64px">Rank</TableColumnHeader>
+          <TableColumnHeader w="45%">Token</TableColumnHeader>
           { hasSorting ? (
             <TableColumnHeaderSortable
               isNumeric
@@ -110,7 +115,7 @@ const TokensTable = ({ items, page, isLoading, sorting, setSorting, top, resetKe
             </TableColumnHeader>
           ) }
         </TableRow>
-      </TableHeaderSticky>
+      </TableHeaderComponent>
       <TableBody>
         { items.slice(0, renderedItemsNum).map((item, index) => (
           <TokensTableItem

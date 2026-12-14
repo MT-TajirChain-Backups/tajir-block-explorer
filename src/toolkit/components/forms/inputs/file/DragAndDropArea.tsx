@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { chakra, Center } from '@chakra-ui/react';
 import type { DragEvent } from 'react';
 import React from 'react';
@@ -63,7 +65,13 @@ export const DragAndDropArea = chakra(({ onDrop, children, className, isDisabled
       borderWidth="2px"
       borderRadius="base"
       borderStyle="dashed"
-      borderColor={ isDragOver ? 'input.border.hover' : 'input.border' }
+      borderColor={ isDragOver ? {
+        _light: 'rgba(14, 30, 25, 0.40)',
+        _dark: 'input.border.hover',
+      } : {
+        _light: 'rgba(14, 30, 25, 0.28)',
+        _dark: 'input.border',
+      } }
       cursor="pointer"
       textAlign="center"
       { ...(isDisabled ? { 'data-disabled': true } : {}) }
@@ -71,7 +79,12 @@ export const DragAndDropArea = chakra(({ onDrop, children, className, isDisabled
       color="input.placeholder"
       _disabled={{ opacity: 'control.disabled' }}
       _invalid={{ borderColor: 'input.border.error', color: 'input.placeholder.error' }}
-      _hover={{ borderColor: 'input.border.hover' }}
+      _hover={{
+        borderColor: {
+          _light: 'rgba(14, 30, 25, 0.40)',
+          _dark: 'input.border.hover',
+        },
+      }}
       onClick={ handleClick }
       onDrop={ handleDrop }
       onDragOver={ handleDragOver }
