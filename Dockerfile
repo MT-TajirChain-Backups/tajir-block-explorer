@@ -105,7 +105,10 @@ RUN pnpm exec tsc -p ./tools/dev-server/tsconfig.json
 # *****************************
 # Production image, copy all the files and run next
 FROM node:24.21.0-alpine AS runner
-RUN apk add --no-cache --upgrade bash curl jq unzip
+# `apk upgrade` pulls Alpine security fixes newer than the base image
+# (Trivy 2026-12-16: busybox/ssl_client r31 -> r32, musl-utils r2 -> r3).
+RUN apk upgrade --no-cache && \
+    apk add --no-cache --upgrade bash curl jq unzip
 
 ### APP
 WORKDIR /app
