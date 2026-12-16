@@ -109,6 +109,12 @@ FROM node:24.21.0-alpine AS runner
 # (Trivy 2026-12-16: busybox/ssl_client r31 -> r32, musl-utils r2 -> r3).
 RUN apk upgrade --no-cache && \
     apk add --no-cache --upgrade bash curl jq unzip
+# Runtime is `node` only. The base image's npm ships tar 7.5.19, undici 6.27.0,
+# ip-address 10.2.0, and brace-expansion 5.0.7. Those tar advisories are fixed
+# in tar 8.0.2, and npm still depends on tar 7, so upgrading npm cannot clear them.
+RUN rm -rf /usr/local/lib/node_modules/npm \
+           /usr/local/bin/npm \
+           /usr/local/bin/npx
 
 ### APP
 WORKDIR /app
