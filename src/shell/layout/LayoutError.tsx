@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import React from 'react';
 
 import type { Props } from './types';
@@ -25,7 +27,7 @@ const LayoutError = ({ children }: Props) => {
           <Layout.SideBar/>
           <Layout.MainColumn>
             <HeaderAlert/>
-            <HeaderDesktop/>
+            <HeaderDesktop hideSearchBar/>
             <AppErrorBoundary>
               <main>
                 { children }

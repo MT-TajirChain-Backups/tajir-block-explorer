@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Grid, Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -18,6 +20,7 @@ import useVerifiedWalletBalances, {
 import config from 'src/config';
 import { useLocale } from 'src/shared/i18n/LocaleProvider';
 import { route } from 'src/shared/router/routes';
+import NativeCoinValue from 'src/shared/values/entity/NativeCoinValue';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import {
@@ -46,10 +49,10 @@ const InsetRow = ({ label, value, isLoading }: InsetRowProps) => (
     justifyContent="space-between"
     alignItems={{ base: 'flex-start', sm: 'center' }}
     gap={ 3 }
-    py={ 2.5 }
+    py="10px"
     borderBottomWidth="1px"
     borderColor="border.divider"
-    fontSize="sm"
+    fontSize="13.5px"
     overflow="visible"
     flexWrap={{ base: 'wrap', sm: 'nowrap' }}
     _last={{ borderBottomWidth: 0 }}
@@ -58,15 +61,14 @@ const InsetRow = ({ label, value, isLoading }: InsetRowProps) => (
       { label }
     </Flex>
     <Skeleton loading={ Boolean(isLoading) } flexShrink={ 0 } maxW={{ base: '100%', sm: 'none' }}>
-      <Text
-        as="b"
+      <Box
         fontWeight={ 600 }
         textAlign="end"
         whiteSpace={{ base: 'normal', sm: 'nowrap' }}
         wordBreak="break-word"
       >
         { value }
-      </Text>
+      </Box>
     </Skeleton>
   </Flex>
 );
@@ -104,7 +106,7 @@ const HomeDataCards = ({ isAdvanced }: Props) => {
       return mdash;
     }
     const n = Number(avgBlockTime.data);
-    return Number.isFinite(n) ? `${ n.toLocaleString(undefined, { maximumFractionDigits: 1 }) }s` : mdash;
+    return Number.isFinite(n) ? `${ n.toLocaleString(undefined, { maximumFractionDigits: 1 }) } seconds` : mdash;
   })();
 
   const formatGas = (tier: 'slow' | 'average' | 'fast') => {
@@ -119,31 +121,54 @@ const HomeDataCards = ({ isAdvanced }: Props) => {
     if (price === null || price === undefined) {
       return mdash;
     }
-    return `${ Number(price).toLocaleString(undefined, { maximumFractionDigits: 2 }) } Gwei`;
+    return (
+      <Box as="span" dir="ltr" display="inline-block">
+        { `${ Number(price).toLocaleString(undefined, { maximumFractionDigits: 2 }) } ${ t('uG') }` }
+      </Box>
+    );
   };
 
   const gasLabel = formatGas('average');
 
+  const feeWei = (() => {
+    if (!gas || gas.id !== 'gas_prices' || gas.isError) {
+      return null;
+    }
+    const entry = gas.data?.gas_prices?.average;
+    const price = typeof entry === 'number' ? entry : entry?.price;
+    if (price === null || price === undefined) {
+      return null;
+    }
+    const gwei = Number(price);
+    if (!Number.isFinite(gwei)) {
+      return null;
+    }
+    return (BigInt(Math.round(gwei * 1e9)) * BigInt(21000)).toString();
+  })();
+
   const txsToday = coreApiQuery.data?.transactions_today;
-  const allocated = VERIFIED_WALLETS.reduce(
+  const isTestnet = config.chain.isTestnet;
+  const coin = isTestnet ? (config.chain.currency.symbol || 'tTJR') : 'TJR';
+  const supply = isTestnet ? 0 : TJR_TOTAL_SUPPLY;
+  const allocated = isTestnet ? 0 : VERIFIED_WALLETS.reduce(
     (sum, wallet) => sum + getWalletLiveAmount(wallet, balances),
     0,
   );
-  const rest = Math.max(0, TJR_TOTAL_SUPPLY - allocated);
-  const allocPct = (allocated / TJR_TOTAL_SUPPLY) * 100;
-  const restPct = (rest / TJR_TOTAL_SUPPLY) * 100;
+  const rest = isTestnet ? 0 : Math.max(0, supply - allocated);
+  const allocPct = supply ? (allocated / supply) * 100 : 0;
+  const restPct = supply ? (rest / supply) * 100 : 0;
 
   return (
     <>
       <Grid
         templateColumns={{ base: '1fr', lg: 'repeat(2, minmax(0, 1fr))' }}
-        gap={ 4 }
+        gap="14px"
       >
         <DataCard
-          title="Total transactions"
+          title={ t('sTot') }
           action={ (
             <Link href={ route({ pathname: '/stats' }) } fontSize="xs" fontWeight={ 600 } variant="secondary">
-              Statistics
+              { t('stats') }
             </Link>
           ) }
           value={ (
@@ -156,28 +181,45 @@ const HomeDataCards = ({ isAdvanced }: Props) => {
             </Skeleton>
           ) }
         >
-          <Box bg={{ _light: '#F6F7F5', _dark: 'whiteAlpha.100' }} borderRadius="lg" px={ 3.5 }>
+          <Box
+            bg={{ _light: '#eef0ec', _dark: 'whiteAlpha.100' }}
+            borderRadius="10px"
+            px="14px"
+            display="grid"
+            gridTemplateColumns={{ base: '1fr', sm: '1fr 1fr' }}
+            columnGap={ 6 }
+            css={{
+              '@media (min-width: 480px)': {
+                '& > *:nth-last-child(-n+2)': { borderBottomWidth: 0 },
+              },
+            }}
+          >
             <InsetRow
-              label="Transactions today"
+              label={ t('n1') }
               value={ formatNum(txsToday, coreApiQuery.isError) }
               isLoading={ coreApiQuery.isPlaceholderData }
             />
             <InsetRow
-              label="Wallet addresses"
+              label={ t('confirmTime') }
+              value={ avgSeconds }
+              isLoading={ avgBlockTime?.isLoading }
+            />
+            <InsetRow
+              label={ t('sWal') }
               value={ totalAddresses && totalAddresses.id === 'total_addresses' ?
                 formatNum(totalAddresses.data, totalAddresses.isError) :
                 mdash }
               isLoading={ totalAddresses?.isLoading }
             />
             <InsetRow
-              label="Time to confirm"
-              value={ avgSeconds }
-              isLoading={ avgBlockTime?.isLoading }
+              label={ t('n3') }
+              value={ feeWei ? <NativeCoinValue amount={ feeWei } accuracy={ 6 }/> : mdash }
+              isLoading={ gas?.isLoading }
             />
             { isAdvanced && (
               <>
                 <InsetRow
-                  label="Total blocks"
+                  label={ t('sBl') }
                   value={ totalBlocks && totalBlocks.id === 'total_blocks' ?
                     formatNum(totalBlocks.data, totalBlocks.isError) :
                     mdash }
@@ -185,7 +227,7 @@ const HomeDataCards = ({ isAdvanced }: Props) => {
                 />
                 { showVerifiedWallets && (
                   <InsetRow
-                    label="Gas price"
+                    label={ t('sGas') }
                     value={ gasLabel }
                     isLoading={ gas?.isLoading }
                   />
@@ -196,72 +238,76 @@ const HomeDataCards = ({ isAdvanced }: Props) => {
         </DataCard>
 
         { showVerifiedWallets ? (
-          <DataCard
-            title={ (
-              <>
-                <Text as="span">{ t('supH') }</Text>
-                <Hint label={ t('supI') } boxSize={ 4 }/>
-              </>
-            ) }
-            action={ (
-              <Link href={ route({ pathname: '/verified' }) } fontSize="xs" fontWeight={ 600 } variant="secondary">
-                { t('verH') }
-              </Link>
-            ) }
-            value={ (
-              <Box as="span">
-                { formatNum(TJR_TOTAL_SUPPLY) }
-                { ' ' }
-                TJR
+          <Box order={ -1 } h="100%">
+            <DataCard
+              title={ (
+                <>
+                  <Text as="span">{ isTestnet ? t('supH').replace('TJR', coin) : t('supH') }</Text>
+                  { !isTestnet && <Hint label={ t('supI') } boxSize={ 4 }/> }
+                </>
+              ) }
+              action={ !isTestnet ? (
+                <Link href={ route({ pathname: '/verified' }) } fontSize="xs" fontWeight={ 600 } variant="secondary">
+                  { t('verH') }
+                </Link>
+              ) : undefined }
+              value={ (
+                <Box as="span">
+                  { formatNum(supply) }
+                  { ' ' }
+                  { coin }
+                </Box>
+              ) }
+              footer={ isTestnet ? undefined : `${ t('onEth') } · ${ t('asOf', { d: asOf }) }` }
+            >
+              <Box bg={{ _light: '#F6F7F5', _dark: 'whiteAlpha.100' }} borderRadius="lg" px={ 3.5 } overflow="visible">
+                <InsetRow
+                  label={ (
+                    <>
+                      <Text as="span">{ t('supA') }</Text>
+                      { !isTestnet && (
+                        <Box
+                          as="button"
+                          display="inline-grid"
+                          placeItems="center"
+                          boxSize="18px"
+                          borderRadius="full"
+                          borderWidth="1px"
+                          borderColor="border.divider"
+                          color="text.secondary"
+                          fontFamily="mono"
+                          fontSize="11px"
+                          fontWeight={ 600 }
+                          lineHeight="1"
+                          flexShrink={ 0 }
+                          position="relative"
+                          bg="transparent"
+                          cursor="pointer"
+                          _hover={{ borderColor: 'text.secondary' }}
+                          _before={{
+                            content: '""',
+                            position: 'absolute',
+                            inset: '-9px',
+                          }}
+                          onClick={ onOpen }
+                          aria-label={ t('info') }
+                        >
+                          i
+                        </Box>
+                      ) }
+                    </>
+                  ) }
+                  value={ `${ formatNum(allocated) } ${ coin } (${ formatNum(allocPct, false, 2) }%)` }
+                  isLoading={ isBalancesLoading }
+                />
+                <InsetRow
+                  label={ t('supR') }
+                  value={ `${ formatNum(rest) } ${ coin } (${ formatNum(restPct, false, 2) }%)` }
+                  isLoading={ isBalancesLoading }
+                />
               </Box>
-            ) }
-            footer={ `${ t('onEth') } · ${ t('asOf', { d: asOf }) }` }
-          >
-            <Box bg={{ _light: '#F6F7F5', _dark: 'whiteAlpha.100' }} borderRadius="lg" px={ 3.5 } overflow="visible">
-              <InsetRow
-                label={ (
-                  <>
-                    <Text as="span">{ t('supA') }</Text>
-                    <Box
-                      as="button"
-                      display="inline-grid"
-                      placeItems="center"
-                      boxSize="18px"
-                      borderRadius="full"
-                      borderWidth="1px"
-                      borderColor="border.divider"
-                      color="text.secondary"
-                      fontFamily="mono"
-                      fontSize="11px"
-                      fontWeight={ 600 }
-                      lineHeight="1"
-                      flexShrink={ 0 }
-                      position="relative"
-                      bg="transparent"
-                      cursor="pointer"
-                      _hover={{ borderColor: 'text.secondary' }}
-                      _before={{
-                        content: '""',
-                        position: 'absolute',
-                        inset: '-9px',
-                      }}
-                      onClick={ onOpen }
-                      aria-label={ t('info') }
-                    >
-                      i
-                    </Box>
-                  </>
-                ) }
-                value={ `${ formatNum(allocated) } TJR (${ formatNum(allocPct, false, 2) }%)` }
-                isLoading={ isBalancesLoading }
-              />
-              <InsetRow
-                label={ t('supR') }
-                value={ `${ formatNum(rest) } TJR (${ formatNum(restPct, false, 2) }%)` }
-                isLoading={ isBalancesLoading }
-              />
-            </Box>
-          </DataCard>
+            </DataCard>
+          </Box>
         ) : (
           <DataCard
             title={ (
@@ -287,19 +333,19 @@ const HomeDataCards = ({ isAdvanced }: Props) => {
           >
             <Box bg={{ _light: '#F6F7F5', _dark: 'whiteAlpha.100' }} borderRadius="lg" px={ 3.5 }>
               <InsetRow
-                label="Gas (average)"
+                label={ t('gasAvg') }
                 value={ gasLabel }
                 isLoading={ gas?.isLoading }
               />
               { isAdvanced && (
                 <>
                   <InsetRow
-                    label="Gas (fast)"
+                    label={ t('gasFast') }
                     value={ formatGas('fast') }
                     isLoading={ gas?.isLoading }
                   />
                   <InsetRow
-                    label="Gas (slow)"
+                    label={ t('gasSlow') }
                     value={ formatGas('slow') }
                     isLoading={ gas?.isLoading }
                   />

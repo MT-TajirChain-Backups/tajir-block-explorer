@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Grid, Text } from '@chakra-ui/react';
 import type { IconName } from 'public/icons/name';
 import React from 'react';
@@ -23,8 +25,6 @@ import { Button } from 'src/toolkit/chakra/button';
 import { Heading } from 'src/toolkit/chakra/heading';
 import { toaster } from 'src/toolkit/chakra/toaster';
 
-const BRIDGE_URL = 'https://bridge.tajirchain.com/';
-
 type Tool = {
   id: string;
   titleKey: MessageKey;
@@ -32,7 +32,7 @@ type Tool = {
   icon: IconName;
   href?: string;
   external?: boolean;
-  pathname?: '/api-docs' | '/contract-verification' | '/gas-tracker' | '/verified-contracts' | '/accounts';
+  pathname?: '/api-docs' | '/contract-verification' | '/gas-tracker' | '/verified-contracts' | '/accounts' | '/bridge';
 };
 
 const TOOLS: Array<Tool> = [
@@ -55,8 +55,7 @@ const TOOLS: Array<Tool> = [
     titleKey: 'd3',
     descKey: 'd3p',
     icon: 'swap',
-    href: BRIDGE_URL,
-    external: true,
+    pathname: '/bridge',
   },
   {
     id: 'gas',
@@ -154,7 +153,7 @@ const Developers = () => {
           mb={ 4 }
         >
           <Heading level="3">{ t('netH') }</Heading>
-          <Button size="sm" colorPalette="yellow" onClick={ handleAddNetwork }>
+          <Button size="sm" bg="#F3CD52" color="black" _hover={{ bg: '#E8C045' }} onClick={ handleAddNetwork }>
             { t('anBtn') }
           </Button>
         </Flex>

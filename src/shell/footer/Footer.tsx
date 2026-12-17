@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Text, chakra } from '@chakra-ui/react';
 import React from 'react';
 
@@ -34,6 +36,7 @@ const FOOTER_LINKS: Array<FooterLink> = [
   { key: 'learn', href: route({ pathname: '/learn' }), tone: 'nav' },
   { key: 'developers', href: route({ pathname: '/developers' }), tone: 'nav' },
   { key: 'bugBounty', href: route({ pathname: '/bug-bounty' }), tone: 'nav' },
+  { key: 'handoff', href: route({ pathname: '/developer-notes' }), tone: 'nav' },
   { key: 'privacy', href: PRIVACY_URL, tone: 'link', external: true },
   { key: 'terms', href: TERMS_URL, tone: 'link', external: true },
   { text: 'tajirchain.com', href: SITE_URL, tone: 'link', external: true },

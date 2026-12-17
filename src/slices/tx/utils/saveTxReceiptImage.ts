@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import BigNumber from 'bignumber.js';
 
 import type { schemas } from '@blockscout/api-types';
@@ -174,7 +176,7 @@ export async function saveTxReceiptImage(data: TxData): Promise<void> {
     throw new Error('Canvas unavailable');
   }
 
-  const font = '"Montserrat","Inter",system-ui,sans-serif';
+  const font = '"Montserrat","IBM Plex Sans Arabic",system-ui,sans-serif';
   const VALUE_FONT = `600 28px ${ font }`;
   const LABEL_FONT = `600 26px ${ font }`;
 

@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { ThemingConfig } from '@chakra-ui/react';
 
 import type { ExcludeUndefined } from 'src/shared/types/utils';
@@ -14,6 +16,8 @@ export const HEADING_TYPEFACE = config.misc.fonts.heading?.name ?? 'Poppins';
 export const fonts: ExcludeUndefined<ThemingConfig['tokens']>['fonts'] = {
   heading: { value: `${ HEADING_TYPEFACE }, sans-serif` },
   body: { value: `${ BODY_TYPEFACE }, sans-serif` },
+  // cspell:ignore Consolas
+  mono: { value: '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' },
 };
 
 export const textStyles: ThemingConfig['textStyles'] = {

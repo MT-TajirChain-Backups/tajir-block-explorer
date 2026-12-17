@@ -4,9 +4,14 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
+import { Box } from '@chakra-ui/react';
 import React from 'react';
 
 import { SocketProvider } from 'src/api/socket/context';
+
+import useExplorerMode from 'src/slices/home/hooks/useExplorerMode';
 
 import useAuth from 'src/features/account/hooks/useIsAuth';
 import LatestWatchlistTxs from 'src/features/account/pages/home/LatestWatchlistTxs';
@@ -28,8 +33,13 @@ const rollupFeature = config.features.rollup;
 const zetachainFeature = config.features.zetachain;
 const crossChainTxsFeature = config.features.crossChainTxs;
 
-const Transactions = () => {
+type Props = {
+  count?: number;
+};
+
+const Transactions = ({ count }: Props) => {
   const { t } = useLocale();
+  const { isAdvanced } = useExplorerMode();
   const isAuth = useAuth();
 
   const tabs = [
@@ -53,7 +63,7 @@ const Transactions = () => {
         }
         return 'Latest txn';
       })(),
-      component: <LatestTxs/>,
+      component: <LatestTxs hideHeader count={ count }/>,
     },
     rollupFeature.isEnabled && rollupFeature.type === 'optimistic' && {
       id: 'deposits',
@@ -77,11 +87,19 @@ const Transactions = () => {
     },
   ].filter(Boolean);
 
+  if (!isAdvanced || tabs.length <= 1) {
+    return (
+      <Box display="flex" flexDirection="column" flex="1" minH={ 0 } w="100%">
+        <LatestTxs count={ count }/>
+      </Box>
+    );
+  }
+
   return (
-    <>
+    <Box display="flex" flexDirection="column" flex="1" minH={ 0 } w="100%">
       <Heading level="3" mb={ 3 }>{ t('latestTx') }</Heading>
       <AdaptiveTabs tabs={ tabs } unmountOnExit={ false } listProps={{ mb: 3 }}/>
-    </>
+    </Box>
   );
 };
 

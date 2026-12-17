@@ -4,7 +4,11 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { Locale } from './types';
+
+import { EXTRA_LOCALES } from './extraLocales';
 
 /** Pair is [ar, en] — same order as tjrscan-frontend `T`. */
 type Pair = readonly [ string, string ];
@@ -102,6 +106,10 @@ const DICT = {
   supA: [ 'في محافظ التوزيع الرسمية', 'In the official allocation wallets' ],
   supR: [ 'خارج محافظ التوزيع', 'Outside the allocation wallets' ],
   onEth: [ 'على شبكة إيثيريوم', 'On Ethereum' ],
+  verNone: [
+    'محافظ التوزيع هذه على إيثيريوم الرئيسية، وعلى شبكة الاختبار الأرصدة 0',
+    'These allocation wallets are on Ethereum mainnet. On this testnet the balances are 0',
+  ],
   asOf: [ 'الأرصدة كما في {d}', 'Balances as of {d}' ],
   allocI: [
     'محافظ التوزيع الرسمية هي محافظ المشروع مقسمة حسب الهيكل الاقتصادي للعملة، وجميعها محافظ ' +
@@ -172,7 +180,7 @@ const DICT = {
     'Network activity over time, hover or tap any point on a chart to read its value',
   ],
   sTot: [ 'إجمالي المعاملات', 'Total transactions' ],
-  sWal: [ 'إجمالي المحافظ', 'Total wallets' ],
+  sWal: [ 'المحافظ على الشبكة', 'Wallets on the network' ],
   sBl: [ 'إجمالي البلوكات', 'Total blocks' ],
   sGas: [ 'سعر الغاز', 'Gas price' ],
   sWalI: [
@@ -184,7 +192,23 @@ const DICT = {
     'بعد أن تضغط إرسال تحتاج الشبكة نحو 2 ثانية لتسجل معاملتك بشكل نهائي',
     'After you press send, the network needs about 2 seconds to record your transaction for good',
   ],
-  n3: [ 'رسوم التحويل التقريبية', 'Approx. transfer fee' ],
+  n3: [ 'رسوم كل تحويل', 'Fee per transfer' ],
+  n1: [ 'المعاملات اليوم', 'Transactions today' ],
+  walletAddresses: [ 'عناوين المحافظ', 'Wallet addresses' ],
+  confirmTime: [ 'زمن التأكيد', 'Time to confirm' ],
+  gasAvg: [ 'الغاز (متوسط)', 'Gas (average)' ],
+  gasFast: [ 'الغاز (سريع)', 'Gas (fast)' ],
+  gasSlow: [ 'الغاز (بطيء)', 'Gas (slow)' ],
+  blockchain: [ 'سلسلة الكتل', 'Blockchain' ],
+  other: [ 'أخرى', 'Other' ],
+  handoff: [ 'ملاحظات المطور', 'Developer notes' ],
+  hideSys: [ 'إخفاء معاملات النظام', 'Hide system transactions' ],
+  latestTr: [ 'أحدث التحويلات', 'Latest transfers' ],
+  latestTrT: [ 'آخر تحويلات التوكنات على الشبكة', 'The most recent token transfers on the network' ],
+  tokenTransfer: [ 'تحويل توكن', 'Token transfer' ],
+  backToTxs: [ 'العودة إلى المعاملات', 'Back to Transactions' ],
+  receipt: [ 'إيصال المعاملة', 'Transaction receipt' ],
+  revertReason: [ 'سبب الرفض', 'Revert reason' ],
   n3I: [
     'تأخذ الشبكة مبلغاً صغيراً جداً من TJR مقابل كل تحويل، ويدفعه المرسل',
     'The network takes a very small amount of TJR for each transfer, and the sender pays it',
@@ -198,6 +222,7 @@ const DICT = {
     'Each block is a batch of transactions sealed together on the network',
   ],
   chTx: [ 'المعاملات اليومية', 'Daily transactions' ],
+  chTxD: [ 'عدد المعاملات التي سجلتها الشبكة في كل يوم', 'How many transactions the network recorded each day' ],
   uTx: [ 'معاملة', 'transactions' ],
   uS: [ 'ثانية', 'seconds' ],
   uG: [ 'Gwei', 'Gwei' ],
@@ -269,19 +294,24 @@ const DICT = {
 
   // Home activity
   latestTx: [ 'أحدث المعاملات', 'Latest transactions' ],
+  latestT: [ 'تحدث الآن على الشبكة', 'Happening on the network right now' ],
+  txTransfer: [ 'تحويل', 'Transfer' ],
+  txToken: [ 'تحويل توكن', 'Token transfer' ],
+  txCall: [ 'تنفيذ عقد', 'Contract action' ],
+  txSystem: [ 'نظام', 'System' ],
+  txCreate: [ 'إنشاء عقد', 'Contract creation' ],
   latestBl: [ 'أحدث البلوكات', 'Latest blocks' ],
   allTx: [ 'عرض كل المعاملات', 'View all transactions' ],
   allBl: [ 'عرض كل البلوكات', 'View all blocks' ],
 
   // Tx receipt / list
-  receipt: [ 'إيصال معاملة', 'Transaction receipt' ],
   from: [ 'من', 'From' ],
   to: [ 'إلى', 'To' ],
-  when: [ 'التاريخ والوقت', 'When' ],
+  when: [ 'التاريخ والوقت', 'Date and time' ],
   fee: [ 'الرسوم', 'Fee' ],
-  feePaid: [ 'رسوم مدفوعة', 'fee paid' ],
+  feePaid: [ 'مدفوعة بعملة {symbol}', 'paid in {symbol}' ],
   amount: [ 'المبلغ', 'Amount' ],
-  txno: [ 'رقم المعاملة', 'Tx hash' ],
+  txno: [ 'رقم المعاملة', 'Transaction number' ],
   pending: [ 'قيد التأكيد', 'Pending' ],
   ok: [ 'ناجحة', 'Successful' ],
   fail: [ 'فشلت', 'Failed' ],
@@ -296,9 +326,26 @@ const DICT = {
     'Full technical fields for this transaction',
   ],
   txsP: [
-    'كل معاملة على الشبكة من الأحدث إلى الأقدم',
-    'Every transaction on the network, newest first',
+    'كل معاملة على الشبكة من الأحدث إلى الأقدم، اضغط أي سطر لفتح إيصاله',
+    'Every transaction on the network, newest first, tap any line to open its receipt',
   ],
+  sysTx: [ 'نظام', 'System' ],
+  txsPS: [
+    'تحويلات التوكنات على الشبكة من الأحدث إلى الأقدم، اضغط أي سطر لفتح إيصاله',
+    'Token transfers on the network, newest first, tap any line to open its receipt',
+  ],
+  allAct: [ 'كل المعاملات', 'All transactions' ],
+  tokTr: [ 'تحويلات التوكنات', 'Token transfers' ],
+  loadMore: [ 'عرض المزيد', 'Show more' ],
+  loading: [ 'جارٍ التحميل', 'Loading' ],
+  prev: [ 'السابق', 'Previous' ],
+  emptyTr: [ 'لا توجد تحويلات حتى الآن', 'No transfers yet' ],
+  emptySys: [
+    'هذه الدفعة تحتوي معاملات نظام فقط، اعرض المزيد أو أوقف الإخفاء',
+    'This batch holds only system transactions, show more or turn the filter off',
+  ],
+  errH: [ 'تعذر تحميل البيانات', 'We could not load the data' ],
+  retry: [ 'حاول مرة أخرى', 'Try again' ],
   emptyTx: [ 'لا توجد معاملات للعرض', 'There are no transactions.' ],
   emptyBl: [ 'لا توجد بلوكات.', 'There are no blocks.' ],
 
@@ -432,13 +479,98 @@ const DICT = {
     'Thank you to the researchers who help make TJRscan safer, the first names will appear here',
   ],
 
+  tokensP: [
+    'أصول رقمية صادرة على تاجر تشين، اضغط أحدها لترى ما هو ومن يحمله',
+    'Digital assets issued on Tajir Chain, tap one to see what it is and who holds it',
+  ],
+  tokDesc: [ 'أصل رقمي صادر على تاجر تشين', 'A digital asset issued on Tajir Chain' ],
+  tHold: [ 'الحاملون', 'Holders' ],
+  tSup: [ 'المعروض الكلي', 'Total supply' ],
+  tTr: [ 'التحويلات', 'Transfers' ],
+  tokMoves: [ 'آخر الحركات', 'Latest movements' ],
+  tAddr: [ 'عنوان العقد', 'Contract address' ],
+  tType: [ 'النوع', 'Type' ],
+  dec: [ 'الخانات العشرية', 'Decimals' ],
+  codePub: [ 'الرمز منشور', 'Code published' ],
+  backTok: [ 'العودة إلى التوكنات', 'Back to Tokens' ],
+  backBl: [ 'العودة إلى البلوكات', 'Back to Blocks' ],
+  blkOf: [ 'بلوك', 'Block' ],
+  blocksP: [
+    'صفحات دفتر الشبكة، كل بلوك يجمع معاملات مؤكدة',
+    'Pages of the network ledger, each block holds a group of confirmed transactions',
+  ],
+  usage: [ 'الاستخدام', 'Usage' ],
+  walletSay: [
+    'رصيد هذه المحفظة وما تحمله وآخر ما جرى عليها',
+    'This wallet’s balance, the tokens it holds and its recent activity',
+  ],
+  showQr: [ 'رمز QR', 'QR code' ],
+  txCount: [ 'المعاملات', 'Transactions' ],
+  holds: [ 'التوكنات التي تحملها', 'Tokens it holds' ],
+  hist: [ 'النشاط الأخير', 'Recent activity' ],
+  noTok: [ 'لا تحمل توكنات بعد', 'It does not hold any tokens yet' ],
+  sentTo: [ 'أُرسل إلى', 'Sent to' ],
+  recvFrom: [ 'استُلم من', 'Received from' ],
+  actOn: [ 'إجراء على', 'Action on' ],
+  sayT: [ 'أُرسل {v} من {f} إلى {t}', '{v} was sent from {f} to {t}' ],
+  sayF: [ 'فشلت هذه المعاملة', 'This transaction failed' ],
+  sayP: [ 'هذه المعاملة بانتظار التأكيد', 'This transaction is waiting to be confirmed' ],
+  sayC: [ 'استدعى {f} عقداً لدى {t}', '{f} called a contract at {t}' ],
+  sayN: [ 'أنشأ {f} عقداً جديداً', '{f} created a new contract' ],
+  sayS: [ 'معاملة نظام تسجلها الشبكة بنفسها', 'A system transaction recorded by the network itself' ],
+  techBlock: [ 'البلوك', 'Block' ],
+  conf: [ 'التأكيدات', 'Confirmations' ],
+  methodL: [ 'الدالة', 'Method' ],
+  nonceL: [ 'نونس', 'Nonce' ],
+  gasUsed: [ 'الغاز المستخدم', 'Gas used' ],
+  gasPrice: [ 'سعر الغاز', 'Gas price' ],
+  l1fee: [ 'رسوم بيانات إيثيريوم', 'Ethereum data fee' ],
+  rawIn: [ 'المدخل الخام', 'Raw input' ],
+  brP: [
+    'انقل أصولك بين شبكة إيثيريوم وشبكة تاجر تشين في ثلاث خطوات',
+    'Move your assets between Ethereum and Tajir Chain in three steps',
+  ],
+  brQ1: [ 'أين عملاتك الآن؟', 'Where are your tokens now?' ],
+  brOnE: [ 'على شبكة إيثيريوم', 'On Ethereum' ],
+  brOnT: [ 'على شبكة تاجر تشين', 'On Tajir Chain' ],
+  brGo: [ 'سننقلها إلى {n}', 'We will move them to {n}' ],
+  brQ2: [ 'كم تريد أن تنقل؟', 'How much do you want to move?' ],
+  brAmt: [ 'المبلغ', 'Amount' ],
+  brQ3: [ 'راجع ثم انقل', 'Check, then move' ],
+  brSum: [
+    'ترسل {a} من {f} وتستلم {a} على {t}',
+    'You send {a} from {f} and receive {a} on {t}',
+  ],
+  brSum0: [ 'اكتب المبلغ لتظهر الخلاصة هنا', 'Enter an amount and the summary appears here' ],
+  brCont: [ 'أكمل على الجسر', 'Continue on the bridge' ],
+  brContN: [
+    'تفتح صفحة الجسر الرسمية في تبويب جديد لتأكيد التحويل من محفظتك',
+    'The official bridge opens in a new tab, where you confirm the transfer from your wallet',
+  ],
+  brWhat: [ 'ما هو الجسر؟', 'What is a bridge?' ],
+  brWhatP: [
+    'الجسر ينقل عملاتك من شبكة إلى أخرى ويبقى المبلغ كما هو',
+    'A bridge moves your tokens from one network to another, and the amount stays the same',
+  ],
+  brTime: [ 'كم يستغرق؟', 'How long does it take?' ],
+  brTimeP: [
+    'من إيثيريوم إلى تاجر تشين دقائق قليلة عادة، والاتجاه المعاكس يحتاج وقتاً أطول',
+    'From Ethereum to Tajir Chain usually takes a few minutes, the other direction takes longer',
+  ],
+  brCost: [ 'كم يكلف؟', 'What does it cost?' ],
+  brCostP: [
+    'تدفع رسوم الشبكة التي ترسل منها فقط، وتظهر في محفظتك قبل التأكيد',
+    'You only pay the fee of the network you send from, and your wallet shows it before you confirm',
+  ],
+
 } as const satisfies Record<string, Pair>;
 
 export type MessageKey = keyof typeof DICT;
 
 export function translate(locale: Locale, key: MessageKey, vars?: Record<string, string | number>): string {
   const pair = DICT[key];
-  let text: string = locale === 'ar' ? pair[0] : pair[1];
+  const extra = locale === 'en' || locale === 'ar' ? undefined : EXTRA_LOCALES[locale]?.[key];
+  let text: string = extra || (locale === 'ar' ? pair[0] : pair[1]);
   if (vars) {
     Object.entries(vars).forEach(([ name, value ]) => {
       text = text.replaceAll(`{${ name }}`, String(value));
@@ -448,5 +580,5 @@ export function translate(locale: Locale, key: MessageKey, vars?: Record<string,
 }
 
 export function isRtl(locale: Locale): boolean {
-  return locale === 'ar';
+  return locale === 'ar' || locale === 'ur';
 }

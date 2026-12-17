@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Grid, Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -79,12 +81,14 @@ const Learn = () => {
         </Box>
         <Flex ps={{ base: 0, sm: '48px' }} justifyContent="flex-start">
           <Button
-            colorPalette="yellow"
             onClick={ handleSearch }
             size="md"
             px={ 5 }
             gap={ 2 }
             w={{ base: '100%', sm: 'auto' }}
+            bg="#F3CD52"
+            color="black"
+            _hover={{ bg: '#E8C045' }}
           >
             <SpriteIcon name="search" boxSize={ 4 }/>
             { t('search') }
@@ -92,7 +96,7 @@ const Learn = () => {
         </Flex>
       </ContentCard>
 
-      <Box textAlign="center" mb={ 4 }>
+      <Box textAlign="start" mb={ 4 }>
         <Heading level="2">{ t('glH') }</Heading>
       </Box>
       <Grid

@@ -28,7 +28,8 @@
         // calibration snapshots: the mockups' own layer names and text, plus the Figma file key
         "tools/design-readout/calibration",
         // bilingual UI dictionary — Arabic strings fail English spellcheck by design
-        "src/shared/i18n/dictionaries.ts"
+        "src/shared/i18n/dictionaries.ts",
+        "src/shared/i18n/extraLocales.ts"
     ],
     "enableGlobDot": true,
     "ignoreRandomStrings": true,

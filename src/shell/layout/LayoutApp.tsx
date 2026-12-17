@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import React from 'react';
 
 import type { Props } from './types';
@@ -25,7 +27,7 @@ const LayoutApp = ({ children }: Props) => {
         flexDirection="column"
       >
         <Layout.TopRow/>
-        <HeaderMobile/>
+        <HeaderMobile hideSearchButton/>
         <Layout.MainArea
           minH={{
             base: `calc(100dvh - ${ TOP_BAR_HEIGHT + HEADER_HEIGHT_MOBILE }px)`,

@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import config from 'src/config';
 import type { Route } from 'src/shared/router/routes';
 
@@ -23,6 +25,7 @@ const CANONICAL_ROUTES: Array<Route['pathname']> = [
   '/bug-bounty',
   '/verified',
   '/learn',
+  '/bridge',
 ];
 
 export default function getCanonicalUrl(pathname: Route['pathname']) {

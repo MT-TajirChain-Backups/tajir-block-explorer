@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { chakra, Flex } from '@chakra-ui/react';
 import { capitalize } from 'es-toolkit';
 import React from 'react';
@@ -19,7 +21,9 @@ import useBlockQuery from 'src/slices/block/hooks/useBlockQuery';
 import useBlockTxsQuery from 'src/slices/block/hooks/useBlockTxsQuery';
 import BlockDetails from 'src/slices/block/pages/details/BlockDetails';
 import BlockInternalTxs from 'src/slices/block/pages/details/BlockInternalTxs';
+import BlockScan from 'src/slices/block/pages/details/BlockScan';
 import getChainValidatorTitle from 'src/slices/chain/verification-type/utils/get-chain-validator-title';
+import useExplorerMode from 'src/slices/home/hooks/useExplorerMode';
 import TxsWithFrontendSorting from 'src/slices/tx/pages/index/list/TxsWithFrontendSorting';
 
 import TextAd from 'src/features/ads/text/components/TextAd';
@@ -56,6 +60,7 @@ const TABS_HEIGHT = 88;
 const BlockPageContent = () => {
   const router = useRouter();
   const isMobile = useIsMobile();
+  const { isAdvanced } = useExplorerMode();
   const heightOrHash = getQueryParamString(router.query.height_or_hash);
   const tab = getQueryParamString(router.query.tab);
   const multichainContext = useMultichainContext();
@@ -223,20 +228,25 @@ const BlockPageContent = () => {
   return (
     <>
       <TextAd mb={ 6 }/>
-      <PageTitle
-        title={ title }
-        beforeTitle={ beforeTitleElement }
-        contentAfter={ <BlockCeloEpochTag blockQuery={ blockQuery }/> }
-        secondRow={ titleSecondRow }
-        isLoading={ blockQuery.isPlaceholderData }
-      />
-      <RoutedTabs
-        tabs={ tabs }
-        isLoading={ blockQuery.isPlaceholderData }
-        listProps={ isMobile ? undefined : TAB_LIST_PROPS }
-        rightSlot={ hasPagination ? <Pagination { ...(pagination as PaginationParams) }/> : null }
-        stickyEnabled={ hasPagination }
-      />
+      <BlockScan block={ blockQuery.data } heightOrHash={ heightOrHash } isLoading={ blockQuery.isPlaceholderData }/>
+      { isAdvanced && (
+        <>
+          <PageTitle
+            title={ title }
+            beforeTitle={ beforeTitleElement }
+            contentAfter={ <BlockCeloEpochTag blockQuery={ blockQuery }/> }
+            secondRow={ titleSecondRow }
+            isLoading={ blockQuery.isPlaceholderData }
+          />
+          <RoutedTabs
+            tabs={ tabs }
+            isLoading={ blockQuery.isPlaceholderData }
+            listProps={ isMobile ? undefined : TAB_LIST_PROPS }
+            rightSlot={ hasPagination ? <Pagination { ...(pagination as PaginationParams) }/> : null }
+            stickyEnabled={ hasPagination }
+          />
+        </>
+      ) }
     </>
   );
 };

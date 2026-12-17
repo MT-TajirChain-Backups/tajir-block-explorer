@@ -47,6 +47,7 @@ declare module "nextjs-routes" {
     | DynamicRoute<"/block/countdown/[height]", { "height": string }>
     | StaticRoute<"/blocks">
     | StaticRoute<"/bug-bounty">
+    | StaticRoute<"/bridge">
     | DynamicRoute<"/bridge/[bridgeId]/cross-chain-tx/[id]", { "bridgeId": string; "id": string }>
     | DynamicRoute<"/cc/tx/[hash]", { "hash": string }>
     | DynamicRoute<"/chain/[chain_slug_or_id]/accounts/label/[slug]", { "chain_slug_or_id": string; "slug": string }>
@@ -62,6 +63,7 @@ declare module "nextjs-routes" {
     | StaticRoute<"/chakra">
     | StaticRoute<"/contract-verification">
     | StaticRoute<"/deposits">
+    | StaticRoute<"/developer-notes">
     | StaticRoute<"/developers">
     | StaticRoute<"/dispute-games">
     | StaticRoute<"/ecosystems">

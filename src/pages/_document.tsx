@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { pickBy } from 'es-toolkit';
 import type { DocumentContext } from 'next/document';
 import Document, { Html, Head, Main, NextScript } from 'next/document';
@@ -71,14 +73,24 @@ class MyDocument extends Document {
             rel="stylesheet"
           />
           <link
-            href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+            href={
+
+              /* cspell:disable */
+              'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500' +
+              '&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700' +
+              '&family=Noto+Kufi+Arabic:wght@500;600;700&display=swap'
+
+              /* cspell:enable */
+            }
             rel="stylesheet"
           />
           <style>{ `
+            html, body { max-width: 100%; overflow-x: clip; }
             html[lang="ar"] body {
-              font-family: "IBM Plex Sans Arabic", Inter, system-ui, sans-serif;
+              font-family: "IBM Plex Sans Arabic", Montserrat, system-ui, sans-serif;
             }
             html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 {
+              font-family: "Noto Kufi Arabic", "IBM Plex Sans Arabic", Montserrat, sans-serif;
               letter-spacing: 0;
               line-height: 1.5;
             }

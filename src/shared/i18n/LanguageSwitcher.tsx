@@ -4,10 +4,12 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Flex, Text } from '@chakra-ui/react';
 import React from 'react';
 
-import { LOCALES, type Locale } from './types';
+import { isLocale, LOCALES, type Locale } from './types';
 
 import { TOOL_PILL_H, toolPillShell } from 'src/shell/top-bar/toolPill';
 
@@ -30,7 +32,7 @@ const LanguageSwitcher = ({ compact }: Props) => {
   const current = LOCALES.find((item) => item.code === locale) ?? LOCALES[0];
 
   const handleSelect = React.useCallback(({ value }: { value: string }) => {
-    if (value === 'ar' || value === 'en') {
+    if (isLocale(value)) {
       setLocale(value as Locale);
     }
   }, [ setLocale ]);

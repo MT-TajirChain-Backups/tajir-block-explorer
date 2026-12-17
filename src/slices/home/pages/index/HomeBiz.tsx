@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Grid, Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -12,7 +14,7 @@ import { BizCard } from 'src/slices/home/components/cards';
 import { useLocale } from 'src/shared/i18n/LocaleProvider';
 
 const HomeBiz = () => {
-  const { t } = useLocale();
+  const { t, isRtl } = useLocale();
 
   const items = React.useMemo(() => ([
     { title: t('b1'), description: t('b1p') },
@@ -22,15 +24,15 @@ const HomeBiz = () => {
 
   return (
     <Box as="section">
-      <Box textAlign="center" mb={ 5 }>
-        <Text as="h2" fontSize={{ base: 'xl', lg: '2xl' }} fontWeight={ 700 }>
+      <Box textAlign="start" mb="12px">
+        <Text as="h2" fontSize="1.1rem" fontWeight={ 600 } lineHeight="1.25" letterSpacing={ isRtl ? 0 : '-0.01em' }>
           { t('bizH') }
         </Text>
-        <Text color="text.secondary" mt={ 1 }>
+        <Text color="text.secondary" fontSize="13.5px" mt="2px">
           { t('bizT') }
         </Text>
       </Box>
-      <Grid templateColumns={{ base: '1fr', md: 'repeat(3, minmax(0, 1fr))' }} gap={ 4 }>
+      <Grid templateColumns={{ base: '1fr', md: 'repeat(3, minmax(0, 1fr))' }} gap="14px">
         { items.map((item) => (
           <BizCard key={ item.title } title={ item.title } description={ item.description }/>
         )) }

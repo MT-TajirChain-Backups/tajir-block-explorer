@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 // we use custom heading size for hero banner
 // eslint-disable-next-line no-restricted-imports
 import { Box, Flex, Heading, Text } from '@chakra-ui/react';
@@ -49,8 +51,8 @@ const HeroBanner = () => {
         textAlign="start"
         gap={ 2 }
         px={{ base: 4, lg: 6 }}
-        pt={{ base: '28px', lg: '56px' }}
-        pb={{ base: '22px', lg: '48px' }}
+        pt={{ base: '28px', lg: '28px' }}
+        pb={{ base: '22px', lg: '22px' }}
         maxW="1200px"
         mx="auto"
         w="100%"
@@ -67,9 +69,9 @@ const HeroBanner = () => {
 
         <Heading
           as="h1"
-          fontSize={{ base: '1.35rem', sm: '1.45rem', lg: '1.6rem' }}
-          lineHeight="1.3"
-          fontWeight={ 700 }
+          fontSize={{ base: '1.35rem', lg: '1.6rem' }}
+          lineHeight="32px"
+          fontWeight={ 600 }
           color="white"
           letterSpacing={ isRtl ? 0 : '-0.01em' }
           maxW="100%"
@@ -107,6 +109,7 @@ const HeroBanner = () => {
         >
           <SearchBar isHeroBanner/>
         </Box>
+        <Box minH="20px" fontSize="13px" lineHeight="20px" color="#7fe0c8" aria-live="polite"/>
       </Flex>
     </Box>
   );

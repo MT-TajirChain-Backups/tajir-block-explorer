@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -14,11 +16,11 @@ type Props = {
 
 const BizCard = ({ title, description }: Props) => {
   return (
-    <ContentCard p={{ base: 4, lg: 5 }} h="100%">
-      <Text fontSize="md" fontWeight={ 700 } mb={ 2 } lineHeight="short">
+    <ContentCard p="16px" h="100%">
+      <Text as="h3" fontSize="0.98rem" fontWeight={ 600 } mb={ 1 } lineHeight="1.25" letterSpacing="-0.01em" _rtl={{ letterSpacing: 0 }}>
         { title }
       </Text>
-      <Text fontSize="sm" color="text.secondary">
+      <Text fontSize="13px" color="text.secondary">
         { description }
       </Text>
     </ContentCard>

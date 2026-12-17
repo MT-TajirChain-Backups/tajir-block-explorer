@@ -6,6 +6,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Grid, Text, Separator, chakra } from '@chakra-ui/react';
 import React from 'react';
 
@@ -16,6 +18,7 @@ import { ReceiptCard } from 'src/slices/home/components/cards';
 import TxEntity from 'src/slices/tx/components/entity/TxEntity';
 import TxFee from 'src/slices/tx/components/TxFee';
 import TxStatus from 'src/slices/tx/components/TxStatus';
+import TxRevertReason from 'src/slices/tx/pages/details/info/parts/TxRevertReason';
 import { saveTxReceiptImage } from 'src/slices/tx/utils/saveTxReceiptImage';
 
 import config from 'src/config';
@@ -67,7 +70,7 @@ const KvRow = ({ label, children, isLoading }: KvRowProps) => (
       { label }
     </Text>
     <Skeleton loading={ Boolean(isLoading) } maxW="100%" minW={ 0 }>
-      <Box textAlign={{ base: 'start', sm: 'end' }} maxW="100%" minW={ 0 }>
+      <Box textAlign="start" maxW="100%" minW={ 0 }>
         { children }
       </Box>
     </Skeleton>
@@ -183,6 +186,48 @@ const AmountValue = ({ data, isLoading }: { data: TxData; isLoading?: boolean })
   );
 };
 
+function shortParty(address?: { hash?: string | null; name?: string | null } | null) {
+  if (!address?.hash) {
+    return '—';
+  }
+  if (address.name) {
+    return address.name;
+  }
+  return `${ address.hash.slice(0, 6) }…${ address.hash.slice(-4) }`;
+}
+
+const ReceiptSentence = ({ data }: { data: TxData }) => {
+  const { t } = useLocale();
+  const from = shortParty(data.from);
+  const to = shortParty(data.to || data.created_contract);
+  const types = data.transaction_types ?? [];
+  const amount = <AmountValue data={ data }/>;
+  const fill = (template: string, slots: Record<string, React.ReactNode>) => template.split(/(\{[a-z0-9]+\})/i).map((part, index) => {
+    const match = part.match(/^\{([a-z0-9]+)\}$/i);
+    if (match && slots[match[1]] !== undefined) {
+      return <React.Fragment key={ index }>{ slots[match[1]] }</React.Fragment>;
+    }
+    return <React.Fragment key={ index }>{ part }</React.Fragment>;
+  });
+
+  if (!data.block_number && data.status !== 'error') {
+    return <>{ t('sayP') }</>;
+  }
+  if (data.status === 'error') {
+    return <>{ t('sayF') }</>;
+  }
+  if (types.includes('op_stack_l1_attributes_transaction') || types.includes('op_stack_post_exec_transaction')) {
+    return <>{ t('sayS') }</>;
+  }
+  if (types.includes('contract_creation') || data.created_contract) {
+    return <>{ fill(t('sayN'), { f: from }) }</>;
+  }
+  if ((data.value && data.value !== '0') || getPrimaryTokenTransfer(data)) {
+    return <>{ fill(t('sayT'), { v: amount, f: from, t: to }) }</>;
+  }
+  return <>{ fill(t('sayC'), { f: from, t: to }) }</>;
+};
+
 const TxReceiptSummary = ({ data, isLoading }: Props) => {
   const { t } = useLocale();
   const [ isSaving, setIsSaving ] = React.useState(false);
@@ -251,7 +296,23 @@ const TxReceiptSummary = ({ data, isLoading }: Props) => {
               errorText={ data?.status === 'error' ? data.result : undefined }
               isLoading={ isLoading }
             />
+            { data?.decoded_input?.method_call && (
+              <Text fontFamily="mono" fontSize="sm" color="text.secondary" dir="ltr">
+                { data.decoded_input.method_call }
+              </Text>
+            ) }
           </Flex>
+          { data?.revert_reason && (
+            <Box mt={ 3 }>
+              <Text fontSize="sm" fontWeight={ 600 } mb={ 1 }>{ t('revertReason') }</Text>
+              <TxRevertReason { ...data.revert_reason }/>
+            </Box>
+          ) }
+          { data && (
+            <Text mt={ 3 } fontSize="15px" color="text.secondary">
+              <ReceiptSentence data={ data }/>
+            </Text>
+          ) }
         </Box>
 
         <Separator borderColor="border.divider"/>
@@ -260,21 +321,27 @@ const TxReceiptSummary = ({ data, isLoading }: Props) => {
           <KvRow label={ t('from') } isLoading={ isLoading }>
             { data?.from ? (
               <LtrIsland>
-                <AddressEntity address={ data.from } truncation="constant" noIcon/>
+                <AddressEntity address={ data.from } truncation="none" noCopy/>
               </LtrIsland>
             ) : '—' }
           </KvRow>
           <KvRow label={ t('to') } isLoading={ isLoading }>
             { to ? (
               <LtrIsland>
-                <AddressEntity address={ to } truncation="constant" noIcon/>
+                <AddressEntity address={ to } truncation="none" noCopy/>
               </LtrIsland>
             ) : '—' }
           </KvRow>
           <KvRow label={ t('when') } isLoading={ isLoading }>
             { data?.timestamp ? (
               <LtrIsland>
-                <TimeWithTooltip timestamp={ data.timestamp } color="text.primary"/>
+                <Flex as="span" alignItems="center" gap={ 1 } flexWrap="wrap">
+                  <Text as="span">
+                    { `${ new Date(data.timestamp).toISOString().slice(0, 16).replace('T', ' ') } UTC` }
+                  </Text>
+                  <Text as="span" color="text.secondary">·</Text>
+                  <TimeWithTooltip timestamp={ data.timestamp } timeFormat="relative" color="text.secondary"/>
+                </Flex>
               </LtrIsland>
             ) : (
               <Text color="text.secondary">{ t('pending') }</Text>
@@ -294,7 +361,7 @@ const TxReceiptSummary = ({ data, isLoading }: Props) => {
                   <TxFee tx={ data } accuracy={ 8 } loading={ isLoading }/>
                 </LtrIsland>
                 <Text as="span" fontSize="sm" color="text.secondary">
-                  · { t('feePaid') }
+                  · { t('feePaid', { symbol: config.chain.currency.symbol || 'TJR' }) }
                 </Text>
               </Flex>
             </KvRow>
@@ -302,7 +369,7 @@ const TxReceiptSummary = ({ data, isLoading }: Props) => {
           <KvRow label={ t('txno') } isLoading={ isLoading }>
             { data?.hash ? (
               <LtrIsland>
-                <TxEntity hash={ data.hash } noIcon truncation="constant" fontWeight={ 500 } maxW="100%"/>
+                <TxEntity hash={ data.hash } noIcon truncation="none" fontWeight={ 500 } maxW="100%"/>
               </LtrIsland>
             ) : '—' }
           </KvRow>

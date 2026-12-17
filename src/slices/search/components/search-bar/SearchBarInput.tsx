@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { HTMLChakraProps } from '@chakra-ui/react';
 import { chakra, Center } from '@chakra-ui/react';
 import React from 'react';
@@ -95,7 +97,7 @@ const SearchBarInput = (
     return `Search by address / txn hash / block / token${ clusterText }/... `;
   };
 
-  const startElement = (
+  const startElement = isHeroBanner ? null : (
     <SpriteIcon
       name="search"
       boxSize={ 5 }
@@ -103,7 +105,30 @@ const SearchBarInput = (
     />
   );
 
-  const endElement = (
+  const endElement = isHeroBanner ? (
+    <chakra.button
+      type="submit"
+      display="inline-flex"
+      alignItems="center"
+      gap={ 2 }
+      flexShrink={ 0 }
+      m="0"
+      h="42px"
+      px="16px"
+      py="9px"
+      borderWidth="1px"
+      borderColor="transparent"
+      borderRadius="8px"
+      bg="#F3CD52"
+      color="#1a1503"
+      fontWeight={ 600 }
+      fontSize="14px"
+      _hover={{ filter: 'brightness(1.05)' }}
+    >
+      <SpriteIcon name="search" boxSize={ 4 }/>
+      { locale?.t('search') ?? 'Search' }
+    </chakra.button>
+  ) : (
     <>
       <ClearButton onClick={ onClear } visible={ Boolean(value?.length) } mx={ 2 }/>
       { !isMobile && (
@@ -128,8 +153,13 @@ const SearchBarInput = (
       onBlur={ onBlur }
       onClick={ onFormClick }
       w="100%"
-      bg={ isHeroBanner ? 'bg.primary' : { _light: '#FFFFFF', _dark: 'gray.900' } }
-      borderRadius="base"
+      maxW={ isHeroBanner ? '720px' : undefined }
+      p={ isHeroBanner ? '5px' : undefined }
+      bg={ isHeroBanner ? '#FFFFFF' : { _light: '#FFFFFF', _dark: 'gray.900' } }
+      borderWidth={ isHeroBanner ? '1px' : undefined }
+      borderColor={ isHeroBanner ? 'transparent' : undefined }
+      borderRadius={ isHeroBanner ? '10px' : 'base' }
+      boxShadow={ isHeroBanner ? 'none' : undefined }
       position="relative"
       zIndex={ isSuggestOpen ? 'modal' : 'auto' }
       { ...rest }
@@ -139,7 +169,11 @@ const SearchBarInput = (
         endElement={ endElement }
       >
         <Input
-          size={{ base: isHeroBanner ? 'md' : 'sm', lg: 'md' }}
+          size={{ base: isHeroBanner ? undefined : 'sm', lg: isHeroBanner ? undefined : 'md' }}
+          h={ isHeroBanner ? '42px' : undefined }
+          py={ isHeroBanner ? '7px' : undefined }
+          px={ isHeroBanner ? '12px' : undefined }
+          fontSize={ isHeroBanner ? '14.5px' : undefined }
           placeholder={ getPlaceholder() }
           value={ value }
           onChange={ handleChange }
@@ -154,15 +188,13 @@ const SearchBarInput = (
             _light: inputConfig?.border_color?._filled?.[0] ?? DEFAULT_BORDER_COLOR._light,
             _dark: inputConfig?.border_color?._filled?.[1] ?? inputConfig?.border_color?._filled?.[0] ?? DEFAULT_BORDER_COLOR._dark,
           }}
-          color={{ _light: 'black', _dark: 'white' }}
+          color={ isHeroBanner ? '#0c1412' : { _light: 'black', _dark: 'white' } }
           bg={
             isHeroBanner ?
-              ({
-                _light: inputConfig?.background?.[0] ?? 'input.bg',
-                _dark: inputConfig?.background?.[1] ?? inputConfig?.background?.[0] ?? 'input.bg',
-              }) :
+              '#FFFFFF' :
               { _light: '#FFFFFF', _dark: 'gray.900' }
           }
+          _placeholder={ isHeroBanner ? { color: '#6b7773' } : undefined }
           _placeholderShown={{
             borderColor: {
               _light: inputConfig?.border_color?._empty?.[0] ?? DEFAULT_BORDER_COLOR._light,

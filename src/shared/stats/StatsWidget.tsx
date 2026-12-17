@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { BoxProps } from '@chakra-ui/react';
 import { Box, Flex, Text, chakra } from '@chakra-ui/react';
 import React from 'react';
@@ -37,7 +39,7 @@ const Container = React.forwardRef<HTMLDivElement, ContainerProps>(({ href, chil
 });
 
 export interface Props extends BoxProps {
-  label: string;
+  label: React.ReactNode;
   value: string | React.ReactNode;
   valuePrefix?: string;
   valuePostfix?: string;

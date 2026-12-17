@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import React from 'react';
 
 import type { TjrTokenBalancesResponse } from 'src/slices/tjrscan/types/tjrTokenBalances';
@@ -27,6 +29,11 @@ const staticBalances = (): Record<string, number> =>
     VERIFIED_WALLETS.map((wallet) => [ wallet.address.toLowerCase(), wallet.amount ]),
   );
 
+const zeroBalances = (): Record<string, number> =>
+  Object.fromEntries(
+    VERIFIED_WALLETS.map((wallet) => [ wallet.address.toLowerCase(), 0 ]),
+  );
+
 export function getWalletLiveAmount(
   wallet: VerifiedWallet,
   balances: Record<string, number> | undefined,
@@ -36,26 +43,27 @@ export function getWalletLiveAmount(
 }
 
 /**
- * Always requests `/api/tjr-token-balances` (server reads env).
- * Do not gate on client `getTjrTokenAddress()` — browser envs come from
- * `public/assets/envs.js` and may lag behind dotenv.
+ * On mainnet, requests `/api/tjr-token-balances` (server reads env) and
+ * falls back to the Ethereum snapshot. On testnet the allocation wallets
+ * are not on this chain, so every balance stays 0 and the request is skipped.
  */
 export default function useVerifiedWalletBalances() {
   const enabled = config.features.verifiedWallets.isEnabled;
+  const isTestnet = config.chain.isTestnet;
   const [ state, setState ] = React.useState<State>(() => ({
-    isLoading: enabled,
+    isLoading: enabled && !isTestnet,
     isLive: false,
     asOf: VERIFIED_AS_OF,
-    balances: staticBalances(),
+    balances: isTestnet ? zeroBalances() : staticBalances(),
   }));
 
   React.useEffect(() => {
-    if (!enabled) {
+    if (!enabled || isTestnet) {
       setState({
         isLoading: false,
         isLive: false,
         asOf: VERIFIED_AS_OF,
-        balances: staticBalances(),
+        balances: isTestnet ? zeroBalances() : staticBalances(),
       });
       return;
     }
@@ -99,7 +107,7 @@ export default function useVerifiedWalletBalances() {
     })();
 
     return () => controller.abort();
-  }, [ enabled ]);
+  }, [ enabled, isTestnet ]);
 
   return state;
 }

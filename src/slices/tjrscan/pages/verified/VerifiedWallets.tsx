@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -18,6 +20,7 @@ import useVerifiedWalletBalances, {
   getWalletLiveAmount,
 } from 'src/slices/tjrscan/hooks/useVerifiedWalletBalances';
 
+import config from 'src/config';
 import { useLocale } from 'src/shared/i18n/LocaleProvider';
 import { useRouter } from 'src/shared/router/useRouter';
 import SpriteIcon from 'src/sprite/SpriteIcon';
@@ -122,6 +125,7 @@ const VerifiedWallets = () => {
   const router = useRouter();
   const isAdvanced = useExplorerModeOptional()?.isAdvanced ?? false;
   const isAr = locale === 'ar';
+  const isTestnet = config.chain.isTestnet;
   const { balances, asOf, isLoading } = useVerifiedWalletBalances();
 
   const handleRow = React.useCallback((index: number) => {
@@ -132,55 +136,67 @@ const VerifiedWallets = () => {
     <Box maxW="1200px" mx="auto" w="100%">
       <PageTitle title={ t('verH') }/>
       <Text color="text.secondary" mt={ -4 } mb={ 6 } fontSize="sm">
-        { t('verP2') }
+        { isTestnet ? t('verNone') : t('verP2') }
       </Text>
 
-      <ListCard mb={ 4 }>
-        <TableContainerScrollable>
-          <TableRoot minW="720px">
-            <TableHeader>
-              <TableRow>
-                <TableColumnHeader>{ t('nameL') }</TableColumnHeader>
-                <TableColumnHeader>{ t('purpose') }</TableColumnHeader>
-                <TableColumnHeader isNumeric>{ t('bal') }</TableColumnHeader>
-                <TableColumnHeader minW="150px">{ t('share') }</TableColumnHeader>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              { VERIFIED_WALLETS.map((wallet, index) => {
-                const amount = getWalletLiveAmount(wallet, balances);
-                const pct = getWalletShare(amount, TJR_TOTAL_SUPPLY);
-                return (
-                  <WalletRow
-                    key={ wallet.address }
-                    wallet={ wallet }
-                    index={ index }
-                    amount={ amount }
-                    pct={ pct }
-                    isAr={ isAr }
-                    isAdvanced={ isAdvanced }
-                    isLoading={ isLoading }
-                    onOpen={ handleRow }
-                  />
-                );
-              }) }
-            </TableBody>
-          </TableRoot>
-        </TableContainerScrollable>
-      </ListCard>
+      { isTestnet ? (
+        <ContentCard p={{ base: 4, lg: 5 }} mb={ 4 }>
+          <Text fontSize={{ base: '1.6rem', lg: '1.85rem' }} fontWeight={ 700 } lineHeight="1.2">
+            0 TJR
+          </Text>
+        </ContentCard>
+      ) : (
+        <ListCard mb={ 4 }>
+          <TableContainerScrollable>
+            <TableRoot minW="720px">
+              <TableHeader>
+                <TableRow>
+                  <TableColumnHeader>{ t('nameL') }</TableColumnHeader>
+                  <TableColumnHeader>{ t('purpose') }</TableColumnHeader>
+                  <TableColumnHeader isNumeric>{ t('bal') }</TableColumnHeader>
+                  <TableColumnHeader minW="150px">{ t('share') }</TableColumnHeader>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                { VERIFIED_WALLETS.map((wallet, index) => {
+                  const amount = getWalletLiveAmount(wallet, balances);
+                  const pct = getWalletShare(amount, TJR_TOTAL_SUPPLY);
+                  return (
+                    <WalletRow
+                      key={ wallet.address }
+                      wallet={ wallet }
+                      index={ index }
+                      amount={ amount }
+                      pct={ pct }
+                      isAr={ isAr }
+                      isAdvanced={ isAdvanced }
+                      isLoading={ isLoading }
+                      onOpen={ handleRow }
+                    />
+                  );
+                }) }
+              </TableBody>
+            </TableRoot>
+          </TableContainerScrollable>
+        </ListCard>
+      ) }
 
-      <Text fontSize="sm" color="text.secondary" mb={ 4 }>
-        { t('onEth') }
-        { ' · ' }
-        { t('asOf', { d: asOf }) }
-      </Text>
+      { !isTestnet && (
+        <Text fontSize="sm" color="text.secondary" mb={ 4 }>
+          { t('onEth') }
+          { ' · ' }
+          { t('asOf', { d: asOf }) }
+        </Text>
+      ) }
 
-      <ContentCard p={{ base: 4, lg: 5 }} mb={ 4 }>
-        <Flex gap={ 3 } alignItems="flex-start">
-          <SpriteIcon name="status/success" boxSize={ 5 } color="green.500" mt="2px" flexShrink={ 0 }/>
-          <Text fontSize="sm">{ t('verD2') }</Text>
-        </Flex>
-      </ContentCard>
+      { !isTestnet && (
+        <ContentCard p={{ base: 4, lg: 5 }} mb={ 4 }>
+          <Flex gap={ 3 } alignItems="flex-start">
+            <SpriteIcon name="status/success" boxSize={ 5 } color="green.500" mt="2px" flexShrink={ 0 }/>
+            <Text fontSize="sm">{ t('verD2') }</Text>
+          </Flex>
+        </ContentCard>
+      ) }
 
       { /* How to get your wallet verified — hidden for now
       <ContentCard p={{ base: 5, lg: 6 }}>

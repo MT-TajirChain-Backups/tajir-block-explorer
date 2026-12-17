@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 import type { TjrTokenBalancesResponse } from 'src/slices/tjrscan/types/tjrTokenBalances';
@@ -26,11 +28,23 @@ export default async function handler(
   }
 
   const { tokenAddress, tokenDecimals: decimals, tokenRpcUrl: rpcUrl } = feature;
+  const asOf = new Date().toISOString().slice(0, 10);
+
+  // Allocation wallets are Ethereum mainnet addresses. Do not read them on testnet.
+  if (config.chain.isTestnet) {
+    const balances = Object.fromEntries(
+      VERIFIED_WALLETS.map((wallet) => [ wallet.address.toLowerCase(), 0 ]),
+    );
+    return res.status(200).json({
+      tokenAddress: tokenAddress || '',
+      decimals,
+      asOf,
+      balances,
+    });
+  }
   if (!tokenAddress) {
     return res.status(503).json({ error: 'NEXT_PUBLIC_TJR_TOKEN_ADDRESS is not configured' });
   }
-
-  const asOf = new Date().toISOString().slice(0, 10);
 
   try {
     const entries = await Promise.all(

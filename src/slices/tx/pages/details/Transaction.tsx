@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Flex } from '@chakra-ui/react';
 import React from 'react';
 
@@ -34,9 +36,13 @@ import config from 'src/config';
 import ApiDegradationAlert from 'src/shared/api-degradation/ApiDegradationAlert';
 import isCustomAppError from 'src/shared/errors/is-custom-app-error';
 import throwOnResourceLoadError from 'src/shared/errors/throw-on-resource-load-error';
+import { useLocale } from 'src/shared/i18n/LocaleProvider';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
+import { route } from 'src/shared/router/routes';
 import useEtherscanRedirects from 'src/shared/router/useEtherscanRedirects';
 import { useRouter } from 'src/shared/router/useRouter';
+
+import { Link } from 'src/toolkit/chakra/link';
 
 import TxDetailsApi from './info/TxDetailsApi';
 import TxDetailsRpc from './info/TxDetailsRpc';
@@ -46,12 +52,14 @@ import TxState from './state/TxState';
 import TxAdvancedPanel from './TxAdvancedPanel';
 import TxReceiptSummary from './TxReceiptSummary';
 import TxSubHeading from './TxSubHeading';
+import TxTechDetails from './TxTechDetails';
 
 const txInterpretation = config.features.txInterpretation;
 const rollupFeature = config.features.rollup;
 
 const TransactionPageContent = () => {
   const router = useRouter();
+  const { t } = useLocale();
   const { isAdvanced } = useExplorerMode();
 
   const hash = getQueryParamString(router.query.hash);
@@ -155,14 +163,20 @@ const TransactionPageContent = () => {
   return (
     <AddressHighlightProvider>
       <TextAd mb={ 6 }/>
+      <Link href={ route({ pathname: '/txs' }) } fontSize="sm" fontWeight={ 600 } mb={ 3 } display="inline-flex">
+        ← { t('backToTxs') }
+      </Link>
       <PageTitle
-        title="Transaction details"
+        title={ t('receipt') }
         contentAfter={ contentAfter }
         secondRow={ titleSecondRow }
       />
       <TxReceiptSummary data={ data } isLoading={ isTabsLoading }/>
       { isAdvanced && (
-        <TxAdvancedPanel tabs={ tabs } isLoading={ isTabsLoading }/>
+        <>
+          <TxTechDetails data={ data } isLoading={ isTabsLoading }/>
+          <TxAdvancedPanel tabs={ tabs } isLoading={ isTabsLoading }/>
+        </>
       ) }
     </AddressHighlightProvider>
   );

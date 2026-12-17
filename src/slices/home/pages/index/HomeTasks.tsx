@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Grid, Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -17,14 +19,14 @@ import { toaster } from 'src/toolkit/chakra/toaster';
 import { focusHeroSearch } from '../../utils/focus-hero-search';
 
 const HomeTasks = () => {
-  const { t } = useLocale();
+  const { t, isRtl } = useLocale();
   const { data: { wallet } = {} } = useProvider();
   const addChain = useAddChainClick({ source: 'Home' });
 
   const tasks = React.useMemo(() => ([
     {
       id: 'confirm',
-      icon: 'transactions' as const,
+      icon: 'nft_shield' as const,
       title: t('t1'),
       description: t('t1p'),
       cta: t('open'),
@@ -40,7 +42,7 @@ const HomeTasks = () => {
     },
     {
       id: 'addnet',
-      icon: 'plus' as const,
+      icon: 'integration/partial' as const,
       title: t('t3'),
       description: t('t3p'),
       cta: t('open'),
@@ -70,15 +72,15 @@ const HomeTasks = () => {
 
   return (
     <Box as="section">
-      <Box textAlign="center" mb={ 5 }>
-        <Text as="h2" fontSize={{ base: 'xl', lg: '2xl' }} fontWeight={ 700 }>
+      <Box textAlign="start" mb="12px">
+        <Text as="h2" fontSize="1.1rem" fontWeight={ 600 } lineHeight="1.25" letterSpacing={ isRtl ? 0 : '-0.01em' }>
           { t('tasksH') }
         </Text>
-        <Text color="text.secondary" mt={ 1 }>
+        <Text color="text.secondary" fontSize="13.5px" mt="2px">
           { t('tasksT') }
         </Text>
       </Box>
-      <Grid templateColumns={{ base: '1fr', md: 'repeat(3, minmax(0, 1fr))' }} gap={ 4 }>
+      <Grid templateColumns={{ base: '1fr', md: 'repeat(3, minmax(0, 1fr))' }} gap="14px">
         { tasks.map((task) => (
           <TaskCard
             key={ task.id }

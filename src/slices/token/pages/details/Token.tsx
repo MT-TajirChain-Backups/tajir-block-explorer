@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { useQueryClient } from '@tanstack/react-query';
 import React, { useEffect } from 'react';
 
@@ -19,13 +21,14 @@ import * as metadata from 'src/shell/metadata';
 import * as addressStubs from 'src/slices/address/stubs/address';
 import Contract from 'src/slices/contract/pages/details/Contract';
 import { CONTRACT_TAB_IDS } from 'src/slices/contract/utils/tabs';
+import useExplorerMode from 'src/slices/home/hooks/useExplorerMode';
 import TokenTransfer from 'src/slices/token-transfer/pages/token/TokenTransfer';
 import useTokenQuery from 'src/slices/token/hooks/useTokenQuery';
 import TokenHolders, { TOKEN_HOLDERS_TAB_IDS } from 'src/slices/token/pages/details/holders/TokenHolders';
 import TokenDetails from 'src/slices/token/pages/details/info/TokenDetails';
 import TokenInventory from 'src/slices/token/pages/details/inventory/TokenInventory';
 import TokenMultiplierHistory from 'src/slices/token/pages/details/multiplier-history/TokenMultiplierHistory';
-import TokenPageTitle from 'src/slices/token/pages/details/TokenPageTitle';
+import TokenScan from 'src/slices/token/pages/details/TokenScan';
 import { TOKEN_COUNTERS } from 'src/slices/token/stubs';
 import { isTokenMultiplierEnabled, UI_MULTIPLIER_TOKEN_TYPE } from 'src/slices/token/utils/ui-multiplier';
 
@@ -48,6 +51,7 @@ export type TokenTabs = 'token_transfers' | 'holders' | 'holders_bubblemaps' | '
 const TokenPageContent = () => {
   const [ totalSupplySocket, setTotalSupplySocket ] = React.useState<number>();
   const router = useRouter();
+  const { isAdvanced } = useExplorerMode();
 
   const hashString = getQueryParamString(router.query.hash);
 
@@ -210,17 +214,20 @@ const TokenPageContent = () => {
     <>
       <TextAd mb={ 6 }/>
 
-      <TokenPageTitle
-        tokenQuery={ tokenQuery }
-        addressQuery={ addressQuery }
-        verifiedInfoQuery={ verifiedInfoQuery }
-        hash={ hashString }
+      <TokenScan
+        token={ tokenQuery.data }
+        holders={ holdersCount ?? tokenQuery.data?.holders_count }
+        transfers={ transfersCount }
+        verified={ Boolean(addressQuery.data?.is_verified) }
+        isLoading={ isMainDataLoading }
       />
 
-      <RoutedTabs
-        tabs={ tabs }
-        isLoading={ isFullDataLoading }
-      />
+      { isAdvanced && (
+        <RoutedTabs
+          tabs={ tabs }
+          isLoading={ isFullDataLoading }
+        />
+      ) }
     </>
   );
 };

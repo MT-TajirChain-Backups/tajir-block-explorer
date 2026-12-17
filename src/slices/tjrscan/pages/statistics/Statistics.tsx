@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Grid, Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -20,9 +22,21 @@ import config from 'src/config';
 import { useLocale } from 'src/shared/i18n/LocaleProvider';
 import { useRouter } from 'src/shared/router/useRouter';
 import StatsWidget from 'src/shared/stats/StatsWidget';
+import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Button } from 'src/toolkit/chakra/button';
+import { Hint } from 'src/toolkit/components/Hint/Hint';
 import { mdash } from 'src/toolkit/utils/htmlEntities';
+
+function LabelWithHint({ text, hint, icon }: { text: string; hint?: string; icon?: React.ComponentProps<typeof SpriteIcon>['name'] }) {
+  return (
+    <Flex as="span" alignItems="center" gap={ 1.5 }>
+      { icon && <SpriteIcon name={ icon } boxSize="16px" color="#0a7861"/> }
+      { text }
+      { hint && <Hint label={ hint } boxSize={ 4 }/> }
+    </Flex>
+  );
+}
 
 function formatCount(value: string | number | null | undefined): string {
   if (value === null || value === undefined || value === '') {
@@ -114,38 +128,34 @@ const Statistics = () => {
         mb={ 6 }
       >
         <StatsWidget
-          label={ t('sTot') }
+          label={ <LabelWithHint text={ t('sTot') } hint={ t('n1I') } icon="transactions"/> }
           value={ formatCount(statsQuery.data?.total_transactions) }
-          hint={ t('n1I') }
           isLoading={ statsQuery.isPlaceholderData || statsQuery.isPending }
           href={{ pathname: '/txs' }}
         />
         <StatsWidget
-          label={ t('sWal') }
+          label={ <LabelWithHint text={ t('sWal') } hint={ t('sWalI') } icon="wallet"/> }
           value={ formatCount(statsQuery.data?.total_addresses) }
-          hint={ t('sWalI') }
           isLoading={ statsQuery.isPlaceholderData || statsQuery.isPending }
           href={{ pathname: '/accounts' }}
         />
         <StatsWidget
-          label={ t('n2') }
+          label={ <LabelWithHint text={ t('n2') } hint={ t('n2I') } icon="clock"/> }
           value={ avgBlockTimeSec !== null && avgBlockTimeSec !== undefined ?
             `${ avgBlockTimeSec.toLocaleString(undefined, { maximumFractionDigits: 1 }) } ${ t('uS') }` :
             mdash }
-          hint={ t('n2I') }
           isLoading={ statsQuery.isPlaceholderData || statsQuery.isPending }
         />
         { isAdvanced && (
           <>
             <StatsWidget
-              label={ t('sBl') }
+              label={ <LabelWithHint text={ t('sBl') } hint={ t('sBlI') } icon="block"/> }
               value={ formatCount(statsQuery.data?.total_blocks) }
-              hint={ t('sBlI') }
               isLoading={ statsQuery.isPlaceholderData || statsQuery.isPending }
               href={{ pathname: '/blocks' }}
             />
             <StatsWidget
-              label={ t('sGas') }
+              label={ <LabelWithHint text={ t('sGas') } icon="gas"/> }
               value={ gasGwei !== null && gasGwei !== undefined ?
                 `${ gasGwei.toLocaleString(undefined, { maximumFractionDigits: 2 }) } ${ t('uG') }` :
                 mdash }
@@ -153,11 +163,10 @@ const Statistics = () => {
               href={{ pathname: '/gas-tracker' }}
             />
             <StatsWidget
-              label={ t('n3') }
+              label={ <LabelWithHint text={ t('n3') } hint={ t('n3I') } icon="tokens"/> }
               value={ transferFee !== null && transferFee !== undefined ?
                 `${ transferFee.toLocaleString(undefined, { maximumFractionDigits: 8 }) } ${ symbol }` :
                 mdash }
-              hint={ t('n3I') }
               isLoading={ statsQuery.isPlaceholderData || statsQuery.isPending }
               href={{ pathname: '/gas-tracker' }}
             />
@@ -180,15 +189,23 @@ const Statistics = () => {
 
       <Flex gap={ 3 } justifyContent="center" flexWrap="wrap">
         <Button
-          variant="outline"
+          bg={{ _light: '#10231C', _dark: '#F3CD52' }}
+          color={{ _light: 'white', _dark: 'black' }}
+          _hover={{ opacity: 0.9 }}
           onClick={ goAccounts }
+          gap={ 2 }
         >
+          <SpriteIcon name="wallet" boxSize={ 4 }/>
           { t('accounts') }
         </Button>
         <Button
-          variant="outline"
+          bg={{ _light: '#10231C', _dark: '#F3CD52' }}
+          color={{ _light: 'white', _dark: 'black' }}
+          _hover={{ opacity: 0.9 }}
           onClick={ goGasTracker }
+          gap={ 2 }
         >
+          <SpriteIcon name="gas" boxSize={ 4 }/>
           { t('gas') }
         </Button>
       </Flex>

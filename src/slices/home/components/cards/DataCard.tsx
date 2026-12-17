@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -19,21 +21,21 @@ type Props = {
 
 const DataCard = ({ title, action, value, children, footer }: Props) => {
   return (
-    <ContentCard p={{ base: 4, lg: 5 }} h="100%">
-      <Flex alignItems="center" justifyContent="space-between" gap={ 3 } mb={ 2 }>
-        <Flex as="span" alignItems="center" gap={ 1 } fontSize="sm" color="text.secondary" fontWeight={ 500 } minW={ 0 }>
+    <ContentCard p="16px 18px" h="100%">
+      <Flex alignItems="center" justifyContent="space-between" gap={ 3 } mb="10px">
+        <Flex as="span" alignItems="center" gap={ 1 } fontSize="13.5px" color="text.secondary" fontWeight={ 500 } minW={ 0 }>
           { typeof title === 'string' ? <Text as="span">{ title }</Text> : title }
         </Flex>
         { action }
       </Flex>
       { value !== undefined && value !== null ? (
-        <Box fontSize={{ base: '1.45rem', lg: '1.6rem' }} fontWeight={ 600 } lineHeight="1.3" mb={ children ? 3 : 0 }>
+        <Box fontSize="1.45rem" fontWeight={ 600 } lineHeight="1.3" mb={ children ? '10px' : 0 }>
           { value }
         </Box>
       ) : null }
       { children }
       { footer ? (
-        <Text mt={ 3 } fontSize="xs" color="text.secondary">
+        <Text mt={ 2 } fontSize="12.5px" color="text.secondary">
           { footer }
         </Text>
       ) : null }

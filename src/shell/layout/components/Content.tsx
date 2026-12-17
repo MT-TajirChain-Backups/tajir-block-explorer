@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, chakra } from '@chakra-ui/react';
 import React from 'react';
 
@@ -12,7 +14,7 @@ interface Props {
 
 const Content = ({ children, className }: Props) => {
   return (
-    <Box pt={{ base: 0, lg: 6 }} as="main" flexGrow={ 1 } className={ className }>
+    <Box as="main" flexGrow={ 1 } className={ className } minW={ 0 } maxW="100%" overflowX="auto">
       { children }
     </Box>
   );

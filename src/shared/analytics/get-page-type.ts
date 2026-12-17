@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { Route } from 'src/shared/router/routes';
 
 export const PAGE_TYPE_DICT: Record<Route['pathname'], string> = {
@@ -38,6 +40,8 @@ export const PAGE_TYPE_DICT: Record<Route['pathname'], string> = {
   '/api-docs': 'REST API',
   '/developers': 'Developers',
   '/learn': 'Learn',
+  '/bridge': 'Bridge',
+  '/developer-notes': 'Developer notes',
   '/bug-bounty': 'Bug bounty',
   '/verified': 'Verified wallets',
   '/verified/[id]': 'Verified wallet details',

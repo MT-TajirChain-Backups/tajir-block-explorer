@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 /* eslint-disable max-len */
 
 import type { OgTemplateValue, TemplateValue } from '../types';
@@ -367,6 +369,26 @@ export const TEMPLATE_MAP: Record<Route['pathname'], RouteTemplateRecord> = {
       },
       description: {
         'default': 'Everything you need to connect an app or wallet to %chain_name%: RPC, chain ID, API docs, contract verification and more.',
+      },
+    },
+  },
+  '/developer-notes': {
+    metadata: {
+      title: {
+        'default': '%chain_name% developer notes',
+      },
+      description: {
+        'default': 'Notes for people running and extending the TJRscan explorer.',
+      },
+    },
+  },
+  '/bridge': {
+    metadata: {
+      title: {
+        'default': '%chain_name% bridge',
+      },
+      description: {
+        'default': 'Move assets between Ethereum and Tajir Chain in three steps.',
       },
     },
   },

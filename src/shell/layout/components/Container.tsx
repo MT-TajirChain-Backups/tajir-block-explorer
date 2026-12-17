@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, chakra } from '@chakra-ui/react';
 import React from 'react';
 
@@ -15,13 +17,14 @@ interface Props {
 }
 
 const Container = ({ children, className, fullWidth }: Props) => {
+  void fullWidth;
   return (
     <Box
       className={ className }
-      w={ fullWidth ? '100%' : undefined }
-      minWidth={ fullWidth ? '100%' : { base: '100%', lg: 'fit-content' } }
+      w="100%"
+      minWidth={ 0 }
       maxWidth="100%"
-      overflowX={ fullWidth ? 'hidden' : undefined }
+      overflowX="hidden"
       m="0 auto"
       bgColor="bg.primary"
     >

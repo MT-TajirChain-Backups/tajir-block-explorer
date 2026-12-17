@@ -2,9 +2,11 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import React from 'react';
 
-import { DEFAULT_LOCALE, LOCALE_STORAGE_KEY, type Locale } from './types';
+import { DEFAULT_LOCALE, isLocale, LOCALE_STORAGE_KEY, type Locale } from './types';
 
 import { isRtl, translate, type MessageKey } from './dictionaries';
 
@@ -24,7 +26,7 @@ function readLocale(): Locale {
   }
   try {
     const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (stored === 'ar' || stored === 'en') {
+    if (isLocale(stored)) {
       return stored;
     }
   } catch {}

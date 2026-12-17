@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Flex, Text, chakra } from '@chakra-ui/react';
 import React from 'react';
 
@@ -25,40 +27,40 @@ const TaskCard = ({ icon, title, description, cta, onClick, children }: Props) =
       type="button"
       onClick={ onClick }
       textAlign="start"
-      p={{ base: 4, lg: 5 }}
+      p="16px"
       h="100%"
       w="100%"
       cursor="pointer"
       bg={{ _light: '#FFFFFF', _dark: '#131415' }}
       borderWidth="1px"
       borderColor="border.divider"
-      borderRadius="xl"
-      transition="border-color 0.2s, box-shadow 0.2s"
-      _hover={{ borderColor: 'green.500', boxShadow: 'sm' }}
+      borderRadius="12px"
+      _hover={{ borderColor: '#0a7861' }}
       display="flex"
       flexDirection="column"
-      gap={ 2 }
+      gap="6px"
     >
       <Flex
         alignItems="center"
         justifyContent="center"
-        boxSize="44px"
-        borderRadius="xl"
-        bg={{ _light: 'green.50', _dark: 'whiteAlpha.100' }}
-        color="green.500"
+        boxSize="32px"
+        borderRadius="8px"
+        bg="rgba(10, 120, 97, 0.10)"
+        color="#0a7861"
       >
-        <SpriteIcon name={ icon } boxSize={ 5 }/>
+        <SpriteIcon name={ icon } boxSize="15px"/>
       </Flex>
-      <Text fontSize="md" fontWeight={ 700 } lineHeight="short">
+      <Text as="h3" fontSize="0.98rem" fontWeight={ 600 } lineHeight="1.25" letterSpacing="-0.01em" _rtl={{ letterSpacing: 0 }}>
         { title }
       </Text>
-      <Text fontSize="sm" color="text.secondary" flexGrow={ 1 }>
+      <Text fontSize="13px" color="text.secondary" flexGrow={ 1 }>
         { description }
       </Text>
       { children || (
-        <Text fontSize="sm" fontWeight={ 600 } color="green.600" mt={ 1 }>
+        <Flex as="span" alignItems="center" gap="4px" fontSize="13px" fontWeight={ 600 } color="#0a7861" mt="6px">
           { cta }
-        </Text>
+          <SpriteIcon name="arrows/east" boxSize="12px"/>
+        </Flex>
       ) }
     </chakra.button>
   );

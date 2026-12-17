@@ -6,14 +6,15 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
-import { chakra, Box, Flex } from '@chakra-ui/react';
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
+import { chakra, Box, Flex, Text } from '@chakra-ui/react';
 import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 
 import SocketNewItemsNotice from 'src/api/socket/SocketNewItemsNotice';
 
-import ChainUtilization from 'src/slices/chain/ChainUtilization';
 import useStatsQuery from 'src/slices/chain/stats/useStatsQuery';
 import { useHomeDataContext } from 'src/slices/home/contexts/home-data-context';
 
@@ -23,19 +24,18 @@ import { useLocale } from 'src/shared/i18n/LocaleProvider';
 import useInitialList from 'src/shared/lists/useInitialList';
 import { route } from 'src/shared/router/routes';
 
-import { Heading } from 'src/toolkit/chakra/heading';
 import { Link } from 'src/toolkit/chakra/link';
 
 import LatestBlocksDegraded from './LatestBlocksDegraded';
 import LatestBlocksItem from './LatestBlocksItem';
 
 const LatestBlocks = () => {
-  const { t } = useLocale();
+  const { t, isRtl } = useLocale();
   const isMobile = useIsMobile();
   // const blocksMaxCount = isMobile ? 2 : 3;
   let blocksMaxCount: number;
   if (config.features.rollup.isEnabled || config.slices.block.hiddenFields?.total_reward) {
-    blocksMaxCount = isMobile ? 4 : 5;
+    blocksMaxCount = isMobile ? 3 : 4;
   } else {
     blocksMaxCount = isMobile ? 2 : 3;
   }
@@ -71,7 +71,7 @@ const LatestBlocks = () => {
       return (
         <>
           { newBlocksNotice }
-          <Box mb={ 3 } overflow="hidden" minW={ 0 }>
+          <Box overflow="hidden" minW={ 0 } flex="1" display="flex" flexDirection="column">
             { dataToShow.map(((block, index) => (
               <LatestBlocksItem
                 key={ block.height + (blocksQuery.isPlaceholderData ? String(index) : '') }
@@ -82,17 +82,29 @@ const LatestBlocks = () => {
               />
             ))) }
           </Box>
-          <Flex justifyContent="center">
-            <Link
-              textStyle="sm"
-              href={ route({ pathname: '/blocks' }) }
-              loading={ blocksQuery.isPlaceholderData }
-              color="yellow.600"
-              textDecor="underline"
-            >
-              { t('allBl') }
-            </Link>
-          </Flex>
+          <Link
+            href={ route({ pathname: '/blocks' }) }
+            loading={ blocksQuery.isPlaceholderData }
+            display="block"
+            w="100%"
+            py="11px"
+            textAlign="center"
+            fontWeight={ 600 }
+            fontSize={ isRtl ? '13px' : '12px' }
+            letterSpacing={ isRtl ? '0' : '0.06em' }
+            textTransform="uppercase"
+            color={{ _light: '#56625e', _dark: '#9aa3a0' }}
+            bg={{ _light: '#eef0ec', _dark: '#101412' }}
+            borderTopWidth="1px"
+            borderColor={{ _light: 'rgba(14, 30, 25, 0.10)', _dark: 'rgba(255, 255, 255, 0.09)' }}
+            _hover={{
+              textDecoration: 'none',
+              color: { _light: '#0a7861', _dark: '#2cbb9b' },
+              bg: { _light: '#eef0ec', _dark: '#101412' },
+            }}
+          >
+            { t('allBl') }
+          </Link>
         </>
       );
     }
@@ -105,10 +117,18 @@ const LatestBlocks = () => {
   })();
 
   return (
-    <Box width="100%" minW={ 0 } overflow="hidden">
-      <Flex alignItems="center" justifyContent="space-between" columnGap={ 2 } minW={ 0 }>
-        <Heading level="3">{ t('latestBl') }</Heading>
-        <ChainUtilization/>
+    <Box width="100%" minW={ 0 } overflow="hidden" h="100%" display="flex" flexDirection="column">
+      <Flex
+        alignItems="center"
+        justifyContent="space-between"
+        columnGap={ 2 }
+        minW={ 0 }
+        px="16px"
+        py="12px"
+        borderBottomWidth="1px"
+        borderColor="border.divider"
+      >
+        <Text as="h3" fontSize="0.98rem" fontWeight={ 600 } lineHeight="1.25" letterSpacing={ isRtl ? 0 : '-0.01em' }>{ t('latestBl') }</Text>
       </Flex>
       { statsQueryResult.data?.celo && (
         <Box whiteSpace="pre-wrap" textStyle="sm" mt={ 2 }>
@@ -116,7 +136,7 @@ const LatestBlocks = () => {
           <chakra.span fontWeight={ 700 }>#{ statsQueryResult.data.celo.epoch_number }</chakra.span>
         </Box>
       ) }
-      <Box mt={ 3 } minW={ 0 }>
+      <Box minW={ 0 } flex="1" display="flex" flexDirection="column">
         { content }
       </Box>
     </Box>

@@ -6,6 +6,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import React from 'react';
 
 import type { NavItemInternal, NavItem, NavGroupItem } from './types';
@@ -16,6 +18,7 @@ import { layerLabels } from 'src/features/rollup/common/utils/layer';
 
 import config from 'src/config';
 import { getFeaturePayload } from 'src/config/utils/features';
+import { useLocale } from 'src/shared/i18n/LocaleProvider';
 import { useRouter } from 'src/shared/router/useRouter';
 
 import { rightLineArrow } from 'src/toolkit/utils/htmlEntities';
@@ -43,6 +46,7 @@ export default function useNavItems(): ReturnType {
   const tab = query.tab;
   const explorerMode = useExplorerModeOptional();
   const isAdvanced = explorerMode?.isAdvanced ?? false;
+  const { t } = useLocale();
 
   return React.useMemo(() => {
     let blockchainNavItems: Array<NavItem> | Array<Array<NavItem>> = [];
@@ -53,12 +57,12 @@ export default function useNavItems(): ReturnType {
       icon: 'navigation/top_accounts',
       isActive: pathname === '/accounts',
     } : null;
-    const blocks: NavItem | null = {
+    const blocksLink: NavItem | null = isAdvanced ? {
       text: 'Blocks',
       nextRoute: { pathname: '/blocks' as const },
       icon: 'navigation/block',
       isActive: pathname === '/blocks' || pathname === '/block/[height_or_hash]' || pathname === '/chain/[chain_slug_or_id]/block/[height_or_hash]',
-    };
+    } : null;
     const txs: NavItem | null = {
       text: 'Transactions',
       nextRoute: { pathname: '/txs' as const },
@@ -174,7 +178,7 @@ export default function useNavItems(): ReturnType {
           rollupInteropMessages,
         ].filter(Boolean),
         [
-          blocks,
+          blocksLink,
           epochs,
           // currently, transaction batches are not implemented for Celo
           !config.features.celo.isEnabled ? rollupTxnBatches : undefined,
@@ -198,7 +202,7 @@ export default function useNavItems(): ReturnType {
           rollupWithdrawals,
         ].filter(Boolean),
         [
-          blocks,
+          blocksLink,
           userOps,
           topAccounts,
           verifiedContracts,
@@ -211,7 +215,7 @@ export default function useNavItems(): ReturnType {
           txs,
           internalTxs,
           userOps,
-          blocks,
+          blocksLink,
           rollupTxnBatches,
         ].filter(Boolean),
         [
@@ -228,7 +232,7 @@ export default function useNavItems(): ReturnType {
         internalTxs,
         cctxs,
         userOps,
-        blocks,
+        blocksLink,
         epochs,
         topAccounts,
         validators,
@@ -318,7 +322,7 @@ export default function useNavItems(): ReturnType {
 
     // tjrscan: Home first in both Simple and Advanced
     const homeNavItem: NavItem = {
-      text: 'Home',
+      text: t('home'),
       nextRoute: { pathname: '/' as const },
       isActive: pathname === '/',
     };
@@ -326,16 +330,31 @@ export default function useNavItems(): ReturnType {
     const mainNavItems: ReturnType['mainNavItems'] = [
       homeNavItem,
       {
-        text: 'Blockchain',
+        text: t('blockchain'),
         icon: 'navigation/blockchain',
         isActive: blockchainNavItems.flat().some(item => isInternalItem(item) && item.isActive),
         subItems: blockchainNavItems,
       },
       {
-        text: 'Tokens',
+        text: t('tokens'),
         icon: 'navigation/tokens',
         isActive: tokensNavItems.flat().some(item => isInternalItem(item) && item.isActive),
         subItems: tokensNavItems,
+      },
+      !config.chain.isTestnet && {
+        text: t('verified'),
+        nextRoute: { pathname: '/verified' as const },
+        isActive: pathname.startsWith('/verified'),
+      },
+      {
+        text: t('d3'),
+        nextRoute: { pathname: '/bridge' as const },
+        isActive: pathname === '/bridge',
+      },
+      {
+        text: t('learn'),
+        nextRoute: { pathname: '/learn' as const },
+        isActive: pathname.startsWith('/learn'),
       },
       marketplaceFeature.isEnabled ? {
         text: marketplaceFeature.titles.menu_item,
@@ -345,9 +364,9 @@ export default function useNavItems(): ReturnType {
       } : null,
       statsNavItem,
       // tjrscan: Developers only in Advanced (API tools live under /developers)
-      isAdvanced ? developersNavItem : null,
+      isAdvanced ? { ...developersNavItem, text: t('developers') } : null,
       isAdvanced ? {
-        text: 'Other',
+        text: t('other'),
         icon: 'navigation/other',
         isActive: otherNavItems.flat().some(item => isInternalItem(item) && item.isActive),
         subItems: otherNavItems,
@@ -388,5 +407,5 @@ export default function useNavItems(): ReturnType {
     ].filter(Boolean);
 
     return { mainNavItems, accountNavItems };
-  }, [ pathname, tab, isAdvanced ]);
+  }, [ pathname, tab, isAdvanced, t ]);
 }

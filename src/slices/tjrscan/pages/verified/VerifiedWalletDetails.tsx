@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -17,6 +19,7 @@ import useVerifiedWalletBalances, {
   getWalletLiveAmount,
 } from 'src/slices/tjrscan/hooks/useVerifiedWalletBalances';
 
+import config from 'src/config';
 import { useLocale } from 'src/shared/i18n/LocaleProvider';
 import { useRouter } from 'src/shared/router/useRouter';
 import CopyToClipboard from 'src/shared/texts/CopyToClipboard';
@@ -55,18 +58,19 @@ const VerifiedWalletDetails = () => {
   const { t, locale } = useLocale();
   const router = useRouter();
   const isAr = locale === 'ar';
+  const isTestnet = config.chain.isTestnet;
   const { balances, asOf, isLoading } = useVerifiedWalletBalances();
   const id = Array.isArray(router.query.id) ? router.query.id[0] : router.query.id;
   const index = Number(id);
   const wallet = Number.isFinite(index) ? getVerifiedWalletByIndex(index) : undefined;
 
   React.useEffect(() => {
-    if (!wallet) {
+    if (isTestnet || !wallet) {
       router.replace({ pathname: '/verified' });
     }
-  }, [ wallet, router ]);
+  }, [ isTestnet, wallet, router ]);
 
-  if (!wallet) {
+  if (isTestnet || !wallet) {
     return null;
   }
 

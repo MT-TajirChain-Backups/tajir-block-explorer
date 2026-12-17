@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { GetServerSidePropsContext, GetServerSidePropsResult } from 'next';
 
 import type { RollupType } from 'src/features/rollup/common/types/config';
@@ -179,7 +181,7 @@ export const l1Holders: Guard = (chainConfig: typeof config) => async() => {
 };
 
 export const verifiedWallets: Guard = (chainConfig: typeof config) => async() => {
-  if (!chainConfig.features.verifiedWallets.isEnabled) {
+  if (!chainConfig.features.verifiedWallets.isEnabled || chainConfig.chain.isTestnet) {
     return {
       notFound: true,
     };
