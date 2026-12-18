@@ -13,6 +13,8 @@ import { useLocale } from 'src/shared/i18n/LocaleProvider';
 import Pagination from 'src/shared/pagination/Pagination';
 import { useRouter } from 'src/shared/router/useRouter';
 
+import { Skeleton } from 'src/toolkit/chakra/skeleton';
+
 function shortHash(value: string) {
   return value.length > 12 ? `${ value.slice(0, 6) }…${ value.slice(-4) }` : value;
 }
@@ -87,12 +89,30 @@ const TokenRow = ({
   );
 };
 
+const TokenSkeleton = ({ last }: { last: boolean }) => (
+  <Flex
+    alignItems="center"
+    gap="12px"
+    px="16px"
+    py="12px"
+    borderBottomWidth={ last ? 0 : '1px' }
+    borderColor="border.divider"
+  >
+    <Skeleton loading boxSize="36px" borderRadius="10px"/>
+    <Box minW={ 0 } flex="1">
+      <Skeleton loading h="14px" w="180px" borderRadius="4px" mb="6px"/>
+      <Skeleton loading h="12px" w="260px" borderRadius="4px"/>
+    </Box>
+    <Skeleton loading h="14px" w="48px" borderRadius="4px"/>
+  </Flex>
+);
+
 const TokensDirectory = () => {
   const { t } = useLocale();
   const { isAdvanced } = useExplorerMode();
   const { query } = useTokensQuery({ enabled: true });
-  const items = query.data?.items ?? [];
-  const isLoading = query.isPlaceholderData;
+  const isLoading = query.isPlaceholderData || !query.isFetched;
+  const items = isLoading ? [] : (query.data?.items ?? []).filter((token) => token.name !== 'Stub Token (goerli)');
 
   return (
     <Box>
@@ -103,7 +123,10 @@ const TokensDirectory = () => {
         { t('tokensP') }
       </Text>
       <ContentCard overflow="hidden">
-        { items.map((token, index) => (
+        { isLoading && Array.from({ length: 8 }, (_, index) => (
+          <TokenSkeleton key={ index } last={ index === 7 }/>
+        )) }
+        { !isLoading && items.map((token, index) => (
           <TokenRow
             key={ token.address_hash }
             token={ token }
@@ -115,7 +138,7 @@ const TokensDirectory = () => {
         { !isLoading && items.length === 0 && (
           <Text py="38px" textAlign="center" color="text.secondary">{ t('noTok') }</Text>
         ) }
-        { query.pagination.isVisible && (
+        { !isLoading && query.pagination.isVisible && (
           <Flex
             justifyContent="flex-end"
             px="16px"

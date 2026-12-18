@@ -4,7 +4,11 @@
 
 import React from 'react';
 
+import type { Locale } from 'src/shared/i18n/types';
+
 import dayjs from 'src/shared/date-and-time/dayjs';
+import { translate } from 'src/shared/i18n/dictionaries';
+import { useLocaleOptional } from 'src/shared/i18n/LocaleProvider';
 
 import { DAY, HOUR, MINUTE, SECOND } from 'src/toolkit/utils/consts';
 
@@ -46,8 +50,30 @@ function getUpdateParams(ts: string | number) {
   };
 }
 
+function formatAgo(ts: string | number, locale: Locale) {
+  const diff = Date.now() - new Date(ts).getTime();
+  if (diff < 0) {
+    return dayjs(ts).fromNow();
+  }
+  const seconds = Math.max(1, Math.round(diff / 1000));
+  if (seconds < 60) {
+    return translate(locale, 'ago_s', { n: seconds });
+  }
+  if (seconds < 3600) {
+    return translate(locale, 'ago_m', { n: Math.round(seconds / 60) });
+  }
+  if (seconds < 86400) {
+    return translate(locale, 'ago_h', { n: Math.round(seconds / 3600) });
+  }
+  if (seconds < 2592000) {
+    return translate(locale, 'ago_d', { n: Math.round(seconds / 86400) });
+  }
+  return dayjs(ts).fromNow();
+}
+
 export default function useTimeAgoIncrement(ts: string | number | null, isEnabled?: boolean) {
-  const [ value, setValue ] = React.useState(ts ? dayjs(ts).fromNow() : null);
+  const locale = useLocaleOptional()?.locale ?? 'en';
+  const [ value, setValue ] = React.useState(ts ? formatAgo(ts, locale) : null);
 
   React.useEffect(() => {
     if (ts !== null) {
@@ -63,10 +89,10 @@ export default function useTimeAgoIncrement(ts: string | number | null, isEnable
         let intervalId: number;
 
         const startTimeoutId = window.setTimeout(() => {
-          setValue(dayjs(ts).fromNow());
+          setValue(formatAgo(ts, locale));
 
           intervalId = window.setInterval(() => {
-            setValue(dayjs(ts).fromNow());
+            setValue(formatAgo(ts, locale));
           }, interval);
 
           intervals.push(intervalId);
@@ -81,18 +107,18 @@ export default function useTimeAgoIncrement(ts: string | number | null, isEnable
         timeouts.push(endTimeoutId);
       };
 
-      setValue(dayjs(ts).fromNow());
+      setValue(formatAgo(ts, locale));
 
       isEnabled && startIncrement();
 
-      !isEnabled && setValue(dayjs(ts).fromNow());
+      !isEnabled && setValue(formatAgo(ts, locale));
 
       return () => {
         timeouts.forEach(window.clearTimeout);
         intervals.forEach(window.clearInterval);
       };
     }
-  }, [ isEnabled, ts ]);
+  }, [ isEnabled, locale, ts ]);
 
   return value;
 }

@@ -43,7 +43,7 @@ const Row = ({ label, children }: { label: string; children: React.ReactNode }) 
     flexDir={{ base: 'column', sm: 'row' }}
     _last={{ borderBottomWidth: 0 }}
   >
-    <Text fontSize="sm" color="text.secondary" fontWeight={ 500 }>{ label }</Text>
+    <Text fontSize="sm" color="text.secondary" fontWeight={ 500 } whiteSpace="nowrap" flexShrink={ 0 }>{ label }</Text>
     <Box minW={ 0 } maxW="100%" fontWeight={ 600 }>{ children }</Box>
   </Flex>
 );

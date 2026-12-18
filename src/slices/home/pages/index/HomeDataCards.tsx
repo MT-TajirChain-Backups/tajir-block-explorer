@@ -106,7 +106,11 @@ const HomeDataCards = ({ isAdvanced }: Props) => {
       return mdash;
     }
     const n = Number(avgBlockTime.data);
-    return Number.isFinite(n) ? `${ n.toLocaleString(undefined, { maximumFractionDigits: 1 }) } seconds` : mdash;
+    if (!Number.isFinite(n)) {
+      return mdash;
+    }
+    const label = `${ n.toLocaleString(undefined, { maximumFractionDigits: 1 }) } ${ t('uS') }`;
+    return <Box as="span" dir="ltr" display="inline-block">{ label }</Box>;
   })();
 
   const formatGas = (tier: 'slow' | 'average' | 'fast') => {
@@ -121,9 +125,10 @@ const HomeDataCards = ({ isAdvanced }: Props) => {
     if (price === null || price === undefined) {
       return mdash;
     }
+    const label = `${ Number(price).toLocaleString(undefined, { maximumFractionDigits: 2 }) } ${ t('uG') }`;
     return (
       <Box as="span" dir="ltr" display="inline-block">
-        { `${ Number(price).toLocaleString(undefined, { maximumFractionDigits: 2 }) } ${ t('uG') }` }
+        { label }
       </Box>
     );
   };

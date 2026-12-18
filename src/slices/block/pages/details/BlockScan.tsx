@@ -8,7 +8,7 @@ import React from 'react';
 import { ContentCard } from 'src/slices/home/components/cards';
 import useExplorerMode from 'src/slices/home/hooks/useExplorerMode';
 import LatestTxRow from 'src/slices/home/pages/index/txs/LatestTxRow';
-import { TX_ITEM } from 'src/slices/tx/stubs/tx';
+import { TX_HASH, TX_ITEM } from 'src/slices/tx/stubs/tx';
 
 import TimeWithTooltip from 'src/shared/date-and-time/TimeWithTooltip';
 import { useLocale } from 'src/shared/i18n/LocaleProvider';
@@ -17,6 +17,7 @@ import { generateListStub } from 'src/shared/pagination/utils';
 import { route } from 'src/shared/router/routes';
 
 import { Link } from 'src/toolkit/chakra/link';
+import { Skeleton } from 'src/toolkit/chakra/skeleton';
 
 type BlockShape = {
   height?: number | null;
@@ -58,7 +59,13 @@ const BlockScan = ({ block, heightOrHash, isLoading }: Props) => {
       } }),
     },
   });
-  const txs = (txsQuery.data?.items ?? []).filter((tx) => isAdvanced || !isSystemTx(tx));
+  const waiting = txsQuery.isPlaceholderData || !txsQuery.isFetched;
+  const txs = waiting ? [] : (txsQuery.data?.items ?? []).filter((tx) => {
+    if (tx.hash === TX_HASH) {
+      return false;
+    }
+    return isAdvanced || !isSystemTx(tx);
+  });
   const usage = block?.gas_used_percentage;
 
   return (
@@ -87,10 +94,13 @@ const BlockScan = ({ block, heightOrHash, isLoading }: Props) => {
         <Text as="h3" px="16px" py="12px" fontSize="0.98rem" fontWeight={ 600 } borderBottomWidth="1px" borderColor="border.divider">
           { t('txs') }
         </Text>
-        { txs.map((tx) => (
-          <LatestTxRow key={ tx.hash } tx={ tx } isLoading={ txsQuery.isPlaceholderData } nameSystem={ isAdvanced }/>
+        { waiting && Array.from({ length: 4 }, (_, index) => (
+          <Skeleton key={ index } loading h="58px" w="100%" borderRadius="0"/>
         )) }
-        { !txsQuery.isPlaceholderData && txs.length === 0 && (
+        { !waiting && txs.map((tx, index) => (
+          <LatestTxRow key={ `${ tx.hash }-${ index }` } tx={ tx } nameSystem={ isAdvanced }/>
+        )) }
+        { !waiting && txs.length === 0 && (
           <Text py="32px" textAlign="center" color="text.secondary">{ t('emptyTx') }</Text>
         ) }
       </ContentCard>

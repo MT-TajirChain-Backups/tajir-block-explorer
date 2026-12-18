@@ -16,7 +16,7 @@ import discriminateDetailedPrices from 'src/slices/gas/utils/price';
 import { ContentCard } from 'src/slices/home/components/cards';
 import useChartDataQuery from 'src/slices/home/hooks/useChartDataQuery';
 import { useExplorerModeOptional } from 'src/slices/home/hooks/useExplorerMode';
-import ChainIndicatorsChart from 'src/slices/home/pages/index/charts/ChainIndicatorsChart';
+import HomeDailyChart from 'src/slices/home/pages/index/charts/HomeDailyChart';
 
 import config from 'src/config';
 import { useLocale } from 'src/shared/i18n/LocaleProvider';
@@ -28,10 +28,9 @@ import { Button } from 'src/toolkit/chakra/button';
 import { Hint } from 'src/toolkit/components/Hint/Hint';
 import { mdash } from 'src/toolkit/utils/htmlEntities';
 
-function LabelWithHint({ text, hint, icon }: { text: string; hint?: string; icon?: React.ComponentProps<typeof SpriteIcon>['name'] }) {
+function LabelWithHint({ text, hint }: { text: string; hint?: string }) {
   return (
     <Flex as="span" alignItems="center" gap={ 1.5 }>
-      { icon && <SpriteIcon name={ icon } boxSize="16px" color="#0a7861"/> }
       { text }
       { hint && <Hint label={ hint } boxSize={ 4 }/> }
     </Flex>
@@ -93,18 +92,6 @@ const Statistics = () => {
     return 21000 * gasGwei / 1e9;
   }, [ gasGwei ]);
 
-  const chartValue = React.useMemo(() => {
-    const items = chartQuery.data?.[0]?.items;
-    if (!items?.length) {
-      return mdash;
-    }
-    const last = items[items.length - 1];
-    if (last?.value === null || last?.value === undefined) {
-      return mdash;
-    }
-    return Number(last.value).toLocaleString();
-  }, [ chartQuery.data ]);
-
   const goAccounts = React.useCallback(() => {
     router.push({ pathname: '/accounts' });
   }, [ router ]);
@@ -128,45 +115,51 @@ const Statistics = () => {
         mb={ 6 }
       >
         <StatsWidget
-          label={ <LabelWithHint text={ t('sTot') } hint={ t('n1I') } icon="transactions"/> }
+          label={ <LabelWithHint text={ t('sTot') } hint={ t('n1I') }/> }
           value={ formatCount(statsQuery.data?.total_transactions) }
           isLoading={ statsQuery.isPlaceholderData || statsQuery.isPending }
           href={{ pathname: '/txs' }}
         />
         <StatsWidget
-          label={ <LabelWithHint text={ t('sWal') } hint={ t('sWalI') } icon="wallet"/> }
+          label={ <LabelWithHint text={ t('sWal') } hint={ t('sWalI') }/> }
           value={ formatCount(statsQuery.data?.total_addresses) }
           isLoading={ statsQuery.isPlaceholderData || statsQuery.isPending }
           href={{ pathname: '/accounts' }}
         />
         <StatsWidget
-          label={ <LabelWithHint text={ t('n2') } hint={ t('n2I') } icon="clock"/> }
-          value={ avgBlockTimeSec !== null && avgBlockTimeSec !== undefined ?
-            `${ avgBlockTimeSec.toLocaleString(undefined, { maximumFractionDigits: 1 }) } ${ t('uS') }` :
-            mdash }
+          label={ <LabelWithHint text={ t('n2') } hint={ t('n2I') }/> }
+          value={ avgBlockTimeSec !== null && avgBlockTimeSec !== undefined ? (
+            <Box as="span" dir="ltr" display="inline-block">
+              { `${ avgBlockTimeSec.toLocaleString(undefined, { maximumFractionDigits: 1 }) } ${ t('uS') }` }
+            </Box>
+          ) : mdash }
           isLoading={ statsQuery.isPlaceholderData || statsQuery.isPending }
         />
         { isAdvanced && (
           <>
             <StatsWidget
-              label={ <LabelWithHint text={ t('sBl') } hint={ t('sBlI') } icon="block"/> }
+              label={ <LabelWithHint text={ t('sBl') } hint={ t('sBlI') }/> }
               value={ formatCount(statsQuery.data?.total_blocks) }
               isLoading={ statsQuery.isPlaceholderData || statsQuery.isPending }
               href={{ pathname: '/blocks' }}
             />
             <StatsWidget
-              label={ <LabelWithHint text={ t('sGas') } icon="gas"/> }
-              value={ gasGwei !== null && gasGwei !== undefined ?
-                `${ gasGwei.toLocaleString(undefined, { maximumFractionDigits: 2 }) } ${ t('uG') }` :
-                mdash }
+              label={ <LabelWithHint text={ t('sGas') }/> }
+              value={ gasGwei !== null && gasGwei !== undefined ? (
+                <Box as="span" dir="ltr" display="inline-block">
+                  { `${ gasGwei.toLocaleString(undefined, { maximumFractionDigits: 2 }) } ${ t('uG') }` }
+                </Box>
+              ) : mdash }
               isLoading={ statsQuery.isPlaceholderData || statsQuery.isPending }
               href={{ pathname: '/gas-tracker' }}
             />
             <StatsWidget
-              label={ <LabelWithHint text={ t('n3') } hint={ t('n3I') } icon="tokens"/> }
-              value={ transferFee !== null && transferFee !== undefined ?
-                `${ transferFee.toLocaleString(undefined, { maximumFractionDigits: 8 }) } ${ symbol }` :
-                mdash }
+              label={ <LabelWithHint text={ t('n3') } hint={ t('n3I') }/> }
+              value={ transferFee !== null && transferFee !== undefined ? (
+                <Box as="span" dir="ltr" display="inline-block">
+                  { `${ transferFee.toLocaleString(undefined, { maximumFractionDigits: 8 }) } ${ symbol }` }
+                </Box>
+              ) : mdash }
               isLoading={ statsQuery.isPlaceholderData || statsQuery.isPending }
               href={{ pathname: '/gas-tracker' }}
             />
@@ -175,37 +168,67 @@ const Statistics = () => {
       </Grid>
 
       { showChart && (
-        <ContentCard p={{ base: 4, lg: 5 }} mb={ 6 }>
-          <ChainIndicatorsChart
-            isLoading={ chartQuery.isPending }
-            value={ chartValue }
-            chartQuery={ chartQuery }
+        <ContentCard p="16px 18px" mb="14px" overflow="hidden">
+          <HomeDailyChart
+            wide
             title={ t('chTx') }
-            hint={ t('statsP') }
-            chartHeight={{ base: '160px', lg: '220px' }}
+            description={ t('chTxD') }
+            unit={ t('uTx') }
+            isLoading={ chartQuery.isPending }
+            items={ chartQuery.data?.[0]?.items }
           />
         </ContentCard>
       ) }
 
-      <Flex gap={ 3 } justifyContent="center" flexWrap="wrap">
+      <Flex gap="10px" justifyContent="center" flexWrap="wrap">
         <Button
-          bg={{ _light: '#10231C', _dark: '#F3CD52' }}
-          color={{ _light: 'white', _dark: 'black' }}
-          _hover={{ opacity: 0.9 }}
+          variant="outline"
+          h="auto"
+          minH="unset"
+          px="16px"
+          py="9px"
+          gap="8px"
+          borderRadius="8px"
+          borderWidth="1px"
+          fontSize="14px"
+          fontWeight={ 600 }
+          lineHeight="1.2"
+          bg={{ _light: '#ffffff', _dark: '#131716' }}
+          color={{ _light: '#0c1412', _dark: '#f1f3f0' }}
+          borderColor={{ _light: 'rgba(14,30,25,0.20)', _dark: 'rgba(255,255,255,0.18)' }}
+          _hover={{
+            bg: { _light: '#ffffff', _dark: '#131716' },
+            borderColor: { _light: '#0a7861', _dark: '#2cbb9b' },
+            boxShadow: 'none',
+          }}
           onClick={ goAccounts }
-          gap={ 2 }
         >
-          <SpriteIcon name="wallet" boxSize={ 4 }/>
+          <SpriteIcon name="wallet" boxSize="16px"/>
           { t('accounts') }
         </Button>
         <Button
-          bg={{ _light: '#10231C', _dark: '#F3CD52' }}
-          color={{ _light: 'white', _dark: 'black' }}
-          _hover={{ opacity: 0.9 }}
+          variant="outline"
+          h="auto"
+          minH="unset"
+          px="16px"
+          py="9px"
+          gap="8px"
+          borderRadius="8px"
+          borderWidth="1px"
+          fontSize="14px"
+          fontWeight={ 600 }
+          lineHeight="1.2"
+          bg={{ _light: '#ffffff', _dark: '#131716' }}
+          color={{ _light: '#0c1412', _dark: '#f1f3f0' }}
+          borderColor={{ _light: 'rgba(14,30,25,0.20)', _dark: 'rgba(255,255,255,0.18)' }}
+          _hover={{
+            bg: { _light: '#ffffff', _dark: '#131716' },
+            borderColor: { _light: '#0a7861', _dark: '#2cbb9b' },
+            boxShadow: 'none',
+          }}
           onClick={ goGasTracker }
-          gap={ 2 }
         >
-          <SpriteIcon name="gas" boxSize={ 4 }/>
+          <SpriteIcon name="tokens" boxSize="16px"/>
           { t('gas') }
         </Button>
       </Flex>

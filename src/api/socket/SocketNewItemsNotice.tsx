@@ -6,6 +6,7 @@ import { Text, chakra } from '@chakra-ui/react';
 import React from 'react';
 
 import config from 'src/config';
+import { useLocaleOptional } from 'src/shared/i18n/LocaleProvider';
 
 import { Alert } from 'src/toolkit/chakra/alert';
 import { Link } from 'src/toolkit/chakra/link';
@@ -31,6 +32,7 @@ interface Props {
 }
 
 const SocketNewItemsNotice = chakra(({ children, className, url, num, showErrorAlert, type = 'transaction', isLoading, onLinkClick }: Props) => {
+  const locale = useLocaleOptional();
   const handleLinkClick = React.useCallback(() => {
     onLinkClick ? onLinkClick() : window.location.reload();
   }, [ onLinkClick ]);
@@ -73,6 +75,15 @@ const SocketNewItemsNotice = chakra(({ children, className, url, num, showErrorA
     if (type === 'cross_chain_transaction') {
       return (
         <Link href={ url } onClick={ !url ? handleLinkClick : undefined }>More { name }s available</Link>
+      );
+    }
+
+    if (type === 'transaction' && locale) {
+      const key = num > 1 ? 'moreIn' : 'moreIn1';
+      return (
+        <Link href={ url } onClick={ !url ? handleLinkClick : undefined }>
+          { locale.t(key, { n: num.toLocaleString() }) }
+        </Link>
       );
     }
 

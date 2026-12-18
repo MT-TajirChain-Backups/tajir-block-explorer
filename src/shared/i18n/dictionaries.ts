@@ -30,6 +30,12 @@ const DICT = {
   info: [ 'شرح', 'Explain' ],
   theme: [ 'تبديل المظهر', 'Switch theme' ],
   connect: [ 'اربط المحفظة', 'Connect wallet' ],
+  ago_s: [ 'قبل {n} ثانية', '{n}s ago' ],
+  ago_m: [ 'قبل {n} دقيقة', '{n}m ago' ],
+  ago_h: [ 'قبل {n} ساعة', '{n}h ago' ],
+  ago_d: [ 'قبل {n} يوم', '{n}d ago' ],
+  moreIn: [ 'وصلت {n} معاملات أخرى', '{n} more transactions have come in' ],
+  moreIn1: [ 'وصلت معاملة أخرى', '{n} more transaction has come in' ],
   language: [ 'اللغة', 'Language' ],
 
   // Nav (labels for common groups / footer)
@@ -569,7 +575,9 @@ export type MessageKey = keyof typeof DICT;
 
 export function translate(locale: Locale, key: MessageKey, vars?: Record<string, string | number>): string {
   const pair = DICT[key];
-  const extra = locale === 'en' || locale === 'ar' ? undefined : EXTRA_LOCALES[locale]?.[key];
+  const table = locale === 'en' || locale === 'ar' ? undefined : EXTRA_LOCALES[locale];
+  const aliased = key === 'developers' ? table?.dev : undefined;
+  const extra = table?.[key] || aliased;
   let text: string = extra || (locale === 'ar' ? pair[0] : pair[1]);
   if (vars) {
     Object.entries(vars).forEach(([ name, value ]) => {

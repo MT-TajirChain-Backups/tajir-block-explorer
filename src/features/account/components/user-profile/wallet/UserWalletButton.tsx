@@ -12,6 +12,7 @@ import { toolPillShell } from 'src/shell/top-bar/toolPill';
 
 import config from 'src/config';
 import useIsMobile from 'src/shared/hooks/useIsMobile';
+import { useLocale } from 'src/shared/i18n/LocaleProvider';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Tooltip } from 'src/toolkit/chakra/tooltip';
@@ -38,7 +39,8 @@ const UserWalletButton = ({
   ...rest
 }: Props, ref: React.ForwardedRef<HTMLDivElement>) => {
   const isMobile = useIsMobile();
-  const label = address ? (domain || shortenString(address)) : 'Connect';
+  const { t } = useLocale();
+  const label = address ? (domain || shortenString(address)) : t('connect');
 
   return (
     <Tooltip
@@ -82,7 +84,7 @@ const UserWalletButton = ({
           <>
             <SpriteIcon name="wallet" boxSize={ 4 } color="text.secondary" flexShrink={ 0 }/>
             <Box fontSize="13px" fontWeight={ 500 } color="text.primary" lineHeight="1" whiteSpace="nowrap">
-              Connect
+              { t('connect') }
             </Box>
           </>
         ) }

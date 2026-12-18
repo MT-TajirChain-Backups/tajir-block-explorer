@@ -57,12 +57,12 @@ export default function useNavItems(): ReturnType {
       icon: 'navigation/top_accounts',
       isActive: pathname === '/accounts',
     } : null;
-    const blocksLink: NavItem | null = isAdvanced ? {
+    const blocksLink: NavItem = {
       text: 'Blocks',
       nextRoute: { pathname: '/blocks' as const },
       icon: 'navigation/block',
       isActive: pathname === '/blocks' || pathname === '/block/[height_or_hash]' || pathname === '/chain/[chain_slug_or_id]/block/[height_or_hash]',
-    } : null;
+    };
     const txs: NavItem | null = {
       text: 'Transactions',
       nextRoute: { pathname: '/txs' as const },
@@ -282,7 +282,7 @@ export default function useNavItems(): ReturnType {
 
     // tjrscan: Statistics is a top-level page (/stats). Gas tracker / accounts link from that page.
     const statsNavItem: NavItem = {
-      text: 'Statistics',
+      text: t('stats'),
       nextRoute: { pathname: '/stats' as const },
       icon: 'navigation/stats',
       isActive: pathname.startsWith('/stats'),

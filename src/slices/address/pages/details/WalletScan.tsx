@@ -13,7 +13,7 @@ import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 import AddressQrCode from 'src/slices/address/pages/details/info/AddressQrCode';
 import { ContentCard } from 'src/slices/home/components/cards';
 import useExplorerMode from 'src/slices/home/hooks/useExplorerMode';
-import { TX_ITEM } from 'src/slices/tx/stubs/tx';
+import { TX_HASH, TX_ITEM } from 'src/slices/tx/stubs/tx';
 
 import TimeWithTooltip from 'src/shared/date-and-time/TimeWithTooltip';
 import { useLocale } from 'src/shared/i18n/LocaleProvider';
@@ -23,6 +23,7 @@ import { useRouter } from 'src/shared/router/useRouter';
 import NativeCoinValue from 'src/shared/values/entity/NativeCoinValue';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
+import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { useClipboard } from 'src/toolkit/hooks/useClipboard';
 
 type Props = {
@@ -193,7 +194,13 @@ const WalletScan = ({ hash, address, txCount, transferCount, isLoading }: Props)
     }
     return [ { token: item.token, value: item.value } ];
   });
-  const txs = (txsQuery.data?.items ?? []).filter((tx) => isAdvanced || !isSystemTx(tx)).slice(0, 25);
+  const waiting = txsQuery.isPlaceholderData || !txsQuery.isFetched;
+  const txs = waiting ? [] : (txsQuery.data?.items ?? []).filter((tx) => {
+    if (tx.hash === TX_HASH) {
+      return false;
+    }
+    return isAdvanced || !isSystemTx(tx);
+  }).slice(0, 25);
   const title = address?.name || (address?.is_contract ? t('contract') : t('wallet'));
 
   return (
@@ -286,10 +293,13 @@ const WalletScan = ({ hash, address, txCount, transferCount, isLoading }: Props)
         <Text as="h3" px="16px" py="12px" fontSize="0.98rem" fontWeight={ 600 } borderBottomWidth="1px" borderColor="border.divider">
           { t('hist') }
         </Text>
-        { txs.map((tx) => (
-          <ActivityRow key={ tx.hash } tx={ tx } wallet={ hash }/>
+        { waiting && Array.from({ length: 4 }, (_, index) => (
+          <Skeleton key={ index } loading h="58px" w="100%" borderRadius="0"/>
         )) }
-        { !txsQuery.isPlaceholderData && txs.length === 0 && (
+        { !waiting && txs.map((tx, index) => (
+          <ActivityRow key={ `${ tx.hash }-${ index }` } tx={ tx } wallet={ hash }/>
+        )) }
+        { !waiting && txs.length === 0 && (
           <Text py="28px" textAlign="center" color="text.secondary">{ t('emptyTx') }</Text>
         ) }
       </ContentCard>

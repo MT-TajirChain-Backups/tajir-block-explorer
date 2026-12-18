@@ -31,27 +31,48 @@ type Props = {
   logoHeight?: ImageProps['h'];
 };
 
-const NetworkLogo = ({ className, logoHeight = '30px' }: Props) => {
-
-  const logoSrc = useColorModeValue(config.chain.logo.default, config.chain.logo.dark || config.chain.logo.default);
+const NetworkLogo = ({ className, logoHeight = '28px' }: Props) => {
+  // Navbar uses the square icon plus the TJRscan wordmark.
+  // The wide NEXT_PUBLIC_NETWORK_LOGO stays in env for other surfaces.
+  const iconSrc = useColorModeValue(
+    config.chain.icon.default,
+    config.chain.icon.dark || config.chain.icon.default,
+  );
 
   return (
     <chakra.a
       className={ className }
       href={ route({ pathname: '/' }) }
-      aria-label="Link to main page"
+      aria-label="TJRscan"
+      display="inline-flex"
+      alignItems="center"
+      gap="9px"
+      minW={ 0 }
+      _hover={{ textDecoration: 'none' }}
     >
       <Image
         h={ logoHeight }
-        maxW={{ base: '140px', lg: 'unset' }}
-        skeletonWidth={{ base: '100px', lg: '120px' }}
-        src={ logoSrc }
-        alt={ `${ config.chain.name } network logo` }
+        w={ logoHeight }
+        flexShrink={ 0 }
+        src={ iconSrc }
+        alt=""
         fallback={ <LogoFallback height={ logoHeight }/> }
-        filter={{ _dark: !config.chain.logo.dark ? INVERT_FILTER : undefined }}
+        filter={{ _dark: !config.chain.icon.dark ? INVERT_FILTER : undefined }}
         objectFit="contain"
-        objectPosition="left"
       />
+      <chakra.span
+        fontWeight={ 700 }
+        fontSize="17px"
+        lineHeight="1"
+        letterSpacing="-0.01em"
+        color={{ _light: '#0c1412', _dark: '#f1f3f0' }}
+        whiteSpace="nowrap"
+      >
+        TJR
+        <chakra.b fontWeight={ 700 } color={{ _light: '#7a5800', _dark: '#f3cd52' }}>
+          scan
+        </chakra.b>
+      </chakra.span>
     </chakra.a>
   );
 };

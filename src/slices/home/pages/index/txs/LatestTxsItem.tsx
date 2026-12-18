@@ -25,6 +25,7 @@ import { getVisibleProtocolTags } from 'src/features/address-metadata/utils/get-
 
 import config from 'src/config';
 import TimeWithTooltip from 'src/shared/date-and-time/TimeWithTooltip';
+import { useLocale } from 'src/shared/i18n/LocaleProvider';
 import NativeCoinValue from 'src/shared/values/entity/NativeCoinValue';
 
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
@@ -40,6 +41,7 @@ interface Props {
 };
 
 const LatestTxsItem = ({ tx, isLoading }: Props) => {
+  const { t } = useLocale();
   const dataTo = tx.to ? tx.to : tx.created_contract;
 
   const protocolTag = getVisibleProtocolTags(tx.to?.metadata?.tags)[0];
@@ -108,7 +110,7 @@ const LatestTxsItem = ({ tx, isLoading }: Props) => {
             ) }
             { !config.slices.tx.hiddenFields?.tx_fee && (
               <Skeleton loading={ isLoading } display="flex" whiteSpace="pre">
-                <Text as="span">Fee </Text>
+                <Text as="span">{ t('fee') } </Text>
                 <TxFee tx={ tx } accuracy={ 5 } color="text.secondary" noUsd/>
               </Skeleton>
             ) }

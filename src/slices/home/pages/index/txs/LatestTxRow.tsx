@@ -18,6 +18,8 @@ import NativeCoinValue from 'src/shared/values/entity/NativeCoinValue';
 import type { IconName } from 'src/sprite/SpriteIcon';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
+import { Skeleton } from 'src/toolkit/chakra/skeleton';
+
 type Props = {
   tx: schemas['Transaction'];
   isLoading?: boolean;
@@ -138,7 +140,7 @@ const LatestTxRow = ({ tx, isLoading, nameSystem }: Props) => {
 
   const parties = (
     <Flex alignItems="center" gap="6px" minW={ 0 } flexWrap="wrap" onClick={ stopRowClick }>
-      <AddressMark hash={ tx.from.hash }/>
+      { !isLoading && <AddressMark hash={ tx.from.hash }/> }
       <AddressEntity
         address={ tx.from }
         isLoading={ isLoading }
@@ -147,10 +149,10 @@ const LatestTxRow = ({ tx, isLoading, nameSystem }: Props) => {
         truncation="constant"
         link={ addressLink }
       />
-      <SpriteIcon name="arrows/east" boxSize="14px" color="text.secondary" flexShrink={ 0 }/>
+      { !isLoading && <SpriteIcon name="arrows/east" boxSize="14px" color="text.secondary" flexShrink={ 0 }/> }
       { dataTo && (
         <>
-          <AddressMark hash={ dataTo.hash }/>
+          { !isLoading && <AddressMark hash={ dataTo.hash }/> }
           <AddressEntity
             address={ dataTo }
             isLoading={ isLoading }
@@ -197,32 +199,45 @@ const LatestTxRow = ({ tx, isLoading, nameSystem }: Props) => {
       _hover={{ bg: { _light: 'blackAlpha.50', _dark: 'whiteAlpha.50' } }}
       onClick={ openTx }
     >
-      <Flex
-        alignItems="center"
-        justifyContent="center"
-        boxSize="32px"
-        borderRadius="8px"
-        gridRow="auto"
-        bg={ iconBg(icon.tone) }
-        color={ iconColor(icon.tone) }
-      >
-        <SpriteIcon name={ icon.name } boxSize="14px"/>
-      </Flex>
-
-      <Flex direction="column" minW={ 0 } gap="2px">
-        <Text fontSize="14px" fontWeight={ 600 } lineHeight="1.3" truncate>
-          { kind }
-          { kind && method && (
-            <Text as="span" fontFamily="mono" fontWeight={ 400 } color="text.secondary" ms={ 2 }>
-              { method }
-            </Text>
-          ) }
-        </Text>
-        <Flex fontSize="12.5px" color="text.secondary" lineHeight="1.3" minW={ 0 } overflow="hidden" alignItems="center" gap={ 1 }>
-          <Text as="span" fontFamily="mono" flexShrink={ 0 }>{ shortHash }</Text>
-          <Text as="span">·</Text>
-          { when }
+      { isLoading ? (
+        <Skeleton loading boxSize="32px" borderRadius="8px"/>
+      ) : (
+        <Flex
+          alignItems="center"
+          justifyContent="center"
+          boxSize="32px"
+          borderRadius="8px"
+          gridRow="auto"
+          bg={ iconBg(icon.tone) }
+          color={ iconColor(icon.tone) }
+        >
+          <SpriteIcon name={ icon.name } boxSize="14px"/>
         </Flex>
+      ) }
+
+      <Flex direction="column" minW={ 0 } gap="6px">
+        { isLoading ? (
+          <>
+            <Skeleton loading h="14px" w="148px" borderRadius="4px"/>
+            <Skeleton loading h="12px" w="196px" borderRadius="4px"/>
+          </>
+        ) : (
+          <>
+            <Text fontSize="14px" fontWeight={ 600 } lineHeight="1.3" truncate>
+              { kind }
+              { kind && method && (
+                <Text as="span" fontFamily="mono" fontWeight={ 400 } color="text.secondary" ms={ 2 }>
+                  { method }
+                </Text>
+              ) }
+            </Text>
+            <Flex fontSize="12.5px" color="text.secondary" lineHeight="1.3" minW={ 0 } overflow="hidden" alignItems="center" gap={ 1 }>
+              <Text as="span" fontFamily="mono" flexShrink={ 0 }>{ shortHash }</Text>
+              <Text as="span">·</Text>
+              { when }
+            </Flex>
+          </>
+        ) }
       </Flex>
 
       <Box display={{ base: 'block', lg: 'none' }} gridColumn="2" minW={ 0 }>
@@ -243,8 +258,14 @@ const LatestTxRow = ({ tx, isLoading, nameSystem }: Props) => {
           <NativeCoinValue amount={ tx.value } accuracy={ 4 } loading={ isLoading } fontWeight={ 600 } fontSize="14px"/>
           { !config.slices.tx.hiddenFields?.tx_fee && (
             <Flex fontSize="12.5px" color="text.secondary" whiteSpace="nowrap" alignItems="center" gap={ 1 }>
-              <Box as="span">Fee</Box>
-              <TxFee tx={ tx } accuracy={ 6 } loading={ isLoading } fontSize="12.5px"/>
+              { isLoading ? (
+                <Skeleton loading h="12px" w="72px" borderRadius="4px"/>
+              ) : (
+                <>
+                  <Box as="span">{ t('fee') }</Box>
+                  <TxFee tx={ tx } accuracy={ 6 } loading={ isLoading } fontSize="12.5px"/>
+                </>
+              ) }
             </Flex>
           ) }
         </Flex>
