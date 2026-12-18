@@ -187,7 +187,7 @@ const HomeDataCards = ({ isAdvanced }: Props) => {
           ) }
         >
           <Box
-            bg={{ _light: '#eef0ec', _dark: 'whiteAlpha.100' }}
+            bg={{ _light: '#F6F7F5', _dark: 'whiteAlpha.100' }}
             borderRadius="10px"
             px="14px"
             display="grid"

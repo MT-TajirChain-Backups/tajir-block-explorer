@@ -193,7 +193,7 @@ const DICT = {
     'عدد العناوين التي ظهرت على الشبكة مرة واحدة على الأقل',
     'How many addresses have appeared on the network at least once',
   ],
-  n2: [ 'متوسط زمن البلوك', 'Average block time' ],
+  n2: [ 'زمن التأكيد', 'Time to confirm' ],
   n2I: [
     'بعد أن تضغط إرسال تحتاج الشبكة نحو 2 ثانية لتسجل معاملتك بشكل نهائي',
     'After you press send, the network needs about 2 seconds to record your transaction for good',
