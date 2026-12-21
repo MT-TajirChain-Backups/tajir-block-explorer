@@ -8,6 +8,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Grid, Text, Separator, chakra } from '@chakra-ui/react';
 import React from 'react';
 
@@ -15,10 +17,10 @@ import type { schemas } from '@blockscout/api-types';
 
 import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 import { ReceiptCard } from 'src/slices/home/components/cards';
+import useExplorerMode from 'src/slices/home/hooks/useExplorerMode';
 import TxEntity from 'src/slices/tx/components/entity/TxEntity';
 import TxFee from 'src/slices/tx/components/TxFee';
 import TxStatus from 'src/slices/tx/components/TxStatus';
-import TxRevertReason from 'src/slices/tx/pages/details/info/parts/TxRevertReason';
 import { saveTxReceiptImage } from 'src/slices/tx/utils/saveTxReceiptImage';
 
 import config from 'src/config';
@@ -34,6 +36,8 @@ import { Skeleton } from 'src/toolkit/chakra/skeleton';
 import { toaster } from 'src/toolkit/chakra/toaster';
 import { useClipboard } from 'src/toolkit/hooks/useClipboard';
 
+import TxAdvancedSections from './TxAdvancedSections';
+
 function buildQaifUrl(hash?: string) {
   if (!hash) {
     return 'https://qaif.io';
@@ -47,6 +51,7 @@ type TxData = schemas['TransactionResponse'];
 type Props = {
   data: TxData | undefined;
   isLoading?: boolean;
+  isAdvanced?: boolean;
 };
 
 type KvRowProps = {
@@ -228,8 +233,10 @@ const ReceiptSentence = ({ data }: { data: TxData }) => {
   return <>{ fill(t('sayC'), { f: from, t: to }) }</>;
 };
 
-const TxReceiptSummary = ({ data, isLoading }: Props) => {
+const TxReceiptSummary = ({ data, isLoading, isAdvanced }: Props) => {
   const { t } = useLocale();
+  const { isAdvanced: isAdvancedMode } = useExplorerMode();
+  const showAdvanced = isAdvanced ?? isAdvancedMode;
   const [ isSaving, setIsSaving ] = React.useState(false);
 
   let statusKey: 'ok' | 'error' | 'pending' = 'pending';
@@ -296,18 +303,7 @@ const TxReceiptSummary = ({ data, isLoading }: Props) => {
               errorText={ data?.status === 'error' ? data.result : undefined }
               isLoading={ isLoading }
             />
-            { data?.decoded_input?.method_call && (
-              <Text fontFamily="mono" fontSize="sm" color="text.secondary" dir="ltr">
-                { data.decoded_input.method_call }
-              </Text>
-            ) }
           </Flex>
-          { data?.revert_reason && (
-            <Box mt={ 3 }>
-              <Text fontSize="sm" fontWeight={ 600 } mb={ 1 }>{ t('revertReason') }</Text>
-              <TxRevertReason { ...data.revert_reason }/>
-            </Box>
-          ) }
           { data && (
             <Text mt={ 3 } fontSize="15px" color="text.secondary">
               <ReceiptSentence data={ data }/>
@@ -321,14 +317,20 @@ const TxReceiptSummary = ({ data, isLoading }: Props) => {
           <KvRow label={ t('from') } isLoading={ isLoading }>
             { data?.from ? (
               <LtrIsland>
-                <AddressEntity address={ data.from } truncation="none" noCopy/>
+                <AddressEntity
+                  address={ data.from }
+                  truncation={ showAdvanced ? 'none' : 'constant' }
+                />
               </LtrIsland>
             ) : '—' }
           </KvRow>
           <KvRow label={ t('to') } isLoading={ isLoading }>
             { to ? (
               <LtrIsland>
-                <AddressEntity address={ to } truncation="none" noCopy/>
+                <AddressEntity
+                  address={ to }
+                  truncation={ showAdvanced ? 'none' : 'constant' }
+                />
               </LtrIsland>
             ) : '—' }
           </KvRow>
@@ -336,7 +338,7 @@ const TxReceiptSummary = ({ data, isLoading }: Props) => {
             { data?.timestamp ? (
               <LtrIsland>
                 <Flex as="span" alignItems="center" gap={ 1 } flexWrap="wrap">
-                  <Text as="span">
+                  <Text as="span" fontFamily="mono">
                     { `${ new Date(data.timestamp).toISOString().slice(0, 16).replace('T', ' ') } UTC` }
                   </Text>
                   <Text as="span" color="text.secondary">·</Text>
@@ -346,13 +348,6 @@ const TxReceiptSummary = ({ data, isLoading }: Props) => {
             ) : (
               <Text color="text.secondary">{ t('pending') }</Text>
             ) }
-          </KvRow>
-          <KvRow label={ t('amount') } isLoading={ isLoading }>
-            { data ? (
-              <LtrIsland>
-                <AmountValue data={ data } isLoading={ isLoading }/>
-              </LtrIsland>
-            ) : '—' }
           </KvRow>
           { !config.slices.tx.hiddenFields?.tx_fee && data && (
             <KvRow label={ t('fee') } isLoading={ isLoading }>
@@ -369,7 +364,14 @@ const TxReceiptSummary = ({ data, isLoading }: Props) => {
           <KvRow label={ t('txno') } isLoading={ isLoading }>
             { data?.hash ? (
               <LtrIsland>
-                <TxEntity hash={ data.hash } noIcon truncation="none" fontWeight={ 500 } maxW="100%"/>
+                <TxEntity
+                  hash={ data.hash }
+                  noIcon
+                  truncation={ showAdvanced ? 'none' : 'constant' }
+                  fontFamily="mono"
+                  fontWeight={ 500 }
+                  maxW="100%"
+                />
               </LtrIsland>
             ) : '—' }
           </KvRow>
@@ -405,6 +407,10 @@ const TxReceiptSummary = ({ data, isLoading }: Props) => {
           { t('qaif') }
         </ReceiptActionButton>
       </Grid>
+
+      { showAdvanced && (
+        <TxAdvancedSections data={ data } isLoading={ isLoading }/>
+      ) }
     </ReceiptCard>
   );
 };

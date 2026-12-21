@@ -2,12 +2,15 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Grid, Text } from '@chakra-ui/react';
 import React from 'react';
 
 import { ContentCard } from 'src/slices/home/components/cards';
 import { BRIDGE_URL } from 'src/slices/tjrscan/utils/bridgeUrl';
 
+import config from 'src/config';
 import { useLocale } from 'src/shared/i18n/LocaleProvider';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
@@ -39,6 +42,12 @@ const Bridge = () => {
   const parsed = Number(amount);
   const hasAmount = amount !== '' && Number.isFinite(parsed) && parsed > 0;
 
+  // Testnet bridges ETH as WETH on Tajir Chain; mainnet keeps ETH on both sides.
+  const ethOnTajir = config.chain.isTestnet ? 'WETH' : 'ETH';
+  const sendSymbol = asset === 'ETH' && from === 'tjr' ? ethOnTajir : asset;
+  const receiveSymbol = asset === 'ETH' && to === 'tjr' ? ethOnTajir : asset;
+  const ethChipLabel = ethOnTajir;
+
   const netName = (net: Net) => {
     if (locale === 'ar') {
       return net === 'eth' ? 'إيثيريوم' : 'تاجر تشين';
@@ -53,10 +62,22 @@ const Bridge = () => {
   const onAmountChange = React.useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
     onAmount(event.target.value);
   }, [ onAmount ]);
-  const pickEth = React.useCallback(() => setFrom('eth'), []);
-  const pickTjr = React.useCallback(() => setFrom('tjr'), []);
-  const pickTjrAsset = React.useCallback(() => setAsset('TJR'), []);
-  const pickEthAsset = React.useCallback(() => setAsset('ETH'), []);
+  const pickEth = React.useCallback(() => {
+    setFrom('eth');
+    setAmount('');
+  }, []);
+  const pickTjr = React.useCallback(() => {
+    setFrom('tjr');
+    setAmount('');
+  }, []);
+  const pickTjrAsset = React.useCallback(() => {
+    setAsset('TJR');
+    setAmount('');
+  }, []);
+  const pickEthAsset = React.useCallback(() => {
+    setAsset('ETH');
+    setAmount('');
+  }, []);
 
   return (
     <Box maxW="1200px" mx="auto" w="100%">
@@ -176,7 +197,7 @@ const Bridge = () => {
                   borderColor={ asset === item ? '#F3CD52' : 'border.divider' }
                   onClick={ item === 'TJR' ? pickTjrAsset : pickEthAsset }
                 >
-                  { item }
+                  { item === 'ETH' ? ethChipLabel : item }
                 </Box>
               )) }
             </Flex>
@@ -207,7 +228,8 @@ const Bridge = () => {
             bg={{ _light: '#eef0ec', _dark: '#101412' }}
           >
             { hasAmount ? t('brSum', {
-              a: `${ formatAmount(amount) } ${ asset }`,
+              a: `${ formatAmount(amount) } ${ sendSymbol }`,
+              b: `${ formatAmount(amount) } ${ receiveSymbol }`,
               f: netName(from),
               t: netName(to),
             }) : t('brSum0') }

@@ -6,6 +6,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { HTMLChakraProps } from '@chakra-ui/react';
 import { GrowthBookProvider } from '@growthbook/growthbook-react';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -43,6 +45,7 @@ import AppErrorBoundary from 'src/shared/errors/AppErrorBoundary';
 import AppErrorGlobalContainer from 'src/shared/errors/AppErrorGlobalContainer';
 import useIsMounted from 'src/shared/hooks/useIsMounted';
 import { LocaleProvider } from 'src/shared/i18n';
+import { rememberListPath } from 'src/shared/router/last-list-path';
 import NextRouterProvider from 'src/shared/router/NextRouterProvider';
 import type { Route } from 'src/shared/router/routes';
 import { FallbackProvider } from 'src/shared/utils/fallback-provider';
@@ -102,6 +105,10 @@ function MyApp({ Component, pageProps, router }: AppPropsWithLayout) {
 
     return () => window.clearTimeout(timeoutId);
   }, []);
+
+  React.useEffect(() => {
+    rememberListPath(router.asPath);
+  }, [ router.asPath ]);
 
   const content = (() => {
     const getLayout = Component.getLayout ?? ((page) => <Layout>{ page }</Layout>);

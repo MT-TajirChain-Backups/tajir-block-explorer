@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Text, chakra } from '@chakra-ui/react';
 import React from 'react';
 
@@ -72,33 +74,68 @@ const Footer = () => {
         lineHeight="1.65"
       >
         <Flex
-          alignItems={{ base: 'flex-start', md: 'center' }}
-          gap="10px"
+          direction="column"
+          gap={ 1 }
           minW={ 0 }
           w={{ base: '100%', md: 'auto' }}
         >
-          <chakra.a
-            href={ route({ pathname: '/' }) }
-            aria-label="TJRscan"
-            flexShrink={ 0 }
-            display="inline-flex"
-            mt={{ base: '2px', md: 0 }}
-            lineHeight={ 0 }
+          <Flex alignItems="center" gap="10px" minW={ 0 }>
+            <chakra.a
+              href={ route({ pathname: '/' }) }
+              aria-label="TJRscan"
+              flexShrink={ 0 }
+              display="inline-flex"
+              alignItems="center"
+              lineHeight={ 0 }
+            >
+              <Image
+                src={ iconSrc }
+                alt=""
+                boxSize="22px"
+                objectFit="contain"
+                filter={{ _dark: !config.chain.icon.dark ? INVERT_FILTER : undefined }}
+              />
+            </chakra.a>
+            <Text as="span" fontSize="13px" lineHeight="1.35" minW={ 0 }>
+              { t('foot') }
+            </Text>
+          </Flex>
+          <chakra.small
+            display="block"
+            fontSize="12px"
+            opacity={ 0.9 }
+            ps="32px"
+            lineHeight="1.45"
           >
-            <Image
-              src={ iconSrc }
-              alt=""
-              boxSize="26px"
-              objectFit="contain"
-              filter={{ _dark: !config.chain.icon.dark ? INVERT_FILTER : undefined }}
-            />
-          </chakra.a>
-          <Text as="span" minW={ 0 }>
-            { t('foot') }
-            <chakra.small display="block" fontSize="12px" opacity={ 0.9 }>
-              { t('legal') }
-            </chakra.small>
-          </Text>
+            { t('legal') }
+          </chakra.small>
+          <Flex
+            alignItems="center"
+            gap={ 1.5 }
+            ps="32px"
+            fontSize="12px"
+            color="text.secondary"
+          >
+            <Text as="span">{ t('poweredBy') }</Text>
+            <Link
+              href="https://www.blockscout.com"
+              external
+              noIcon
+              variant="plain"
+              display="inline-flex"
+              alignItems="center"
+              fontWeight={ 600 }
+              color={{ _light: 'green.700', _dark: 'green.300' }}
+              _hover={{ textDecoration: 'underline' }}
+            >
+              <Image
+                src="https://res.cloudinary.com/dd98ifrkd/image/upload/v1789478275/Link_SVG_fubo1q.svg"
+                alt="Blockscout"
+                h="14px"
+                w="auto"
+              />
+            </Link>
+          </Flex>
         </Flex>
 
         <Flex

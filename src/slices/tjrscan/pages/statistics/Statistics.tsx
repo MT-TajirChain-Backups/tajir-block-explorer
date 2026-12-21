@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Grid, Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -25,14 +27,31 @@ import StatsWidget from 'src/shared/stats/StatsWidget';
 import SpriteIcon from 'src/sprite/SpriteIcon';
 
 import { Button } from 'src/toolkit/chakra/button';
-import { Hint } from 'src/toolkit/components/Hint/Hint';
+import { Tooltip } from 'src/toolkit/chakra/tooltip';
 import { mdash } from 'src/toolkit/utils/htmlEntities';
 
 function LabelWithHint({ text, hint }: { text: string; hint?: string }) {
   return (
     <Flex as="span" alignItems="center" gap={ 1.5 }>
-      { text }
-      { hint && <Hint label={ hint } boxSize={ 4 }/> }
+      <Text as="span" fontSize="14px" fontWeight={ 500 } color={{ _light: '#4B4B4B', _dark: '#C8CED6' }}>
+        { text }
+      </Text>
+      { hint && (
+        <Tooltip content={ hint } positioning={{ placement: 'top' }}>
+          <Box
+            as="span"
+            display="inline-flex"
+            alignItems="center"
+            justifyContent="center"
+            lineHeight={ 0 }
+            cursor="help"
+            color={{ _light: 'gray.500', _dark: 'gray.300' }}
+            _hover={{ color: 'hover' }}
+          >
+            <SpriteIcon name="info" boxSize={ 4 }/>
+          </Box>
+        </Tooltip>
+      ) }
     </Flex>
   );
 }
@@ -111,7 +130,7 @@ const Statistics = () => {
 
       <Grid
         templateColumns={{ base: '1fr', md: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' }}
-        gap={ 3 }
+        gap={ 4 }
         mb={ 6 }
       >
         <StatsWidget

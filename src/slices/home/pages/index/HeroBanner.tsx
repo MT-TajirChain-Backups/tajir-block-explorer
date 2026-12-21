@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 // we use custom heading size for hero banner
 // eslint-disable-next-line no-restricted-imports
 import { Box, Flex, Heading, Text } from '@chakra-ui/react';
@@ -44,6 +46,13 @@ const HeroBanner = () => {
       borderBottomColor="rgba(255,255,255,0.08)"
       borderRadius={ 0 }
       overflow="hidden"
+      css={{
+        WebkitTapHighlightColor: 'transparent',
+        '&::selection, & *::selection': {
+          background: 'rgba(127, 224, 200, 0.28)',
+          color: '#ffffff',
+        },
+      }}
     >
       <Flex
         direction="column"

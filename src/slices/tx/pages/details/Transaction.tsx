@@ -6,6 +6,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Flex } from '@chakra-ui/react';
 import React from 'react';
 
@@ -28,6 +30,7 @@ import isCustomAppError from 'src/shared/errors/is-custom-app-error';
 import throwOnResourceLoadError from 'src/shared/errors/throw-on-resource-load-error';
 import { useLocale } from 'src/shared/i18n/LocaleProvider';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
+import { getTxBackHref, getTxBackLabelKey } from 'src/shared/router/last-list-path';
 import { route } from 'src/shared/router/routes';
 import useEtherscanRedirects from 'src/shared/router/useEtherscanRedirects';
 import { useRouter } from 'src/shared/router/useRouter';
@@ -36,7 +39,6 @@ import { Link } from 'src/toolkit/chakra/link';
 
 import TxReceiptSummary from './TxReceiptSummary';
 import TxSubHeading from './TxSubHeading';
-import TxTechDetails from './TxTechDetails';
 
 const rollupFeature = config.features.rollup;
 
@@ -48,6 +50,15 @@ const TransactionPageContent = () => {
   const hash = getQueryParamString(router.query.hash);
 
   useEtherscanRedirects();
+
+  const [ backHref, setBackHref ] = React.useState(route({ pathname: '/txs' }));
+  const [ backLabelKey, setBackLabelKey ] = React.useState(getTxBackLabelKey(route({ pathname: '/txs' })));
+
+  React.useEffect(() => {
+    const href = getTxBackHref();
+    setBackHref(href);
+    setBackLabelKey(getTxBackLabelKey(href));
+  }, []);
 
   const txQuery = useTxQuery();
 
@@ -96,18 +107,15 @@ const TransactionPageContent = () => {
   return (
     <AddressHighlightProvider>
       <TextAd mb={ 6 }/>
-      <Link href={ route({ pathname: '/txs' }) } fontSize="sm" fontWeight={ 600 } mb={ 3 } display="inline-flex">
-        ← { t('backToTxs') }
+      <Link href={ backHref } fontSize="sm" fontWeight={ 600 } mb={ 3 } display="inline-flex">
+        ← { t(backLabelKey) }
       </Link>
       <PageTitle
         title={ t('receipt') }
         contentAfter={ contentAfter }
         secondRow={ titleSecondRow }
       />
-      <TxReceiptSummary data={ data } isLoading={ isTabsLoading }/>
-      { isAdvanced && (
-        <TxTechDetails data={ data } isLoading={ isTabsLoading }/>
-      ) }
+      <TxReceiptSummary data={ data } isLoading={ isTabsLoading } isAdvanced={ isAdvanced }/>
     </AddressHighlightProvider>
   );
 };

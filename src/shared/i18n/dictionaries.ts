@@ -6,6 +6,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { Locale } from './types';
 
 import { EXTRA_LOCALES } from './extraLocales';
@@ -212,7 +214,11 @@ const DICT = {
   latestTr: [ 'أحدث التحويلات', 'Latest transfers' ],
   latestTrT: [ 'آخر تحويلات التوكنات على الشبكة', 'The most recent token transfers on the network' ],
   tokenTransfer: [ 'تحويل توكن', 'Token transfer' ],
+  back: [ 'رجوع', 'Back' ],
   backToTxs: [ 'العودة إلى المعاملات', 'Back to Transactions' ],
+  backToWithdrawals: [ 'العودة إلى السحوبات', 'Back to Withdrawals' ],
+  backToTokenTransfers: [ 'العودة إلى تحويلات التوكن', 'Back to Token transfers' ],
+  backToDeposits: [ 'العودة إلى الإيداعات', 'Back to Deposits' ],
   receipt: [ 'إيصال المعاملة', 'Transaction receipt' ],
   revertReason: [ 'سبب الرفض', 'Revert reason' ],
   n3I: [
@@ -247,6 +253,7 @@ const DICT = {
     'هذا الموقع للمعلومات فقط ولا يعد نصيحة استثمارية أو مالية',
     'This site is for information only and is not investment or financial advice',
   ],
+  poweredBy: [ 'مدعوم من', 'Powered by' ],
 
   // Home hero
   eyebrow: [ 'مستكشف شبكة تاجر تشين', 'TAJIR CHAIN EXPLORER' ],
@@ -331,6 +338,19 @@ const DICT = {
     'الحقول التقنية الكاملة لهذه المعاملة',
     'Full technical fields for this transaction',
   ],
+  details: [ 'التفاصيل', 'Details' ],
+  tokMovesTx: [ 'تحويلات التوكنات في هذه المعاملة', 'Token transfers in this transaction' ],
+  internal: [ 'المعاملات الداخلية', 'Internal transactions' ],
+  logs: [ 'سجلات الأحداث', 'Event logs' ],
+  txState: [ 'تغييرات الحالة', 'State' ],
+  rawTrace: [ 'التتبع الخام', 'Raw trace' ],
+  userOps: [ 'عمليات المستخدم', 'User operations' ],
+  blobs: [ 'البلوبات', 'Blobs' ],
+  assetFlows: [ 'تدفقات الأصول', 'Asset flows' ],
+  authorizations: [ 'التفويضات', 'Authorizations' ],
+  fheOps: [ 'عمليات FHE', 'FHE operations' ],
+  wrappedTx: [ 'تفاصيل المعاملة العادية', 'Regular tx details' ],
+  confidentialTx: [ 'تفاصيل الحوسبة السرية', 'Confidential compute tx details' ],
   txsP: [
     'كل معاملة على الشبكة من الأحدث إلى الأقدم، اضغط أي سطر لفتح إيصاله',
     'Every transaction on the network, newest first, tap any line to open its receipt',
@@ -353,6 +373,7 @@ const DICT = {
   errH: [ 'تعذر تحميل البيانات', 'We could not load the data' ],
   retry: [ 'حاول مرة أخرى', 'Try again' ],
   emptyTx: [ 'لا توجد معاملات للعرض', 'There are no transactions.' ],
+  noTx: [ 'لا توجد معاملات للعرض', 'No transactions to show' ],
   emptyBl: [ 'لا توجد بلوكات.', 'There are no blocks.' ],
 
   // Secondary
@@ -529,7 +550,11 @@ const DICT = {
   methodL: [ 'الدالة', 'Method' ],
   nonceL: [ 'نونس', 'Nonce' ],
   gasUsed: [ 'الغاز المستخدم', 'Gas used' ],
+  gasLimit: [ 'حد الغاز', 'Gas limit' ],
   gasPrice: [ 'سعر الغاز', 'Gas price' ],
+  blkHash: [ 'تجزئة البلوك', 'Block hash' ],
+  parentHash: [ 'تجزئة البلوك الأب', 'Parent hash' ],
+  blkSize: [ 'الحجم', 'Size' ],
   l1fee: [ 'رسوم بيانات إيثيريوم', 'Ethereum data fee' ],
   rawIn: [ 'المدخل الخام', 'Raw input' ],
   brP: [
@@ -544,8 +569,8 @@ const DICT = {
   brAmt: [ 'المبلغ', 'Amount' ],
   brQ3: [ 'راجع ثم انقل', 'Check, then move' ],
   brSum: [
-    'ترسل {a} من {f} وتستلم {a} على {t}',
-    'You send {a} from {f} and receive {a} on {t}',
+    'ترسل {a} من {f} وتستلم {b} على {t}',
+    'You send {a} from {f} and receive {b} on {t}',
   ],
   brSum0: [ 'اكتب المبلغ لتظهر الخلاصة هنا', 'Enter an amount and the summary appears here' ],
   brCont: [ 'أكمل على الجسر', 'Continue on the bridge' ],

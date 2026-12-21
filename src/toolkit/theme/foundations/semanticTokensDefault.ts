@@ -6,6 +6,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 // Config-free theme defaults: the runtime theme composes them with the app config in ./colors.ts,
 // the design-readout color map reads them as they are (tools/design-readout/).
 
@@ -67,8 +69,8 @@ export const SEMANTIC_TOKENS_DEFAULT = {
     // ELEMENTS
     address: {
       highlighted: {
-        bg: { value: { _light: '{colors.green.100}', _dark: '{colors.green.900}' } },
-        border: { value: { _light: '{colors.green.200}', _dark: '{colors.green.600}' } },
+        bg: { value: { _light: 'rgba(10, 120, 97, 0.08)', _dark: '{colors.green.900}' } },
+        border: { value: { _light: '#0a7861', _dark: '{colors.green.600}' } },
       },
     },
 

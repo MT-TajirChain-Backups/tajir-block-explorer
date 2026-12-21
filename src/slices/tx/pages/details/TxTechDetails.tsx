@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -30,6 +32,9 @@ type TxShape = {
 type Props = {
   data: TxShape | undefined;
   isLoading?: boolean;
+
+  /** When true, skip outer card/title (used inside receipt advanced sections). */
+  embedded?: boolean;
 };
 
 const Row = ({ label, children }: { label: string; children: React.ReactNode }) => (
@@ -44,30 +49,32 @@ const Row = ({ label, children }: { label: string; children: React.ReactNode }) 
     _last={{ borderBottomWidth: 0 }}
   >
     <Text fontSize="sm" color="text.secondary" fontWeight={ 500 } whiteSpace="nowrap" flexShrink={ 0 }>{ label }</Text>
-    <Box minW={ 0 } maxW="100%" fontWeight={ 600 }>{ children }</Box>
+    <Box minW={ 0 } maxW="100%" fontSize="14px" fontWeight={ 400 }>{ children }</Box>
   </Flex>
 );
 
-const TxTechDetails = ({ data }: Props) => {
+const TxTechDetails = ({ data, embedded }: Props) => {
   const { t } = useLocale();
   if (!data) {
     return null;
   }
-  const method = data.decoded_input?.method_call || data.method || '—';
+  const method = data.decoded_input?.method_call || data.method || 'transfer (native)';
   const gasGwei = data.gas_price ? Number(data.gas_price) / 1e9 : null;
+  const hasBlock = data.block_number !== null && data.block_number !== undefined;
 
-  return (
-    <ContentCard px={{ base: 4, lg: 5 }} py={ 2 } mb={ 6 }>
-      <Text as="h3" fontSize="0.98rem" fontWeight={ 600 } pt={ 3 } pb={ 1 }>{ t('techD') }</Text>
-      { data.block_number !== null && data.block_number !== undefined && (
+  const rows = (
+    <>
+      { hasBlock && (
         <Row label={ t('techBlock') }>
           <Link href={ route({ pathname: '/block/[height_or_hash]', query: { height_or_hash: String(data.block_number) } }) }>
             { data.block_number }
           </Link>
         </Row>
       ) }
-      <Row label={ t('conf') }>{ Number(data.confirmations || 0).toLocaleString() }</Row>
-      <Row label={ t('methodL') }><Text as="span" fontFamily="mono" fontWeight={ 500 }>{ method }</Text></Row>
+      { hasBlock && (
+        <Row label={ t('conf') }>{ Number(data.confirmations || 0).toLocaleString() }</Row>
+      ) }
+      <Row label={ t('methodL') }><Text as="span" fontFamily="mono" fontWeight={ 400 } fontSize="13.5px">{ method }</Text></Row>
       <Row label={ t('nonceL') }>{ Number(data.nonce || 0).toLocaleString() }</Row>
       <Row label={ t('gasUsed') }>{ data.gas_used ? Number(data.gas_used).toLocaleString() : '—' }</Row>
       <Row label={ t('gasPrice') }>
@@ -86,18 +93,38 @@ const TxTechDetails = ({ data }: Props) => {
       <Row label={ t('rawIn') }>
         <Box
           as="pre"
-          fontFamily="mono"
-          fontSize="12px"
-          fontWeight={ 400 }
-          whiteSpace="pre-wrap"
-          wordBreak="break-all"
+          m={ 0 }
+          p="12px 14px"
+          w="100%"
+          maxW="100%"
           maxH="160px"
           overflow="auto"
-          m={ 0 }
+          borderWidth="1px"
+          borderColor="border.divider"
+          borderRadius="md"
+          bg={{ _light: 'blackAlpha.50', _dark: 'whiteAlpha.100' }}
+          fontFamily="mono"
+          fontSize="12.5px"
+          fontWeight={ 400 }
+          lineHeight="1.6"
+          whiteSpace="pre"
+          dir="ltr"
+          textAlign="start"
         >
           { data.raw_input || '0x' }
         </Box>
       </Row>
+    </>
+  );
+
+  if (embedded) {
+    return <Box>{ rows }</Box>;
+  }
+
+  return (
+    <ContentCard px={{ base: 4, lg: 5 }} py={ 2 } mb={ 6 }>
+      <Text as="h3" fontSize="0.98rem" fontWeight={ 600 } pt={ 3 } pb={ 1 }>{ t('techD') }</Text>
+      { rows }
     </ContentCard>
   );
 };

@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box } from '@chakra-ui/react';
 import React from 'react';
 
@@ -23,7 +25,10 @@ const InternalTxs = () => {
   const isMobile = useIsMobile();
 
   const { query, searchTerm, onSearchTermChange } = useInternalTxsQuery();
-  const { isError, isInitialLoading, isTransitioning, data, pagination } = query;
+  const { isError, isInitialLoading, isTransitioning, data, pagination, error } = query;
+
+  // Invalid search input (e.g. wallet address) returns 422 — show empty state, not a system error.
+  const isInvalidSearch = Boolean(searchTerm) && isError && error?.status === 422;
 
   const filterInput = (
     <FilterInput
@@ -64,13 +69,13 @@ const InternalTxs = () => {
         withTextAd
       />
       <DataList
-        isError={ isError }
+        isError={ isError && !isInvalidSearch }
         itemsNum={ data?.items.length }
         emptyText="There are no internal transactions."
         hasActiveFilters={ Boolean(searchTerm) }
         isTransitioning={ isTransitioning }
         emptyStateProps={{
-          term: 'internal transaction',
+          title: 'No transactions found.',
         }}
         actionBar={ actionBar }
       >

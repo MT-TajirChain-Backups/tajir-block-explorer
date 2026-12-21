@@ -6,6 +6,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { BoxProps } from '@chakra-ui/react';
 import { Box, Flex, Text, chakra } from '@chakra-ui/react';
 import React from 'react';
@@ -75,8 +77,8 @@ const StatsWidget = React.forwardRef<HTMLDivElement, Props>(({
       <Flex
         alignItems="center"
         bgColor={ isLoading ? { _light: 'blackAlpha.50', _dark: 'whiteAlpha.50' } : { _light: '#FFFFFF', _dark: 'theme.stats.bg._dark' } }
-        px={ 3 }
-        py={ 3.5 }
+        px={ 4 }
+        py={ 5 }
         borderRadius="md"
         borderWidth="1px"
         borderColor="border.divider"
@@ -84,7 +86,7 @@ const StatsWidget = React.forwardRef<HTMLDivElement, Props>(({
         justifyContent="space-between"
         columnGap={ 2 }
         w="100%"
-        minH="72px"
+        minH="88px"
         overflow="visible"
       >
         { icon && (
@@ -101,6 +103,9 @@ const StatsWidget = React.forwardRef<HTMLDivElement, Props>(({
           />
         ) }
         <Box
+          display="flex"
+          flexDirection="column"
+          gap={ 3 }
           w={{
             base: `calc(100% - ${ hint ? '24px' : '0px' })`,
             lg: `calc(100% - ${ icon ? '48px' : '0px' } - ${ hint ? '24px' : '0px' })`,
@@ -108,8 +113,10 @@ const StatsWidget = React.forwardRef<HTMLDivElement, Props>(({
         >
           <Skeleton
             loading={ isLoading }
-            color="text.secondary"
-            textStyle="xs"
+            color={{ _light: '#4B4B4B', _dark: '#C8CED6' }}
+            fontSize="14px"
+            fontWeight={ 500 }
+            lineHeight="1.3"
             w="fit-content"
           >
             <h2>{ label }</h2>
