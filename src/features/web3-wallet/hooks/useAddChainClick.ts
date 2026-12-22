@@ -6,6 +6,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import React from 'react';
 
 import * as analytics from 'src/shared/analytics';
@@ -38,7 +40,7 @@ export default function useAddChainClick({ source, onSuccess }: Props) {
 
       toaster.success({
         title: 'Network added',
-        description: 'Tajir Chain is now available in your wallet.',
+        description: 'Tajir Chain is now added in your wallet.',
       });
 
       analytics.logEvent(analytics.EventTypes.ADD_TO_WALLET, {

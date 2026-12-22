@@ -4,6 +4,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Grid, Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -46,7 +48,7 @@ const Bridge = () => {
   const ethOnTajir = config.chain.isTestnet ? 'WETH' : 'ETH';
   const sendSymbol = asset === 'ETH' && from === 'tjr' ? ethOnTajir : asset;
   const receiveSymbol = asset === 'ETH' && to === 'tjr' ? ethOnTajir : asset;
-  const ethChipLabel = ethOnTajir;
+  const ethChipLabel = from === 'tjr' ? ethOnTajir : 'ETH';
 
   const netName = (net: Net) => {
     if (locale === 'ar') {

@@ -6,6 +6,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Grid, Text } from '@chakra-ui/react';
 import type { IconName } from 'public/icons/name';
 import React from 'react';
@@ -26,28 +28,6 @@ import CopyToClipboard from 'src/shared/texts/CopyToClipboard';
 import { Button } from 'src/toolkit/chakra/button';
 import { Heading } from 'src/toolkit/chakra/heading';
 import { toaster } from 'src/toolkit/chakra/toaster';
-
-const NETWORK_ADDED_STORAGE_KEY = 'tjrscan:network-added';
-
-function readNetworkAddedFlag(chainId: string | number | undefined): boolean {
-  if (chainId === undefined || chainId === null || chainId === '') {
-    return false;
-  }
-  try {
-    return window.localStorage.getItem(NETWORK_ADDED_STORAGE_KEY) === String(chainId);
-  } catch {
-    return false;
-  }
-}
-
-function writeNetworkAddedFlag(chainId: string | number | undefined): void {
-  if (chainId === undefined || chainId === null || chainId === '') {
-    return;
-  }
-  try {
-    window.localStorage.setItem(NETWORK_ADDED_STORAGE_KEY, String(chainId));
-  } catch {}
-}
 
 function parseChainId(value: unknown): number | undefined {
   if (typeof value === 'number' && Number.isFinite(value)) {
@@ -145,18 +125,10 @@ const Developers = () => {
 
   const [ isNetworkAdded, setIsNetworkAdded ] = React.useState(false);
 
-  const markNetworkAdded = React.useCallback(() => {
-    writeNetworkAddedFlag(config.chain.id);
-    setIsNetworkAdded(true);
-  }, []);
-
-  const addChain = useAddChainClick({ source: 'Home', onSuccess: markNetworkAdded });
-
-  React.useEffect(() => {
-    if (readNetworkAddedFlag(config.chain.id)) {
-      setIsNetworkAdded(true);
-    }
-  }, []);
+  const addChain = useAddChainClick({
+    source: 'Home',
+    onSuccess: () => setIsNetworkAdded(true),
+  });
 
   React.useEffect(() => {
     if (!provider || targetChainId === undefined) {
@@ -169,9 +141,10 @@ const Developers = () => {
       try {
         const value = rawChainId ?? await provider.request({ method: 'eth_chainId' });
         const current = parseChainId(value);
-        if (!cancelled && current === targetChainId) {
-          markNetworkAdded();
+        if (cancelled || current === undefined) {
+          return;
         }
+        setIsNetworkAdded(current === targetChainId);
       } catch {}
     };
 
@@ -180,13 +153,22 @@ const Developers = () => {
     const onChainChanged = (chainId: string) => {
       void syncFromProvider(chainId);
     };
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') {
+        void syncFromProvider();
+      }
+    };
 
     provider.on?.('chainChanged', onChainChanged);
+    window.addEventListener('focus', onVisible);
+    document.addEventListener('visibilitychange', onVisible);
     return () => {
       cancelled = true;
       provider.removeListener?.('chainChanged', onChainChanged);
+      window.removeEventListener('focus', onVisible);
+      document.removeEventListener('visibilitychange', onVisible);
     };
-  }, [ markNetworkAdded, provider, targetChainId ]);
+  }, [ provider, targetChainId ]);
 
   const networkRows = React.useMemo(() => ([
     { key: 'netName' as const, value: config.chain.name },

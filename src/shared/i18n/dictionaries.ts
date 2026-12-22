@@ -8,6 +8,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import type { Locale } from './types';
 
 import { EXTRA_LOCALES } from './extraLocales';
@@ -515,6 +517,7 @@ const DICT = {
   tSup: [ 'المعروض الكلي', 'Total supply' ],
   tTr: [ 'التحويلات', 'Transfers' ],
   tokMoves: [ 'آخر الحركات', 'Latest movements' ],
+  holdersTop: [ 'أكبر المالكين', 'Top holders' ],
   tAddr: [ 'عنوان العقد', 'Contract address' ],
   tType: [ 'النوع', 'Type' ],
   dec: [ 'الخانات العشرية', 'Decimals' ],

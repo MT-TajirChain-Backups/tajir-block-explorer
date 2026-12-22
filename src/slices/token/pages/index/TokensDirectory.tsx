@@ -2,6 +2,8 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+// SPDX-License-Identifier: LicenseRef-Blockscout
+
 import { Box, Flex, Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -12,6 +14,7 @@ import useTokensQuery from 'src/slices/token/hooks/useTokensQuery';
 import { useLocale } from 'src/shared/i18n/LocaleProvider';
 import Pagination from 'src/shared/pagination/Pagination';
 import { useRouter } from 'src/shared/router/useRouter';
+import CopyToClipboard from 'src/shared/texts/CopyToClipboard';
 
 import { Skeleton } from 'src/toolkit/chakra/skeleton';
 
@@ -62,8 +65,14 @@ const TokenRow = ({
         boxSize="36px"
         borderRadius="10px"
         flexShrink={ 0 }
-        bg={ index % 2 ? 'rgba(10, 120, 97, 0.10)' : 'rgba(243, 205, 82, 0.35)' }
-        color={ index % 2 ? '#0a7861' : '#7a5800' }
+        bg={ index % 2 ?
+          { _light: 'rgba(10, 120, 97, 0.10)', _dark: 'rgba(44, 187, 155, 0.18)' } :
+          { _light: 'rgba(243, 205, 82, 0.35)', _dark: 'rgba(243, 205, 82, 0.22)' }
+        }
+        color={ index % 2 ?
+          { _light: '#0a7861', _dark: '#2cbb9b' } :
+          { _light: '#7a5800', _dark: '#F3CD52' }
+        }
         fontSize="12px"
         fontWeight={ 700 }
       >
@@ -76,10 +85,28 @@ const TokenRow = ({
             <Text as="span" fontWeight={ 500 } color="text.secondary" ms={ 2 }>{ token.symbol }</Text>
           ) }
         </Text>
-        <Text fontSize="12.5px" color="text.secondary" lineHeight="1.3" truncate>
-          { t('tokDesc') }
-          { isAdvanced && token.address_hash ? ` · ${ shortHash(token.address_hash) }` : '' }
-        </Text>
+        <Flex alignItems="center" minW={ 0 } gap="6px" color="text.secondary">
+          <Text fontSize="12.5px" color="inherit" lineHeight="1.3" truncate>
+            { t('tokDesc') }
+          </Text>
+          { isAdvanced && token.address_hash && (
+            <>
+              <Text fontSize="12.5px" color="inherit" lineHeight="1.3" flexShrink={ 0 } whiteSpace="nowrap">
+                { `· ${ shortHash(token.address_hash) }` }
+              </Text>
+              <CopyToClipboard
+                text={ token.address_hash }
+                ml={ 0 }
+                flexShrink={ 0 }
+                boxSize="16px"
+                css={{
+                  '& > *': { width: '16px', height: '16px' },
+                  '& svg': { width: '16px', height: '16px' },
+                }}
+              />
+            </>
+          ) }
+        </Flex>
       </Box>
       <Flex direction="column" alignItems="flex-end" flexShrink={ 0 }>
         <Text fontWeight={ 600 } fontSize="14px">{ Number(token.holders_count || 0).toLocaleString() }</Text>
