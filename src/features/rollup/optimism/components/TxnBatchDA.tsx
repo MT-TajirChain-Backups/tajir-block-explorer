@@ -2,17 +2,30 @@
 
 // SPDX-License-Identifier: LicenseRef-Blockscout
 
+import { Box, type BoxProps } from '@chakra-ui/react';
 import React from 'react';
 
 import type { schemas } from '@blockscout/api-types';
 import type { ExcludeUndefined } from 'src/shared/types/utils';
 
-import type { BadgeProps } from 'src/toolkit/chakra/badge';
-import { Badge } from 'src/toolkit/chakra/badge';
+import { Skeleton } from 'src/toolkit/chakra/skeleton';
 
-export interface Props extends Omit<BadgeProps, 'container'> {
+export interface Props extends Omit<BoxProps, 'container'> {
   container?: ExcludeUndefined<schemas['BlockResponse']['optimism']>['batch_data_container'];
   isLoading?: boolean;
+}
+
+function tone(container: NonNullable<Props['container']>) {
+  if (container === 'in_blob4844') {
+    return {
+      bg: { _light: 'rgba(243, 205, 82, 0.38)', _dark: 'rgba(243, 205, 82, 0.22)' },
+      color: { _light: '#5c4300', _dark: '#F3CD52' },
+    };
+  }
+  return {
+    bg: { _light: 'rgba(10, 120, 97, 0.10)', _dark: 'rgba(44, 187, 155, 0.18)' },
+    color: { _light: '#0a7861', _dark: '#2cbb9b' },
+  };
 }
 
 const OptimisticL2TxnBatchDA = ({ container, isLoading, ...rest }: Props) => {
@@ -30,14 +43,30 @@ const OptimisticL2TxnBatchDA = ({ container, isLoading, ...rest }: Props) => {
     }
   })();
 
-  if (!text) {
+  if (!text || !container) {
     return null;
   }
 
+  const colors = tone(container);
+
   return (
-    <Badge colorPalette="yellow" loading={ isLoading } { ...rest }>
-      { text }
-    </Badge>
+    <Skeleton loading={ isLoading } display="inline-flex">
+      <Box
+        as="span"
+        px="8px"
+        py="2px"
+        borderRadius="full"
+        fontSize="12px"
+        fontWeight={ 600 }
+        lineHeight="1.4"
+        whiteSpace="nowrap"
+        bg={ colors.bg }
+        color={ colors.color }
+        { ...rest }
+      >
+        { text }
+      </Box>
+    </Skeleton>
   );
 };
 

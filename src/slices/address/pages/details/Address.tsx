@@ -38,6 +38,7 @@ import { ADDRESS_TABS_COUNTERS } from 'src/slices/address/stubs/address';
 import getCheckedSummedAddress from 'src/slices/address/utils/get-checked-summed-address';
 import getChainValidationActionText from 'src/slices/chain/verification-type/utils/get-chain-validation-action-text';
 import Contract from 'src/slices/contract/pages/details/Contract';
+import ContractScan from 'src/slices/contract/pages/details/ContractScan';
 import { CONTRACT_TAB_IDS } from 'src/slices/contract/utils/tabs';
 import { ContentCard } from 'src/slices/home/components/cards';
 import useExplorerMode from 'src/slices/home/hooks/useExplorerMode';
@@ -479,19 +480,29 @@ const AddressPageContent = () => {
   return (
     <>
       <TextAd mb={ 6 }/>
-      <WalletScan
-        hash={ hash }
-        address={ addressQuery.data }
-        txCount={ countersQuery.data?.transactions_count }
-        transferCount={ countersQuery.data?.token_transfers_count }
-        isLoading={ isLoading }
-      />
+      { !isLoading && addressQuery.data?.is_contract && addressQuery.data?.proxy_type !== 'eip7702' ? (
+        <ContractScan
+          hash={ hash }
+          address={ addressQuery.data }
+          txCount={ countersQuery.data?.transactions_count }
+          transferCount={ countersQuery.data?.token_transfers_count }
+          isLoading={ isLoading }
+        />
+      ) : (
+        <WalletScan
+          hash={ hash }
+          address={ addressQuery.data }
+          txCount={ countersQuery.data?.transactions_count }
+          transferCount={ countersQuery.data?.token_transfers_count }
+          isLoading={ isLoading }
+        />
+      ) }
       <AddressAlerts
         tags={ addressMetadataQuery.data?.addresses?.[hash.toLowerCase()]?.tags }
         isScamAddress={ addressQuery.data?.is_scam }
       />
       { config.features.metasuites.isEnabled && <Box display="none" id="meta-suites__address" data-ready={ !isLoading }/> }
-      { isAdvanced && (
+      { isAdvanced && (isLoading || !addressQuery.data?.is_contract || addressQuery.data?.proxy_type === 'eip7702') && (
         <>
           <ContentCard px={{ base: 4, lg: 5 }} py={{ base: 3, lg: 4 }} mb={ 6 }>
             <PageTitle

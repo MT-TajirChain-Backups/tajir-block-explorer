@@ -597,6 +597,39 @@ const DICT = {
     'You only pay the fee of the network you send from, and your wallet shows it before you confirm',
   ],
 
+  contractsP: [
+    'عقود نُشر رمزها على الشبكة، اضغط أحدها لترى العنوان والكود',
+    'Contracts whose code is published on the network, tap one to see the address and source',
+  ],
+  backContracts: [ 'العودة إلى العقود المنشورة', 'Back to verified contracts' ],
+  contractSay: [
+    'رصيد هذا العقد وآخر ما جرى عليه',
+    'This contract’s balance and recent activity',
+  ],
+  srcCode: [ 'رمز العقد', 'Source code' ],
+  copyAbi: [ 'نسخ ABI', 'Copy ABI' ],
+  compilerL: [ 'المترجم', 'Compiler' ],
+  licL: [ 'الرخصة', 'License' ],
+  verifiedAt: [ 'تاريخ النشر', 'Verified at' ],
+  optL: [ 'التحسين', 'Optimization' ],
+  readWrite: [ 'القراءة والكتابة', 'Read and write' ],
+  searchContracts: [ 'ابحث باسم العقد أو العنوان', 'Search by contract name or address' ],
+  noContracts: [ 'لا توجد عقود منشورة', 'There are no verified contracts.' ],
+  implL: [ 'عقد التنفيذ', 'Implementation' ],
+
+  batches: [ 'دفعات المعاملات', 'Txn batches' ],
+  batchP: [
+    'دفعات معاملات تُرسل إلى إيثيريوم لإثبات حالة الشبكة',
+    'Groups of transactions posted to Ethereum to prove the chain state',
+  ],
+  backBat: [ 'العودة إلى دفعات المعاملات', 'Back to txn batches' ],
+  batchOf: [ 'دفعة', 'Batch' ],
+  storageL: [ 'التخزين', 'Storage' ],
+  noBatch: [ 'لا توجد دفعات معاملات', 'There are no txn batches.' ],
+  batchData: [ 'بيانات الدفعة', 'Batch data' ],
+  prevBatch: [ 'الدفعة السابقة', 'Previous batch' ],
+  nextBatch: [ 'الدفعة التالية', 'Next batch' ],
+
 } as const satisfies Record<string, Pair>;
 
 export type MessageKey = keyof typeof DICT;
